@@ -104,3 +104,4 @@
 - Added the Accessibility screen to the left of Credits with a reversible side arrow, keyboard focus management and reduced-motion support. Removed the unrelated footer note from the technical document and kept visual examples in the repository document.
 - Added the complete online technical document in all eight site languages through a separate translation archive. Updated reading-language attributes, paragraph indentation and responsive criteria-table labels and layout.
 - Verified all eight languages on AWS at three viewport sizes, including reference links, contained text, table layout and keyboard navigation, and recorded the automated browser checks in the technical document.
+- Published v2.94 - Final interaction and layout refinements and v2.95 - Accessibility screen and Credits navigation.
