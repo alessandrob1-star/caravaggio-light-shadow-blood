@@ -197,10 +197,6 @@ Implemented in HTML, CSS and JavaScript. Hosted on Amazon S3 through CloudFront 
 | **Credits and Accessibility** | A black information section with multilingual Credits and a technical document connected by a reversible side arrow |
 | **Reduced motion** | Gallery navigation, information-screen navigation and the Medusa hint respect the reduced-motion preference |
 
-### Credits
-
-<img src="assets/screenshots/credits-screen-assessment-2.png" alt="Assessment 2 website Credits section with project background and the side arrow to Accessibility" width="960" />
-
 ### Accessibility
 
 The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) records the HTML implementation and accessibility checks. Its [online reading screen](https://dgn3qdx78alyc.cloudfront.net/#accessibility) is available in eight languages. The [development log](docs/development-log.md) records the project’s progress.
@@ -225,6 +221,8 @@ A later phase proposes a gallery-style guestbook using API Gateway, Lambda and D
 | [Development log](docs/development-log.md) | Website development milestones |
 
 All project documentation is in English. The translation archive retains its multilingual content.
+
+<img src="assets/screenshots/credits-screen-assessment-2.png" alt="Assessment 2 website Credits section with project background and the side arrow to Accessibility" width="960" />
 
 ## Opening video and music credits
 
