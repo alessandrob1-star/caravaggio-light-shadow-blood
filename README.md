@@ -136,9 +136,9 @@ Opening a helper replaces the surrounding gallery with the selected image, the c
 
 ### BLOOD - Saint Jerome · Japanese
 
-![Saint Jerome detail with its Japanese helper](assets/screenshots/blood-jerome-helper-ja.png)
+![Assessment 2 website showing the Saint Jerome detail and Japanese explanation with an internal gold scrollbar](assets/screenshots/saint-jerome-helper-ja-assessment-2.png)
 
-The screenshots show the prototype’s overlay frames. In the website, the explanation opens in a native HTML `dialog`, with keyboard support and focus returning to the opening button when it closes. [Read the prototype notes](docs/prototype-notes.md) and [the WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md).
+The Polish and German examples show the Assessment 1 prototype’s overlay frames. The Japanese example shows the Assessment 2 website, where explanations open in a native HTML `dialog` with keyboard support, an internal scrollbar for longer text and focus returning to the opening button when it closes. [Read the prototype notes](docs/prototype-notes.md) and [the WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md).
 
 ### Button feedback
 
@@ -198,6 +198,8 @@ Implemented in HTML, CSS and JavaScript. Hosted on Amazon S3 through CloudFront 
 | **Reduced motion** | Gallery navigation, information-screen navigation and the Medusa hint respect the reduced-motion preference |
 
 The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) records the HTML implementation and accessibility checks. Its [online reading screen](https://dgn3qdx78alyc.cloudfront.net/#accessibility) is available in eight languages. The [development log](docs/development-log.md) records the project’s progress.
+
+<img src="assets/screenshots/accessibility-screen-assessment-2.png" alt="Assessment 2 website Accessibility screen with the technical document, gold scrollbar and side navigation arrow" width="960" />
 
 A later phase proposes a gallery-style guestbook using API Gateway, Lambda and DynamoDB, with submission moderation through Amazon Nova on Amazon Bedrock. These are planned project choices; they are not implemented in the current website or required technologies prescribed by the syllabus.
 
