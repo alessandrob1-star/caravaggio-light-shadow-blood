@@ -105,3 +105,4 @@
 - Added the complete online technical document in all eight site languages through a separate translation archive. Updated reading-language attributes, paragraph indentation and responsive criteria-table labels and layout.
 - Verified all eight languages on AWS at three viewport sizes, including reference links, contained text, table layout and keyboard navigation, and recorded the automated browser checks in the technical document.
 - Published v2.94 - Final interaction and layout refinements and v2.95 - Accessibility screen and Credits navigation.
+- Updated visible titles, dates and collection or status notes for all 13 complete artworks in eight languages. Verified all 104 captions on AWS and replaced the Italian Saint Matthew and English Judith README screenshots with current website images.

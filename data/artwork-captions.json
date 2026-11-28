@@ -1,0 +1,548 @@
+{
+  "medusa": {
+    "en": [
+      "MEDUSA",
+      "c. 1597-1598",
+      "Gallerie degli Uffizi, Florence"
+    ],
+    "it": [
+      "Medusa",
+      "circa 1597-1598",
+      "Gallerie degli Uffizi, Firenze"
+    ],
+    "fr": [
+      "Méduse",
+      "vers 1597-1598",
+      "Gallerie degli Uffizi, Florence"
+    ],
+    "de": [
+      "Medusa",
+      "um 1597-1598",
+      "Gallerie degli Uffizi, Florenz"
+    ],
+    "nl": [
+      "Medusa",
+      "ca. 1597-1598",
+      "Gallerie degli Uffizi, Florence"
+    ],
+    "pl": [
+      "Meduza",
+      "ok. 1597-1598",
+      "Gallerie degli Uffizi, Florencja"
+    ],
+    "zh": [
+      "美杜莎",
+      "约1597-1598年",
+      "乌菲兹美术馆，佛罗伦萨"
+    ],
+    "ja": [
+      "メドゥーサ",
+      "1597-1598年頃",
+      "ウフィツィ美術館、フィレンツェ"
+    ]
+  },
+  "basket": {
+    "en": [
+      "BASKET OF FRUIT",
+      "c. 1597-1600",
+      "Biblioteca Ambrosiana, Milan"
+    ],
+    "it": [
+      "Canestra di frutta",
+      "circa 1597-1600",
+      "Biblioteca Ambrosiana, Milano"
+    ],
+    "fr": [
+      "Corbeille de fruits",
+      "vers 1597-1600",
+      "Biblioteca Ambrosiana, Milan"
+    ],
+    "de": [
+      "Früchtekorb",
+      "um 1597-1600",
+      "Biblioteca Ambrosiana, Mailand"
+    ],
+    "nl": [
+      "Fruitmand",
+      "ca. 1597-1600",
+      "Biblioteca Ambrosiana, Milaan"
+    ],
+    "pl": [
+      "Kosz z owocami",
+      "ok. 1597-1600",
+      "Biblioteca Ambrosiana, Mediolan"
+    ],
+    "zh": [
+      "水果篮",
+      "约1597-1600年",
+      "安布罗修图书馆，米兰"
+    ],
+    "ja": [
+      "果物かご",
+      "1597-1600年頃",
+      "アンブロジアーナ図書館、ミラノ"
+    ]
+  },
+  "emmaus": {
+    "en": [
+      "THE SUPPER AT EMMAUS",
+      "1601",
+      "The National Gallery, London"
+    ],
+    "it": [
+      "Cena in Emmaus",
+      "1601",
+      "National Gallery, Londra"
+    ],
+    "fr": [
+      "Le Souper à Emmaüs",
+      "1601",
+      "National Gallery, Londres"
+    ],
+    "de": [
+      "Das Abendmahl in Emmaus",
+      "1601",
+      "National Gallery, London"
+    ],
+    "nl": [
+      "De maaltijd in Emmaüs",
+      "1601",
+      "National Gallery, Londen"
+    ],
+    "pl": [
+      "Wieczerza w Emaus",
+      "1601",
+      "National Gallery, Londyn"
+    ],
+    "zh": [
+      "以马忤斯的晚餐",
+      "1601",
+      "英国国家美术馆，伦敦"
+    ],
+    "ja": [
+      "エマオの晩餐",
+      "1601",
+      "ナショナル・ギャラリー、ロンドン"
+    ]
+  },
+  "ursula": {
+    "en": [
+      "THE MARTYRDOM OF SAINT URSULA",
+      "1610",
+      "Gallerie d’Italia - Naples"
+    ],
+    "it": [
+      "Il martirio di sant’Orsola",
+      "1610",
+      "Gallerie d’Italia, Napoli"
+    ],
+    "fr": [
+      "Le Martyre de sainte Ursule",
+      "1610",
+      "Gallerie d’Italia, Naples"
+    ],
+    "de": [
+      "Das Martyrium der heiligen Ursula",
+      "1610",
+      "Gallerie d’Italia, Neapel"
+    ],
+    "nl": [
+      "Het martelaarschap van de heilige Ursula",
+      "1610",
+      "Gallerie d’Italia, Napels"
+    ],
+    "pl": [
+      "Męczeństwo świętej Urszuli",
+      "1610",
+      "Gallerie d’Italia, Neapol"
+    ],
+    "zh": [
+      "圣乌尔苏拉殉道",
+      "1610",
+      "意大利画廊，那不勒斯"
+    ],
+    "ja": [
+      "聖ウルスラの殉教",
+      "1610",
+      "ガッレリエ・ディターリア、ナポリ"
+    ]
+  },
+  "taking-of-christ": {
+    "en": [
+      "THE TAKING OF CHRIST",
+      "1602",
+      "National Gallery of Ireland, Dublin"
+    ],
+    "it": [
+      "La cattura di Cristo",
+      "1602",
+      "National Gallery of Ireland, Dublino"
+    ],
+    "fr": [
+      "L’Arrestation du Christ",
+      "1602",
+      "National Gallery of Ireland, Dublin"
+    ],
+    "de": [
+      "Die Gefangennahme Christi",
+      "1602",
+      "National Gallery of Ireland, Dublin"
+    ],
+    "nl": [
+      "De gevangenneming van Christus",
+      "1602",
+      "National Gallery of Ireland, Dublin"
+    ],
+    "pl": [
+      "Pojmanie Chrystusa",
+      "1602",
+      "National Gallery of Ireland, Dublin"
+    ],
+    "zh": [
+      "基督被捕",
+      "1602",
+      "爱尔兰国家美术馆，都柏林"
+    ],
+    "ja": [
+      "キリストの捕縛",
+      "1602",
+      "アイルランド国立美術館、ダブリン"
+    ]
+  },
+  "david": {
+    "en": [
+      "DAVID WITH THE HEAD OF GOLIATH",
+      "c. 1609-1610",
+      "Galleria Borghese, Rome"
+    ],
+    "it": [
+      "Davide con la testa di Golia",
+      "circa 1609-1610",
+      "Galleria Borghese, Roma"
+    ],
+    "fr": [
+      "David avec la tête de Goliath",
+      "vers 1609-1610",
+      "Galleria Borghese, Rome"
+    ],
+    "de": [
+      "David mit dem Haupt Goliaths",
+      "um 1609-1610",
+      "Galleria Borghese, Rom"
+    ],
+    "nl": [
+      "David met het hoofd van Goliath",
+      "ca. 1609-1610",
+      "Galleria Borghese, Rome"
+    ],
+    "pl": [
+      "Dawid z głową Goliata",
+      "ok. 1609-1610",
+      "Galleria Borghese, Rzym"
+    ],
+    "zh": [
+      "大卫与歌利亚的头颅",
+      "约1609-1610年",
+      "博尔盖塞美术馆，罗马"
+    ],
+    "ja": [
+      "ゴリアテの首を持つダヴィデ",
+      "1609-1610年頃",
+      "ボルゲーゼ美術館、ローマ"
+    ]
+  },
+  "madonna": {
+    "en": [
+      "MADONNA OF LORETO (MADONNA OF THE PILGRIMS)",
+      "c. 1604-1606",
+      "Basilica of Sant’Agostino, Rome"
+    ],
+    "it": [
+      "Madonna di Loreto (Madonna dei Pellegrini)",
+      "circa 1604-1606",
+      "Basilica di Sant’Agostino, Roma"
+    ],
+    "fr": [
+      "La Madone de Lorette (La Madone des pèlerins)",
+      "vers 1604-1606",
+      "Basilique Sant’Agostino, Rome"
+    ],
+    "de": [
+      "Madonna von Loreto (Pilgermadonna)",
+      "um 1604-1606",
+      "Basilika Sant’Agostino, Rom"
+    ],
+    "nl": [
+      "Madonna van Loreto (Madonna van de pelgrims)",
+      "ca. 1604-1606",
+      "Basiliek Sant’Agostino, Rome"
+    ],
+    "pl": [
+      "Madonna Loretańska (Madonna pielgrzymów)",
+      "ok. 1604-1606",
+      "Bazylika Sant’Agostino, Rzym"
+    ],
+    "zh": [
+      "洛雷托圣母（朝圣者圣母）",
+      "约1604-1606年",
+      "圣奥古斯丁圣殿，罗马"
+    ],
+    "ja": [
+      "ロレートの聖母（巡礼者の聖母）",
+      "1604-1606年頃",
+      "サンタゴスティーノ聖堂、ローマ"
+    ]
+  },
+  "virgin": {
+    "en": [
+      "DEATH OF THE VIRGIN",
+      "1606",
+      "Musée du Louvre, Paris"
+    ],
+    "it": [
+      "Morte della Vergine",
+      "1606",
+      "Musée du Louvre, Parigi"
+    ],
+    "fr": [
+      "La Mort de la Vierge",
+      "1606",
+      "Musée du Louvre, Paris"
+    ],
+    "de": [
+      "Der Tod Mariens",
+      "1606",
+      "Musée du Louvre, Paris"
+    ],
+    "nl": [
+      "De dood van Maria",
+      "1606",
+      "Musée du Louvre, Parijs"
+    ],
+    "pl": [
+      "Śmierć Marii",
+      "1606",
+      "Musée du Louvre, Paryż"
+    ],
+    "zh": [
+      "圣母之死",
+      "1606",
+      "卢浮宫，巴黎"
+    ],
+    "ja": [
+      "聖母の死",
+      "1606",
+      "ルーヴル美術館、パリ"
+    ]
+  },
+  "matthew": {
+    "en": [
+      "SAINT MATTHEW AND THE ANGEL",
+      "1602",
+      "Photograph of the lost painting - destroyed in Berlin, 1945"
+    ],
+    "it": [
+      "San Matteo e l’angelo",
+      "1602",
+      "Fotografia del dipinto perduto - distrutto a Berlino nel 1945"
+    ],
+    "fr": [
+      "Saint Matthieu et l’Ange",
+      "1602",
+      "Photographie du tableau disparu - détruit à Berlin en 1945"
+    ],
+    "de": [
+      "Der heilige Matthäus und der Engel",
+      "1602",
+      "Fotografie des verlorenen Gemäldes - 1945 in Berlin zerstört"
+    ],
+    "nl": [
+      "De heilige Matteüs en de engel",
+      "1602",
+      "Foto van het verloren schilderij - in 1945 in Berlijn verwoest"
+    ],
+    "pl": [
+      "Święty Mateusz i anioł",
+      "1602",
+      "Fotografia zaginionego obrazu - zniszczony w Berlinie w 1945 roku"
+    ],
+    "zh": [
+      "圣马太与天使",
+      "1602",
+      "已佚画作的照片 - 1945年在柏林被毁"
+    ],
+    "ja": [
+      "聖マタイと天使",
+      "1602",
+      "失われた絵画の写真 - 1945年にベルリンで破壊された"
+    ]
+  },
+  "jerome": {
+    "en": [
+      "SAINT JEROME WRITING",
+      "c. 1607-1608",
+      "St. John's Co-Cathedral, Valletta, Malta"
+    ],
+    "it": [
+      "San Girolamo scrivente",
+      "circa 1607-1608",
+      "Concattedrale di San Giovanni, La Valletta, Malta"
+    ],
+    "fr": [
+      "Saint Jérôme écrivant",
+      "vers 1607-1608",
+      "Cocathédrale Saint-Jean, La Valette, Malte"
+    ],
+    "de": [
+      "Der heilige Hieronymus beim Schreiben",
+      "um 1607-1608",
+      "St.-Johannes-Konkathedrale, Valletta, Malta"
+    ],
+    "nl": [
+      "De schrijvende heilige Hiëronymus",
+      "ca. 1607-1608",
+      "Sint-Janscokathedraal, Valletta, Malta"
+    ],
+    "pl": [
+      "Święty Hieronim piszący",
+      "ok. 1607-1608",
+      "Konkatedra św. Jana, Valletta, Malta"
+    ],
+    "zh": [
+      "圣哲罗姆写作",
+      "约1607-1608年",
+      "圣约翰共同主教座堂，瓦莱塔，马耳他"
+    ],
+    "ja": [
+      "執筆する聖ヒエロニムス",
+      "1607-1608年頃",
+      "聖ヨハネ准司教座聖堂、ヴァレッタ、マルタ"
+    ]
+  },
+  "wignacourt": {
+    "en": [
+      "PORTRAIT OF ALOF DE WIGNACOURT WITH HIS PAGE",
+      "c. 1607-1608",
+      "Musée du Louvre, Paris"
+    ],
+    "it": [
+      "Ritratto di Alof de Wignacourt con il paggio",
+      "circa 1607-1608",
+      "Musée du Louvre, Parigi"
+    ],
+    "fr": [
+      "Portrait d’Alof de Wignacourt avec son page",
+      "vers 1607-1608",
+      "Musée du Louvre, Paris"
+    ],
+    "de": [
+      "Bildnis des Alof de Wignacourt mit seinem Pagen",
+      "um 1607-1608",
+      "Musée du Louvre, Paris"
+    ],
+    "nl": [
+      "Portret van Alof de Wignacourt met zijn page",
+      "ca. 1607-1608",
+      "Musée du Louvre, Parijs"
+    ],
+    "pl": [
+      "Portret Alofa de Wignacourt z paziem",
+      "ok. 1607-1608",
+      "Musée du Louvre, Paryż"
+    ],
+    "zh": [
+      "阿洛夫·德·维尼亚库尔与侍童的肖像",
+      "约1607-1608年",
+      "卢浮宫，巴黎"
+    ],
+    "ja": [
+      "アロフ・ド・ウィニャクールと小姓の肖像",
+      "1607-1608年頃",
+      "ルーヴル美術館、パリ"
+    ]
+  },
+  "judith": {
+    "en": [
+      "JUDITH BEHEADING HOLOFERNES",
+      "c. 1598-1599",
+      "Palazzo Barberini, Rome"
+    ],
+    "it": [
+      "Giuditta decapita Oloferne",
+      "circa 1598-1599",
+      "Palazzo Barberini, Roma"
+    ],
+    "fr": [
+      "Judith décapitant Holopherne",
+      "vers 1598-1599",
+      "Palazzo Barberini, Rome"
+    ],
+    "de": [
+      "Judith enthauptet Holofernes",
+      "um 1598-1599",
+      "Palazzo Barberini, Rom"
+    ],
+    "nl": [
+      "Judith onthoofdt Holofernes",
+      "ca. 1598-1599",
+      "Palazzo Barberini, Rome"
+    ],
+    "pl": [
+      "Judyta odcina głowę Holofernesowi",
+      "ok. 1598-1599",
+      "Palazzo Barberini, Rzym"
+    ],
+    "zh": [
+      "朱迪丝斩下荷罗孚尼的头颅",
+      "约1598-1599年",
+      "巴贝里尼宫，罗马"
+    ],
+    "ja": [
+      "ホロフェルネスの首を斬るユディト",
+      "1598-1599年頃",
+      "バルベリーニ宮、ローマ"
+    ]
+  },
+  "beheading": {
+    "en": [
+      "THE BEHEADING OF SAINT JOHN THE BAPTIST",
+      "1608",
+      "St. John’s Co-Cathedral, Valletta, Malta"
+    ],
+    "it": [
+      "Decollazione di san Giovanni Battista",
+      "1608",
+      "Concattedrale di San Giovanni, La Valletta, Malta"
+    ],
+    "fr": [
+      "La Décollation de saint Jean-Baptiste",
+      "1608",
+      "Cocathédrale Saint-Jean, La Valette, Malte"
+    ],
+    "de": [
+      "Die Enthauptung Johannes des Täufers",
+      "1608",
+      "St.-Johannes-Konkathedrale, Valletta, Malta"
+    ],
+    "nl": [
+      "De onthoofding van Johannes de Doper",
+      "1608",
+      "Sint-Janscokathedraal, Valletta, Malta"
+    ],
+    "pl": [
+      "Ścięcie świętego Jana Chrzciciela",
+      "1608",
+      "Konkatedra św. Jana, Valletta, Malta"
+    ],
+    "zh": [
+      "施洗者圣约翰被斩首",
+      "1608",
+      "圣约翰共同主教座堂，瓦莱塔，马耳他"
+    ],
+    "ja": [
+      "洗礼者聖ヨハネの斬首",
+      "1608",
+      "聖ヨハネ准司教座聖堂、ヴァレッタ、マルタ"
+    ]
+  }
+}

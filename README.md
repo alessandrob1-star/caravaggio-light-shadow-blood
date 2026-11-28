@@ -112,15 +112,15 @@ Applied in the prototype through restrained backgrounds, centred imagery and spa
 
 ### Language selection across anecdotes and helpers
 
-The language selector applies to both the **short anecdotes beneath the artwork details** and the **longer explanations opened through the gold helper buttons**. Selecting a language displays the corresponding stored translations throughout the prototype, so visitors can explore both levels of storytelling in their chosen language.
+The language selector applies to both the **short anecdotes beneath the artwork details** and the **longer explanations opened through the gold helper buttons**. Selecting a language displays the corresponding stored translations throughout the website, so visitors can explore both levels of storytelling in their chosen language.
 
-The examples below show anecdotes in Italian and English; the helper screenshots that follow show the longer explanations in Polish, German and Japanese. All eight language versions are saved in Figma, without runtime translation API calls.
+The website examples below show anecdotes in Italian and English; the helper screenshots that follow show longer explanations in Polish, German and Japanese. The Assessment 1 Figma prototype retains its eight saved language versions. The website loads stored JSON translations without runtime translation API calls.
 
 | SHADOW - Saint Matthew and the Angel · Italian | BLOOD - Judith Beheading Holofernes · English |
 | --- | --- |
-| ![Saint Matthew and the Angel detail with its Italian anecdote](assets/screenshots/shadow-matthew-anecdote-it.png) | ![Judith detail with its English anecdote](assets/screenshots/blood-judith-anecdote-en.png) |
+| ![Assessment 2 website showing Saint Matthew and the Angel with its Italian anecdote](assets/screenshots/shadow-matthew-anecdote-it-assessment-2.png) | ![Assessment 2 website showing the Judith detail with its English anecdote](assets/screenshots/blood-judith-anecdote-en-assessment-2.png) |
 
-*These screenshots show the Assessment 1 prototype as captured on 25 October 2026.*
+*These screenshots show the Assessment 2 website.*
 
 ## Focused helpers
 
@@ -157,7 +157,7 @@ After each page load, a blue hand appears beside the first Medusa button that be
 
 The website content archive contains **20 details**, each with a short anecdote and a longer explanation in eight languages, giving **320 text entries**. Stored translations also cover artwork descriptions, gallery labels, Credits and the complete Accessibility document. The language selector loads the saved text and updates the reading language of translated content and controls.
 
-Italian anecdotes and explanations were written for the project. The website uses [the multilingual content archive](data/texts.json), [artwork descriptions and gallery labels](data/whatwg-screen-reader-artwork-descriptions.json), [screen-reader control labels](scripts/whatwg-screen-reader-controls.js), [Credits translations](data/credits-translations.json) and [Accessibility document translations](data/whatwg-accessibility-translations.json).
+Italian anecdotes and explanations were written for the project. The website uses [the multilingual content archive](data/texts.json), [artwork descriptions and gallery labels](data/whatwg-screen-reader-artwork-descriptions.json), [complete-artwork captions](data/artwork-captions.json), [screen-reader control labels](scripts/whatwg-screen-reader-controls.js), [Credits translations](data/credits-translations.json) and [Accessibility document translations](data/whatwg-accessibility-translations.json).
 
 [Read the Assessment 1 multilingual text archive](docs/translations/caravaggio-anecdotes-and-helpers-8-languages.txt)
 
@@ -192,10 +192,16 @@ Implemented in HTML, CSS and JavaScript. Hosted on Amazon S3 through CloudFront 
 | **Gallery navigation** | Horizontal snapping, mouse dragging, dot buttons and a scrollbar for the smallest windows |
 | **Responsive layouts** | Artwork, captions and navigation adapt to desktop, tablet and smaller windows |
 | **Explanation dialogs** | Native HTML dialogs with Escape handling, focus restoration and text scrolling inside the bordered panel while the artwork detail remains stationary |
-| **Eight languages** | Stored translations for section titles, anecdotes, explanations, artwork descriptions, control labels, Credits and the complete Accessibility document |
+| **Eight languages** | Stored translations for section titles, complete-artwork captions, anecdotes, explanations, artwork descriptions, control labels, Credits and the complete Accessibility document |
 | **Video controls** | Play, pause and sound controls, with a translated montage description and music credit for screen readers |
 | **Credits and Accessibility** | A black information section with multilingual Credits and a technical document connected by a reversible side arrow |
 | **Reduced motion** | Gallery navigation, information-screen navigation and the Medusa hint respect the reduced-motion preference |
+
+### Credits
+
+<img src="assets/screenshots/credits-screen-assessment-2.png" alt="Assessment 2 website Credits section with project background and the side arrow to Accessibility" width="960" />
+
+### Accessibility
 
 The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) records the HTML implementation and accessibility checks. Its [online reading screen](https://dgn3qdx78alyc.cloudfront.net/#accessibility) is available in eight languages. The [development log](docs/development-log.md) records the project’s progress.
 

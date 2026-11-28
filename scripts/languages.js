@@ -103,6 +103,32 @@ async function getArtworkUpdates(language) {
     });
 }
 
+// Validate the visible title, date and collection text for every complete artwork.
+let artworkCaptionsRequest;
+async function getArtworkCaptionUpdates(language) {
+    if (!artworkCaptionsRequest) {
+        artworkCaptionsRequest = fetch("data/artwork-captions.json?v=20261128-1")
+            .then(function (response) {
+                if (!response.ok) throw new Error("The artwork captions could not be loaded.");
+                return response.json();
+            }).catch(function (error) {
+                artworkCaptionsRequest = undefined;
+                throw error;
+            });
+    }
+    const archive = await artworkCaptionsRequest;
+    return Array.from(document.querySelectorAll(".artwork-caption"), function (caption) {
+        const id = caption.closest("figure").id;
+        const lines = archive[id]?.[language];
+        const spans = Array.from(caption.querySelectorAll(":scope > span"));
+        if (!Array.isArray(lines) || lines.length !== spans.length ||
+            !lines.every(function (line) { return typeof line === "string" && line.trim(); })) {
+            throw new Error("The artwork caption translation is incomplete.");
+        }
+        return { caption, spans, lines };
+    });
+}
+
 // Load every anecdote before changing the displayed language.
 languageButtons.forEach(function (button) {
     button.addEventListener("click", async function () {
@@ -119,10 +145,11 @@ languageButtons.forEach(function (button) {
 
         try {
             // Load all section titles before updating the page.
-            const [sectionTitles, artworks, creditsTranslation] = await Promise.all([
+            const [sectionTitles, artworks, creditsTranslation, artworkCaptions] = await Promise.all([
                 getSectionTitles(language),
                 getArtworkUpdates(language),
-                getCreditsTranslation(language)
+                getCreditsTranslation(language),
+                getArtworkCaptionUpdates(language)
             ]);
             const updates = await Promise.all(
                 Array.from(detailButtons).map(async function (detailButton) {
@@ -146,6 +173,13 @@ languageButtons.forEach(function (button) {
                     button.lang = languageTag;
                     button.setAttribute("aria-label", entry.label);
                 }
+            });
+
+            artworkCaptions.forEach(function ({ caption, spans, lines }) {
+                caption.lang = languageTag;
+                spans.forEach(function (span, index) {
+                    span.textContent = index === 0 ? lines[index].toLocaleUpperCase(language) : lines[index];
+                });
             });
 
             // Replace only the anecdote lines, preserving each helper button.

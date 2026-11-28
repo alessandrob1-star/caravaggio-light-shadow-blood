@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="styles/credits.css?v=20261128-9">
     <link rel="stylesheet" href="styles/credits-gallery.css?v=20261128-6">
     <script src="scripts/credits-gallery.js?v=20261128-3" defer></script>
-    <script type="module" src="scripts/accessibility.js?v=20261128-3"></script>
+    <script type="module" src="scripts/accessibility.js?v=20261128-captions2"></script>
     <!-- Set the initial horizontal position of each chapter gallery. -->
     <link rel="stylesheet" href="styles/medusa-hint.css?v=20261128-7">
     <script src="scripts/medusa-hint.js?v=20261128-3" defer></script>
@@ -34,9 +34,9 @@
     <!-- Manage playback and sound for the introductory video. -->
     <script type="module" src="scripts/audio.js?v=20261128-reader1"></script>
     <!-- Load language selection and content updates. -->
-    <script type="module" src="scripts/languages.js?v=20261128-credits1"></script>
+    <script type="module" src="scripts/languages.js?v=20261128-captions1"></script>
     <!-- Load the helper controls and their content reader as JavaScript modules. -->
-    <script type="module" src="scripts/helpers.js?v=20261128-credits1"></script>
+    <script type="module" src="scripts/helpers.js?v=20261128-captions1"></script>
 </head>
 <body>
     <!-- Skip link to the main content. -->
@@ -1097,6 +1097,7 @@
 <li>
 <p><strong>Multiline anecdotes.</strong> <code>index.html</code> and <code>scripts/languages.js</code> use <code>br</code> to preserve sentence breaks in captions, including after a language change. The sentence separation was checked with NVDA in a local preview. <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-br-element">WHATWG · The br element</a></p>
 </li>
+<li><p><strong>Complete-artwork captions.</strong> Visible titles, dates and collection or status notes for 13 complete artworks are stored in <code>data/artwork-captions.json</code>; <code>scripts/languages.js</code> updates them and their <code>lang</code> attributes with the selected language. Automated Chrome checks on AWS verified all 104 captions in eight languages, including Saint Matthew’s lost-painting note, without horizontal caption overflow on desktop or mobile.</p></li>
 </ul>
 <h4>Screen-reader verification</h4>
 <p>On the live AWS site, each image description, gallery button label, anecdote and explanation in Light, Shadow and Blood was verified individually through manual keyboard and screen-reader checks with NVDA 2026.3.1 and Chrome on Windows. The eight languages accounted for 264 image description checks, 264 gallery label checks, 160 anecdote checks and 160 explanation checks. In each of the 160 dialog checks, Escape returned focus to the button that opened it. Image and gallery button language tags were also checked in Chrome.</p>

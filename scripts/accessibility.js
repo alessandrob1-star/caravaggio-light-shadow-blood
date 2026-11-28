@@ -1,4 +1,4 @@
-import { getSelectedLanguage } from "./languages.js?v=20261128-credits1";
+import { getSelectedLanguage } from "./languages.js?v=20261128-captions1";
 
 const content = document.querySelector(".accessibility-content");
 const panel = document.getElementById("accessibility");
@@ -44,7 +44,7 @@ async function updateDocumentLanguage() {
     content.setAttribute("aria-busy", "true");
     try {
         if (!archiveRequest) {
-            archiveRequest = fetch("data/whatwg-accessibility-translations.json?v=20261128-3")
+            archiveRequest = fetch("data/whatwg-accessibility-translations.json?v=20261128-4")
                 .then((response) => {
                     if (!response.ok) throw new Error("The document translations could not be loaded.");
                     return response.json();

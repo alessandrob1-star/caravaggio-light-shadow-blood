@@ -12,6 +12,8 @@
 
 - **Multiline anecdotes.** `index.html` and `scripts/languages.js` use `br` to preserve sentence breaks in captions, including after a language change. The sentence separation was checked with NVDA in a local preview. [WHATWG · The br element](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-br-element)
 
+- **Complete-artwork captions.** Visible titles, dates and collection or status notes for 13 complete artworks are stored in `data/artwork-captions.json`; `scripts/languages.js` updates them and their `lang` attributes with the selected language. Automated Chrome checks on AWS verified all 104 captions in eight languages, including Saint Matthew’s lost-painting note, without horizontal caption overflow on desktop or mobile.
+
 ## Screen-reader verification
 
 On the live AWS site, each image description, gallery button label, anecdote and explanation in Light, Shadow and Blood was verified individually through manual keyboard and screen-reader checks with NVDA 2026.3.1 and Chrome on Windows. The eight languages accounted for 264 image description checks, 264 gallery label checks, 160 anecdote checks and 160 explanation checks. In each of the 160 dialog checks, Escape returned focus to the button that opened it. Image and gallery button language tags were also checked in Chrome.
