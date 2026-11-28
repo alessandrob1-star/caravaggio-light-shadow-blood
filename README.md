@@ -13,7 +13,7 @@
 
 </div>
 
-![Opening screen in the Figma preview, with the introductory video and language selector](assets/screenshots/opening-preview.png)
+![Assessment 2 website opening screen with the introductory video, playback controls and language selector](assets/screenshots/website-opening-assessment-2.png)
 
 ## The experience
 
@@ -142,9 +142,11 @@ The screenshots show the prototype’s overlay frames. In the website, the expla
 
 ### Button feedback
 
-The website’s gold Medusa buttons and explanation close control brighten with a gold glow when hovered or focused with the keyboard. After each page load, a blue hand beside the first visible Medusa pulses in time with its glow until a Medusa button is activated. The hint respects reduced-motion preferences. The image below shows the Medusa helper button on the website.
+The website’s gold Medusa buttons and explanation close control brighten with a gold glow when hovered or focused with the keyboard.
 
-<img src="assets/screenshots/medusa-helper-button.jpg" alt="Basket of Fruit detail with the gold Medusa helper button on the website" width="720" />
+After each page load, a blue hand appears beside the first Medusa button that becomes visible. Its tapping gesture repeats in time with the Medusa’s gold glow to indicate that the button opens an explanation. The hand and automatic glow stop when a Medusa button is activated. Refreshing the page restores the hint. With reduced motion enabled, the hand remains still and the automatic glow is disabled.
+
+<img src="assets/screenshots/medusa-hand-hint-assessment-2.png" alt="Basket of Fruit detail with the gold Medusa button and blue hand hint on the Assessment 2 website" width="960" />
 
 ## Eight languages
 
