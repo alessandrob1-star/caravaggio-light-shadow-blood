@@ -67,18 +67,18 @@
 - Merged centred vertical section snapping into the main branch.
 - Hid previous gallery bars while keeping the upward arrows visible and adjusted the position of Shadow’s navigation controls.
 
-**24 November 2026 - WHATWG HTML Living Standard**
+**24 November 2026 - WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility (AAA)**
 
 - Matched the language of gallery title buttons to their translated headings (v2.80).
 - Moved keyboard focus to the selected chapter heading and manually checked all three chapters with NVDA and Chrome.
 
-**26 November 2026 - WHATWG HTML Living Standard**
+**26 November 2026 - WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility (AAA)**
 
 - Published alternative text and short gallery labels in eight languages for all nine images in Light.
 - Verified all 72 image descriptions and 72 gallery labels with NVDA and Chrome on the live site. In all eight languages, checked the six anecdotes and explanations and confirmed that Escape closes each dialog and returns focus to its opening button.
 - Published Shadow’s alternative text and gallery labels in eight languages. Verified 112 descriptions and 112 labels on the live site with NVDA and Chrome, and checked all eight anecdotes and explanations in each language, including focus restoration after Escape.
 
-**27-28 November 2026 - WHATWG HTML Living Standard**
+**27-28 November 2026 - WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility (AAA)**
 
 - Published alternative text and gallery labels for all ten images in Blood in eight languages. Verified the descriptions, gallery labels, anecdotes, explanations and focus restoration with NVDA and Chrome.
 - Aligned the live AWS site with GitHub and documented the HTML implementation and accessibility checks.
