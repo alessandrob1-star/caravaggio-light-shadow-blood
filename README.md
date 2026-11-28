@@ -19,9 +19,9 @@
 
 A painting first. A detail next. A story when you choose to look closer.
 
-This project explores Caravaggio through three visual chapters: **LIGHT**, **SHADOW** and **BLOOD**. Full paintings establish context; selected details and short anecdotes invite visitors to pause, interpret and discover the person behind the work. Gold helper buttons reveal longer explanations without crowding the gallery.
+This project explores Caravaggio through three visual chapters: **LIGHT**, **SHADOW** and **BLOOD**. Full paintings establish context; selected details and short anecdotes invite visitors to pause, interpret and discover the person behind the work. Gold Medusa buttons reveal longer explanations without crowding the gallery.
 
-The experience uses contrasting backgrounds, expressive typography and generous space around the artwork. Visitors move horizontally within each chapter and vertically between chapters.
+The experience uses contrasting backgrounds, expressive typography and generous space around the artwork. Visitors move horizontally within each chapter and vertically between chapters. Below Blood, a black Credits section connects horizontally to the Accessibility document through a reversible side arrow.
 
 ## Explore the website
 
@@ -29,7 +29,8 @@ The experience uses contrasting backgrounds, expressive typography and generous 
 2. Choose a language using the selector on the opening screen.
 3. Scroll vertically between chapters and horizontally to explore their paintings and details.
 4. Select a gold helper button to focus on an image and its explanation.
-5. Close the explanation with **×**, Escape or a click outside its gold-bordered text panel.
+5. Scroll longer explanations inside the gold-bordered panel while the artwork detail remains stationary. Close with **×**, Escape or a click outside the panel.
+6. Below Blood, read the Credits or use the side arrow to open the Accessibility document. Both follow the selected language.
 
 **Current stage - Assessment 2, working website.** Implemented in HTML, CSS and JavaScript and deployed on Amazon S3 and CloudFront. The repository contains the website source, its content and technical documentation. The Assessment 1 Figma prototype and submitted report are retained as earlier project deliverables.
 
@@ -141,7 +142,7 @@ The screenshots show the prototype’s overlay frames. In the website, the expla
 
 ### Button feedback
 
-The website’s gold Medusa buttons and explanation close control brighten with a gold glow when hovered or focused with the keyboard. The image below shows the Medusa helper button on the website.
+The website’s gold Medusa buttons and explanation close control brighten with a gold glow when hovered or focused with the keyboard. After each page load, a blue hand beside the first visible Medusa pulses in time with its glow until a Medusa button is activated. The hint respects reduced-motion preferences. The image below shows the Medusa helper button on the website.
 
 <img src="assets/screenshots/medusa-helper-button.jpg" alt="Basket of Fruit detail with the gold Medusa helper button on the website" width="720" />
 
@@ -152,9 +153,9 @@ The website’s gold Medusa buttons and explanation close control brighten with 
 <img src="assets/screenshots/language-selector.png" alt="The eight-language selector in the Figma prototype, with Italian selected" width="280" />
 
 
-The website content archive contains **20 details**, each with a short anecdote and a longer explanation in eight languages, giving **320 text entries**. The translations are stored in JSON files. The language selector loads the saved text and updates the reading language of translated content and controls.
+The website content archive contains **20 details**, each with a short anecdote and a longer explanation in eight languages, giving **320 text entries**. Stored translations also cover artwork descriptions, gallery labels, Credits and the complete Accessibility document. The language selector loads the saved text and updates the reading language of translated content and controls.
 
-Italian anecdotes and explanations were written for the project. The website uses [the multilingual content archive](data/texts.json), [artwork descriptions and gallery labels](data/whatwg-screen-reader-artwork-descriptions.json), and [screen-reader control labels](scripts/whatwg-screen-reader-controls.js).
+Italian anecdotes and explanations were written for the project. The website uses [the multilingual content archive](data/texts.json), [artwork descriptions and gallery labels](data/whatwg-screen-reader-artwork-descriptions.json), [screen-reader control labels](scripts/whatwg-screen-reader-controls.js), [Credits translations](data/credits-translations.json) and [Accessibility document translations](data/whatwg-accessibility-translations.json).
 
 [Read the Assessment 1 multilingual text archive](docs/translations/caravaggio-anecdotes-and-helpers-8-languages.txt)
 
@@ -164,7 +165,7 @@ Italian anecdotes and explanations were written for the project. The website use
 | --- | --- |
 | **Name** | Alessandro Benevelli |
 | **University** | [Open Institute of Technology - OPIT](https://www.opit.com/) |
-| **Degree** | Bachelor of Science in Computer Science |
+| **Degree** | Bachelor of Science (Honours) in Computer Science |
 | **Course** | COMP-2002 - Web Development, Fall 2026 |
 | **Professor** | Filip Biały |
 | **Current deliverable** | Assessment 2 - Working web development project |
@@ -188,12 +189,13 @@ Implemented in HTML, CSS and JavaScript. Hosted on Amazon S3 through CloudFront 
 | **Chapter navigation** | Vertical scroll snapping centres chapters and restores their horizontal position to the section title |
 | **Gallery navigation** | Horizontal snapping, mouse dragging, dot buttons and a scrollbar for the smallest windows |
 | **Responsive layouts** | Artwork, captions and navigation adapt to desktop, tablet and smaller windows |
-| **Explanation dialogs** | Native HTML dialogs with Escape handling, focus restoration and scrollable explanation text |
-| **Eight languages** | Stored translations for section titles, anecdotes, explanations, artwork descriptions and control labels |
-| **Video controls** | Play, pause and sound controls for the introductory montage |
-| **Reduced motion** | Navigation respects the browser’s reduced-motion preference |
+| **Explanation dialogs** | Native HTML dialogs with Escape handling, focus restoration and text scrolling inside the bordered panel while the artwork detail remains stationary |
+| **Eight languages** | Stored translations for section titles, anecdotes, explanations, artwork descriptions, control labels, Credits and the complete Accessibility document |
+| **Video controls** | Play, pause and sound controls, with a translated montage description and music credit for screen readers |
+| **Credits and Accessibility** | A black information section with multilingual Credits and a technical document connected by a reversible side arrow |
+| **Reduced motion** | Gallery navigation, information-screen navigation and the Medusa hint respect the reduced-motion preference |
 
-The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) records the HTML implementation and accessibility checks. The [development log](docs/development-log.md) records the project’s progress.
+The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) records the HTML implementation and accessibility checks. Its [online reading screen](https://dgn3qdx78alyc.cloudfront.net/#accessibility) is available in eight languages. The [development log](docs/development-log.md) records the project’s progress.
 
 A later phase proposes a gallery-style guestbook using API Gateway, Lambda and DynamoDB, with submission moderation through Amazon Nova on Amazon Bedrock. These are planned project choices; they are not implemented in the current website or required technologies prescribed by the syllabus.
 
@@ -208,13 +210,15 @@ A later phase proposes a gallery-style guestbook using API Gateway, Lambda and D
 | [Work plan](docs/work-plan-2026-2027.md) | Development phases from October 2026 to January 2027 |
 | [Translation archive](docs/translations/caravaggio-anecdotes-and-helpers-8-languages.txt) | Italian anecdotes and helpers alongside all seven translations |
 | [Credits](docs/credits.md) | Project contribution, visual references and media sources |
-| [Screenshots](assets/screenshots) | Assessment 1 prototype captures and design references |
+| [Screenshots](assets/screenshots) | Assessment 1 prototype captures, website examples and design references |
 | [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) | HTML implementation and accessibility checks |
 | [Development log](docs/development-log.md) | Website development milestones |
 
 All project documentation is in English. The translation archive retains its multilingual content.
 
 ## Opening video and music credits
+
+The introductory video is hosted on AWS and is not included in the current repository files.
 
 The introductory video was assembled by selecting, trimming and joining scenes from **_Caravaggio - L’anima e il sangue_** (Italian theatrical release: 2018), a **Sky / Sky Arte and Magnitudo Film** production, directed by **Jesus Garces Lambert**, with cinematography by **Massimiliano Gatti**, distributed by **Nexo Digital**. The montage uses selected and re-edited excerpts. The original footage is credited to the film’s creators.
 
