@@ -101,3 +101,6 @@
 - Added screenshots of Windows high-contrast gallery navigation, a narrow-screen explanation and the NVDA Speech Viewer transcript to the technical document, and updated the v2.93 release notes.
 - Added a blue Medusa interaction hint with synchronised emblem feedback after each page load, stopping on activation and respecting reduced-motion preferences. Removed the OPIT and COMP-2002 footer links.
 - Kept long explanations inside the bordered text panel. Verified all 20 English explanations on AWS at three viewport sizes, confirming that text scrolling leaves the crop stationary, and recorded the 60 checks in the technical document.
+- Added the Accessibility screen to the left of Credits with a reversible side arrow, keyboard focus management and reduced-motion support. Removed the unrelated footer note from the technical document and kept visual examples in the repository document.
+- Added the complete online technical document in all eight site languages through a separate translation archive. Updated reading-language attributes, paragraph indentation and responsive criteria-table labels and layout.
+- Verified all eight languages on AWS at three viewport sizes, including reference links, contained text, table layout and keyboard navigation, and recorded the automated browser checks in the technical document.

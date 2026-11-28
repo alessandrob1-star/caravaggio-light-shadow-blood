@@ -53,7 +53,15 @@ A short montage description is available in all eight languages through `aria-de
 
 **Explanation scrolling.** Long explanations scroll inside the bordered panel while the crop and close control remain outside the scrolling text. Automated Chrome checks on AWS covered all 20 English explanations at 1440 x 900, 1000 x 820 and 390 x 844 CSS pixels. Across these 60 checks, scrolling the text did not move the crop, the panel stayed within the viewport and no outer dialog overflow was detected.
 
-**Footer.** OPIT and COMP-2002 remain visible as plain text without links.
+## Accessibility reading screen
+
+The technical document is available in eight languages in a dedicated screen to the left of Credits. Native buttons provide reversible horizontal navigation and move keyboard focus to the destination heading. The reading language follows the site selection; the document has structured headings and a keyboard-focusable vertical reading area. Reduced-motion preferences disable the navigation animation.
+
+**Verified presentation on AWS.** Text contrast is 16.27:1 and link contrast is 12.95:1 against black, exceeding the 7:1 threshold in [WCAG 2.2 1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html). At 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels, measured English lines contained at most 75 characters and no page-level horizontal overflow was detected. Non-list paragraphs use a 0.5-inch first-line indent; lists retain their existing alignment. The side control measured 44 x 76 CSS pixels on the narrow viewport, meeting [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html). Enter activated navigation and focus moved to the destination heading.
+The eight document versions are stored in `data/whatwg-accessibility-translations.json`. `scripts/accessibility.js` updates the complete text, heading and reading-language attribute when the site language changes. Standard references and code identifiers are preserved in every language. The criteria table uses translated labels and a wider first column; on narrow screens each criterion appears above its result, with explicit table, row and cell roles retained.
+
+Automated Chrome checks on AWS covered all eight languages at 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels. The 24 language-and-viewport combinations retained all 17 reference links without horizontal page or text overflow. Separate checks confirmed table layout in all 24 combinations, and keyboard navigation returned focus to the correct headings in all eight languages. These were automated browser checks.
+
 ## Visual examples
 
 **Gallery navigation with a Windows contrast theme enabled.** The gallery bar, position markers and selected item remain distinguishable using system colours.
