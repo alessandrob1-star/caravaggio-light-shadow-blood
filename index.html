@@ -18,6 +18,9 @@
     <link rel="stylesheet" href="styles/section-navigation.css?v=20261128-1">
     <link rel="stylesheet" href="styles/vertical-scroll.css?v=20261127-5">
     <link rel="stylesheet" href="styles/credits.css?v=20261128-9">
+    <link rel="stylesheet" href="styles/credits-gallery.css?v=20261128-6">
+    <script src="scripts/credits-gallery.js?v=20261128-3" defer></script>
+    <script type="module" src="scripts/accessibility.js?v=20261128-3"></script>
     <!-- Set the initial horizontal position of each chapter gallery. -->
     <link rel="stylesheet" href="styles/medusa-hint.css?v=20261128-7">
     <script src="scripts/medusa-hint.js?v=20261128-3" defer></script>
@@ -1068,6 +1071,85 @@
             </div>
         </section>
         <section id="credits" class="credits-section" aria-labelledby="credits-title" lang="en">
+            <div class="credits-horizontal-scroll" aria-label="Accessibility and Credits">
+                <div class="credits-horizontal-track">
+                    <section id="accessibility" class="information-panel" lang="en" aria-labelledby="accessibility-title">
+                        <div class="information-panel-scroll" tabindex="0" aria-label="Accessibility technical document">
+                            <div class="accessibility-content">
+                                <h2 id="accessibility-title" tabindex="-1">ACCESSIBILITY</h2>
+<h3>WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility</h3>
+<p><strong>Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 2</strong><br/>
+<strong>Review date · 28 November 2026</strong></p>
+<h4>Implementation and checks</h4>
+<ul>
+<li>
+<p><strong>Artwork descriptions.</strong> Each of the 33 artwork and detail images has descriptive alternative text in all eight languages. The page loads with the English <code>alt</code> from <code>index.html</code> and updates it when a visitor selects a language. Each <code>figure</code> has a <code>figcaption</code> with artwork information or an anecdote. <a href="https://html.spec.whatwg.org/multipage/images.html#a-key-part-of-the-content">WHATWG · Images that are key content</a> · <a href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element">WHATWG · Figure and caption</a></p>
+</li>
+<li>
+<p><strong>Language changes and gallery controls.</strong> <code>data/whatwg-screen-reader-artwork-descriptions.json</code> stores descriptions and short gallery labels in eight languages. <code>scripts/languages.js</code> updates the text and <code>lang</code> of the images and native gallery buttons when a visitor selects a language. <code>scripts/gallery-controls.js</code> also copies the language of each translated chapter heading to its corresponding gallery button. <a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">WHATWG · The lang attribute</a> · <a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element">WHATWG · The button element</a></p>
+</li>
+<li>
+<p><strong>Chapter navigation.</strong> In <code>scripts/galleries.js</code>, activating a main menu link centres the chapter and moves focus to its heading. In a separate preview, manual checks confirmed that NVDA announced each chapter heading and that Tab and Shift+Tab reached the adjacent controls. <a href="https://html.spec.whatwg.org/multipage/interaction.html#focus">WHATWG · Focus</a></p>
+</li>
+<li>
+<p><strong>Artwork explanations.</strong> The detail buttons open a native <code>dialog</code> through <code>scripts/helpers.js</code>. Escape closes the dialog and returns focus to the button that opened it. <a href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element">WHATWG · The dialog element</a></p>
+</li>
+<li>
+<p><strong>Multiline anecdotes.</strong> <code>index.html</code> and <code>scripts/languages.js</code> use <code>br</code> to preserve sentence breaks in captions, including after a language change. The sentence separation was checked with NVDA in a local preview. <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-br-element">WHATWG · The br element</a></p>
+</li>
+</ul>
+<h4>Screen-reader verification</h4>
+<p>On the live AWS site, each image description, gallery button label, anecdote and explanation in Light, Shadow and Blood was verified individually through manual keyboard and screen-reader checks with NVDA 2026.3.1 and Chrome on Windows. The eight languages accounted for 264 image description checks, 264 gallery label checks, 160 anecdote checks and 160 explanation checks. In each of the 160 dialog checks, Escape returned focus to the button that opened it. Image and gallery button language tags were also checked in Chrome.</p>
+<p>The deployed HTML and JavaScript were also checked in Chrome. Enter moved focus to each of the three chapter headings. In all eight languages, the gallery title buttons matched their headings in text and language, and each anecdote retained its line structure.</p>
+<p><strong>WCAG 2.2 checks on AWS.</strong> Verified in Chrome. The footer text reached 16.27:1 contrast, and the Blood explanation and close icons reached 3.09:1. At a 320 × 256 CSS-pixel viewport, all 36 gallery buttons became fully visible when focused with Tab. Moving between buttons did not change the selected artwork. With reduced motion enabled, section and gallery navigation moved without animation.</p>
+<h4>Additional verified checks - 28 November 2026</h4>
+<table>
+<thead>
+<tr>
+<th>WCAG 2.2 criterion</th>
+<th>Verified implementation and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html"><span class="criterion-number">1.4.6</span><span class="criterion-name">Contrast (Enhanced)</span><span class="criterion-level">AAA</span></a></td>
+<td>Blood text and explanations use <code>#781012</code> on <code>#d8cdbb</code>, giving 7.106:1 contrast. The selected language uses <code>#e8c787</code> on its dark background, giving approximately 7.46:1 in all eight languages. Both exceed 7:1 for normal text.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html"><span class="criterion-number">2.5.5</span><span class="criterion-name">Target Size (Enhanced)</span><span class="criterion-level">AAA</span></a></td>
+<td>Gallery dot buttons have targets of at least 44 × 44 CSS pixels at the tested widths of 320, 800, 900, 1024, 1280 and 1920 CSS pixels. The compact language selector has a 60 × 44 target and the larger selector an 88 × 48 target. The visible flag remains compact. Main chapter links have targets of at least 44 × 44 CSS pixels, checked in all eight languages at widths of 320, 390, 900 and 1280 CSS pixels. Section arrows have targets of at least 44 × 44 CSS pixels, checked at widths of 320, 390, 800 and 1280 CSS pixels.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explanation text.</strong> The text column is centred with a maximum width of 60ch, or 32em for Chinese and Japanese, and line height 1.5. All 160 explanations were checked on AWS at 1920 × 1080 CSS pixels. The maximum measured line length was 72 characters for the European languages and 39 for Chinese and Japanese.</p>
+<p><strong>Further browser checks on AWS.</strong> Automated Chrome checks covered all 160 explanation dialogs in eight languages: opening with Enter, moving between the close button and text with Tab and Shift+Tab, closing with Escape and restoring focus. All 36 gallery buttons were activated with Enter or Space; focus alone did not change the selected artwork. Video playback with sound, muting and pausing were verified from the keyboard. At 320 × 256 CSS pixels, all 160 dialogs retained horizontally contained, scrollable text and a reachable close button with custom text spacing. With caption and explanation font sizes doubled through CSS at 640 × 450 CSS pixels, no caption clipping or horizontal text overflow was detected in the tested content. These font-size checks were performed through CSS rather than manual browser zoom. Line height 1.5 was tested across all 160 explanations at five viewport sizes. In simulated light and dark system contrast themes, the gallery bar, dots and selected item remained distinguishable using system colours. These automated browser checks complement the manual NVDA checks described above.</p>
+<h4>Credits</h4>
+<p>The Credits section uses semantic headings and eight stored language versions in <code>data/credits-translations.json</code>. <code>scripts/credits.js</code> updates text, link labels and reading-language attributes through the site language selector.</p>
+<p><strong>Verified AAA criteria.</strong> Text contrast is 16.27:1 on black, meeting <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">WCAG 2.2 1.4.6 Contrast (Enhanced)</a>. LinkedIn and GitHub targets measure 48 x 48 CSS pixels in all eight languages, meeting <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">2.5.5 Target Size (Enhanced)</a>.</p>
+<p><strong>Browser checks on AWS.</strong> Automated Chrome checks covered all eight languages at widths of 320, 390, 1280 and 1920 CSS pixels. Measured lines contained at most 70 characters for European languages and 34 for Chinese and Japanese. Line height is 1.6. Text doubled through CSS and custom text spacing caused no horizontal overflow in the tested configurations. Social links remained keyboard accessible, section arrows moved focus to the destination heading, and the footer remained reachable.</p>
+<h4>Introductory video and footer</h4>
+<p>A short montage description is available in all eight languages through <code>aria-describedby</code>. The screen-reader status places it before the music title and composer; the reading language follows the site selector.</p>
+<p><strong>Verified AAA criteria.</strong> The Play/Pause and sound controls measure 48 x 48 CSS pixels, meeting <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">2.5.5 Target Size (Enhanced)</a>. Both operate with Enter and Space, satisfying <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception.html">2.1.3 Keyboard (No Exception)</a> for these controls. Footer text contrast is 16.27:1, meeting <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">1.4.6 Contrast (Enhanced)</a>.</p>
+<p><strong>Verification on AWS.</strong> Automated Chrome checks in all eight languages confirmed the description in the accessibility tree, description-before-credit ordering, reading-language attributes, keyboard playback and sound controls, target sizes and the footer course information.</p>
+<h4>Medusa hint and explanation scrolling</h4>
+<p><strong>Medusa interaction hint.</strong> A decorative blue hand appears beside the first visible Medusa button after each page load. Its repeating gesture is synchronised with the emblem glow and stops when a Medusa button is activated. The hand is hidden from assistive technology and does not intercept pointer input. Reduced-motion preferences disable both animations. <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.2 2.3.3 Animation from Interactions</a></p>
+<p><strong>Explanation scrolling.</strong> Long explanations scroll inside the bordered panel while the crop and close control remain outside the scrolling text. Automated Chrome checks on AWS covered all 20 English explanations at 1440 x 900, 1000 x 820 and 390 x 844 CSS pixels. Across these 60 checks, scrolling the text did not move the crop, the panel stayed within the viewport and no outer dialog overflow was detected.</p>
+
+
+
+<h4>Accessibility reading screen</h4>
+<p>The technical document is available in eight languages in a dedicated screen to the left of Credits. Native buttons provide reversible horizontal navigation and move keyboard focus to the destination heading. The reading language follows the site selection; the document has structured headings and a keyboard-focusable vertical reading area. Reduced-motion preferences disable the navigation animation.</p>
+<p><strong>Verified presentation on AWS.</strong> Text contrast is 16.27:1 and link contrast is 12.95:1 against black, exceeding the 7:1 threshold in <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">WCAG 2.2 1.4.6 Contrast (Enhanced)</a>. At 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels, measured English lines contained at most 75 characters and no page-level horizontal overflow was detected. Non-list paragraphs use a 0.5-inch first-line indent; lists retain their existing alignment. The side control measured 44 x 76 CSS pixels on the narrow viewport, meeting <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">2.5.5 Target Size (Enhanced)</a>. Enter activated navigation and focus moved to the destination heading.</p>
+
+<p>The eight document versions are stored in <code>data/whatwg-accessibility-translations.json</code>. <code>scripts/accessibility.js</code> updates the complete text, heading and reading-language attribute when the site language changes. Standard references and code identifiers are preserved in every language. The criteria table uses translated labels and a wider first column; on narrow screens each criterion appears above its result, with explicit table, row and cell roles retained.</p>
+<p>Automated Chrome checks on AWS covered all eight languages at 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels. The 24 language-and-viewport combinations retained all 17 reference links without horizontal page or text overflow. Separate checks confirmed table layout in all 24 combinations, and keyboard navigation returned focus to the correct headings in all eight languages. These were automated browser checks.</p>
+
+                            </div>
+                        </div>
+                    </section>
+                    <section id="credits-panel" class="information-panel" aria-labelledby="credits-title">
+                        <div class="information-panel-scroll" tabindex="0" aria-labelledby="credits-title">
+
             <div class="credits-content">
                 <h2 id="credits-title">CREDITS</h2>
                 <p>Conceived, designed and developed in 2026 by Alessandro Benevelli for the COMP-2002 Web Development course, taught by Dr. Filip Biały, as part of the Bachelor of Science (Honours) in Computer Science at the Open Institute of Technology (OPIT).</p>
@@ -1095,6 +1177,16 @@
             <footer class="credits-footer" role="contentinfo" lang="en">
                 <p>Alessandro Benevelli - Open Institute of Technology 2026 - BSc (Hons) Computer Science - COMP-2002 - Web Development</p>
             </footer>
+        
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <button class="information-arrow" type="button" aria-controls="accessibility" aria-labelledby="accessibility-title" lang="en">
+                <svg viewBox="0 0 180 42" aria-hidden="true" focusable="false">
+                    <path d="M60 3H120V18H170L90 39 10 18H60Z"></path>
+                </svg>
+            </button>
         </section>
     </main>
 
