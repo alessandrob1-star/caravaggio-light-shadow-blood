@@ -77,6 +77,10 @@ function updateActiveChapter() {
     }
 
     const screenCentre = window.innerHeight / 2;
+    const preface = document.getElementById("preface");
+    const prefaceBounds = preface.getBoundingClientRect();
+    const prefaceIsActive = prefaceBounds.top <= screenCentre &&
+        prefaceBounds.bottom > screenCentre;
 
     const activeGallery = galleries.find(function (gallery) {
         const bounds = gallery.chapter.getBoundingClientRect();
@@ -85,14 +89,16 @@ function updateActiveChapter() {
             bounds.bottom > screenCentre;
     });
 
-    const nextChapter = activeGallery ? activeGallery.chapter : null;
+    const nextChapter = prefaceIsActive
+        ? preface
+        : activeGallery ? activeGallery.chapter : null;
 
     // Reset a gallery only when entering a different section.
     if (nextChapter === activeChapter) return;
 
     activeChapter = nextChapter;
 
-    if (activeGallery) {
+    if (activeGallery && activeGallery.chapter === nextChapter) {
         showGalleryTitle(activeGallery);
     }
 }

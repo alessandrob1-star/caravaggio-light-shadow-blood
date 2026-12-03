@@ -6,7 +6,7 @@
     <title>Caravaggio - Light, Shadow, Blood</title>
     <meta name="description" content="Explore Caravaggio's paintings, life and contradictions through Light, Shadow and Blood, with artwork details and stories in eight languages.">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/medusa-favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=20261203-video-title-effects">
+    <link rel="stylesheet" href="styles.css?v=20261203-home-preface">
     <link rel="stylesheet" href="styles/gallery.css?v=20261127-7">
     <link rel="stylesheet" href="styles/light.css?v=20261115-22">
     <link rel="stylesheet" href="styles/shadow.css?v=20261116-7">
@@ -24,13 +24,13 @@
     <!-- Set the initial horizontal position of each chapter gallery. -->
     <link rel="stylesheet" href="styles/medusa-hint.css?v=20261128-7">
     <script src="scripts/medusa-hint.js?v=20261128-3" defer></script>
-    <script src="scripts/galleries.js?v=20261118-1" defer></script>
+    <script src="scripts/galleries.js?v=20261203-home-preface" defer></script>
     <!-- Connect the manual gallery navigation buttons. -->
     <script src="scripts/gallery-controls.js?v=20261127-7" defer></script>
     <!-- Support mouse dragging and centre the nearest item on release. -->
     <script src="scripts/gallery-drag.js?v=20261118-1" defer></script>
     <!-- Connect the opening arrow to the next section. -->
-    <script src="scripts/section-navigation.js?v=20261128-credits2" defer></script>
+    <script src="scripts/section-navigation.js?v=20261203-home-preface" defer></script>
     <!-- Manage playback and sound for the introductory video. -->
     <script type="module" src="scripts/audio.js?v=20261203-video-title-effects"></script>
     <!-- Load language selection and content updates. -->
@@ -255,14 +255,35 @@
             </video>
         </div>
 
-        <!-- Navigate from Home to Light below the video frame. -->
+        <!-- Navigate from Home to the preface below the video frame. -->
         <div class="home-section-navigation">
-            <a class="home-next-section section-arrow" href="#light" data-previous-section="home" data-next-section="light" aria-labelledby="light-title">
+            <a class="home-next-section section-arrow" href="#preface" data-previous-section="home" data-next-section="preface" aria-labelledby="preface-title">
                 <svg viewBox="0 0 180 42" aria-hidden="true" focusable="false">
                     <path d="M60 3H120V18H170L90 39 10 18H60Z"></path>
                 </svg>
             </a>
         </div>
+
+        <!-- Introduce the journey before the first chapter. -->
+        <section id="preface" class="preface-section" aria-labelledby="preface-title">
+            <div class="preface-content" lang="it">
+                <h2 id="preface-title" class="preface-title">UN VIAGGIO NELLA VITA DI CARAVAGGIO</h2>
+                <p>Un viaggio emozionale attraverso le opere di Caravaggio: un'esperienza visiva dentro il mondo e la vita di un uomo che trasformava la realtà in pittura.</p>
+                <p>Ogni dettaglio custodisce un aneddoto enigmatico, in attesa di essere svelato. Dietro ciascuno si cela un frammento della sua personalità, della sua arte e delle vicende che hanno segnato la sua vita inquieta.</p>
+                <p>Si comincia nella luce, che rivela e scolpisce la materia, la verità, perfino il divino. Si scende nell'ombra, che è la sua: le condanne, i rifiuti, l'angoscia di un uomo che si mostra attraverso i propri quadri. E si arriva al sangue, dove fede, amicizia e potere si intrecciano alla violenza, fino al punto in cui la pittura e la vita diventano la stessa cosa.</p>
+            </div>
+
+            <!-- Navigate between the preface and Light at their shared boundary. -->
+            <div class="section-boundary-navigation">
+                <a class="section-arrow" href="#light"
+                    data-previous-section="preface" data-next-section="light"
+                    aria-labelledby="light-title">
+                    <svg viewBox="0 0 180 42" aria-hidden="true" focusable="false">
+                        <path d="M60 3H120V18H170L90 39 10 18H60Z"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
 
         <!-- Chapter sections. -->
         <!-- Light chapter and its horizontally scrollable gallery. -->
