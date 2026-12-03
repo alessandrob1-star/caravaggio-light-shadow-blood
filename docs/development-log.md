@@ -106,3 +106,11 @@
 - Verified all eight languages on AWS at three viewport sizes, including reference links, contained text, table layout and keyboard navigation, and recorded the automated browser checks in the technical document.
 - Published v2.94 - Final interaction and layout refinements and v2.95 - Accessibility screen and Credits navigation.
 - Updated visible titles, dates and collection or status notes for all 13 complete artworks in eight languages. Verified all 104 captions on AWS and replaced the Italian Saint Matthew and English Judith README screenshots with current website images.
+
+**3 December 2026**
+
+- Added an adjustable volume slider to the introductory video, translated its label into all eight languages and muted playback when the volume reaches zero, following feedback from human tester Dario (PR #52, release v3.0.0).
+- Moved the Play, sound and volume controls together into the black band below the video (PR #53).
+- Synchronized the animated texture across the Caravaggio, Michelangelo Merisi and chapter titles with the introductory video. Timed highlights show Light, Shadow and Blood in sequence, temporarily hiding the other titles. Added pointer-hover feedback following feedback from human tester Charmian, retained keyboard focus feedback, and respected reduced-motion and forced-colors settings (PR #54, release v3.1.0).
+- Added the preface between the introductory video and Light following feedback from human tester Charmian. Applied the antique-green background, first-line paragraph indents and navigation arrows (PR #55, release v3.2.0).
+- Added the preface in all eight languages and refined the English, French, German, Dutch, Polish and Chinese translations. Fixed the language selector so duplicate module imports do not close its menu (PR #56, release v3.2.1).
