@@ -326,6 +326,65 @@ footer a {
     text-decoration: underline;
 }
 
+/* Match the introduction height to the surrounding chapter sections. */
+.preface-section {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 90svh;
+    padding: clamp(24px, 4svh, 60px) clamp(24px, 9vw, 160px);
+    background-color: #d6dca8;
+    background-image: url("assets/textures/verde-antico.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #111111;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.preface-content {
+    width: min(100%, 920px);
+    text-align: center;
+}
+
+.preface-title {
+    margin: 0 0 clamp(16px, 3svh, 32px);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(28px, 3.2vw, 48px);
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+}
+
+.preface-content p {
+    max-width: 62ch;
+    margin: 0 auto;
+    font-size: clamp(18px, 1.25vw, 24px);
+    line-height: 1.5;
+    text-indent: 0.5in;
+    text-align: left;
+}
+
+.preface-content p + p {
+    margin-top: 2.25em;
+}
+
+@media (max-width: 767px) {
+    .preface-section {
+        padding: 16px 24px;
+    }
+
+    .preface-title {
+        margin-bottom: 16px;
+        font-size: clamp(24px, 7vw, 32px);
+        letter-spacing: 0.06em;
+    }
+
+    .preface-content p {
+        font-size: clamp(16px, 4.2vw, 20px);
+    }
+}
+
 /* Increase title sizes and spacing when more horizontal space is available. */
 @media (min-width: 768px) {
     main section {

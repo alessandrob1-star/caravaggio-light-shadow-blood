@@ -1,6 +1,6 @@
 // Connect each boundary arrow to its preceding and following sections.
 const sectionArrows = Array.from(document.querySelectorAll(".section-arrow"));
-const sectionOrder = ["home", "light", "shadow", "blood", "credits"];
+const sectionOrder = ["home", "preface", "light", "shadow", "blood", "credits"];
 const creditsSection = document.getElementById("credits");
 
 // Reverse boundary links after entering their following section.
@@ -58,10 +58,14 @@ sectionArrows.forEach(function (arrow) {
                 return item.chapter === target;
             });
 
-            // Return to the chapter title before changing the vertical position.
-            showGalleryTitle(gallery);
+            // Return to a gallery's title before changing the vertical position.
+            if (gallery) {
+                showGalleryTitle(gallery);
+            }
             target.scrollIntoView({ block: "center", behavior: behavior });
-            destinationTitle = gallery.title;
+            destinationTitle = gallery
+                ? gallery.title
+                : document.getElementById(target.id + "-title");
         }
 
         // Move keyboard focus to the destination without a second scroll.
