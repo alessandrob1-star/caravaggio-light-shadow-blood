@@ -8,6 +8,72 @@ const playbackButton = document.getElementById("video-playback-button");
 const audioStatus = document.getElementById("video-audio-status");
 const musicStatus = document.getElementById("video-music-status");
 const videoDescription = document.getElementById("intro-video-description");
+const siteHeader = document.querySelector(".site-header");
+const timedChapterHighlights = [
+    {
+        link: document.querySelector('.chapter-navigation a[href="#light"]'),
+        start: 50,
+        end: 54
+    },
+    {
+        link: document.querySelector('.chapter-navigation a[href="#shadow"]'),
+        start: 65,
+        end: 69,
+        accentClass: "is-shadow-highlighted"
+    },
+    {
+        link: document.querySelector('.chapter-navigation a[href="#blood"]'),
+        start: 89,
+        end: 93,
+        accentClass: "is-blood-highlighted"
+    }
+];
+
+// Match the chapter navigation highlight to the current montage scene.
+function updateTimedChapterHighlights() {
+    let sequenceChapter = null;
+    const currentTime = introVideo.currentTime;
+    const sequenceStart = timedChapterHighlights[0].start;
+    const sequenceEnd = timedChapterHighlights[timedChapterHighlights.length - 1].end + 1;
+    const sequenceIsActive = currentTime >= sequenceStart && currentTime < sequenceEnd;
+    const wasInSequence = siteHeader?.classList.contains("is-video-chapter-focus");
+
+    for (const highlight of timedChapterHighlights) {
+        const isActive = currentTime >= highlight.start &&
+            currentTime < highlight.end;
+
+        if (currentTime >= highlight.start) {
+            sequenceChapter = highlight;
+        }
+
+        highlight.link?.classList.toggle(
+            "is-video-highlighted",
+            isActive
+        );
+        if (highlight.accentClass) {
+            highlight.link?.classList.toggle(highlight.accentClass, isActive);
+        }
+        highlight.link?.classList.toggle(
+            "is-video-sequence-current",
+            sequenceIsActive && sequenceChapter === highlight
+        );
+    }
+
+    siteHeader?.classList.toggle("is-video-chapter-focus", sequenceIsActive);
+
+    if (sequenceIsActive) {
+        siteHeader?.classList.remove("is-video-sequence-restoring");
+    } else if (wasInSequence) {
+        siteHeader?.classList.add("is-video-sequence-restoring");
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                if (!siteHeader?.classList.contains("is-video-chapter-focus")) {
+                    siteHeader?.classList.remove("is-video-sequence-restoring");
+                }
+            });
+        });
+    }
+}
 
 // Expose the next playback action and show the matching icon.
 function updatePlaybackControl() {
@@ -142,6 +208,8 @@ introVideo.addEventListener("volumechange", updateAudioControl);
 introVideo.addEventListener("play", updatePlaybackControl);
 introVideo.addEventListener("pause", updatePlaybackControl);
 introVideo.addEventListener("ended", updatePlaybackControl);
+introVideo.addEventListener("timeupdate", updateTimedChapterHighlights);
+introVideo.addEventListener("seeked", updateTimedChapterHighlights);
 
 // Refresh accessible labels without changing playback or sound settings.
 document.addEventListener("sitecontrolslanguagechange", function () {

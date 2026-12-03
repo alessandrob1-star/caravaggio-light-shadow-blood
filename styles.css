@@ -58,6 +58,46 @@ body > a[href="#main-content"]:focus {
     text-align: center;
 }
 
+/* Let a restrained light, shadow and blood-coloured texture pass through the opening lettering. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .site-title,
+    .painter-name,
+    .chapter-navigation a {
+        background-image: linear-gradient(
+            116deg,
+            #f3ead9 0%,
+            #f3ead9 27%,
+            #e7d4be 30%,
+            #c89977 33%,
+            #a75a4c 35%,
+            #9e5446 37%,
+            #bd8450 39%,
+            #e0be7d 41%,
+            #f3ead9 44%,
+            #f3ead9 100%
+        );
+        background-attachment: fixed;
+        background-position: -100vw 0;
+        background-size: 300vw 100vh;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        animation: title-texture-passage 14s ease-in-out infinite;
+        animation-delay: 3s;
+    }
+}
+
+@keyframes title-texture-passage {
+    0% {
+        background-position: -100vw 0;
+    }
+
+    50%, 100% {
+        background-position: 0 0;
+    }
+}
+
 /* Align the painter's name and chapter navigation on one row. */
 .header-row {
     display: flex;
@@ -100,9 +140,103 @@ body > a[href="#main-content"]:focus {
     white-space: nowrap;
 }
 
-/* Underline a chapter link when the pointer is over it. */
-.chapter-navigation a:hover {
+/* Give chapter links the same warm pointer feedback as the Medusa emblem. */
+.chapter-navigation a:hover,
+.chapter-navigation a:focus-visible {
+    background: none;
+    color: #e8c787;
+    filter: drop-shadow(0 0 4px #be8d3e);
     text-decoration: underline;
+    -webkit-text-fill-color: #e8c787;
+}
+
+/* Mark the chapter shown in the introductory montage. */
+.chapter-navigation a.is-video-highlighted {
+    background: none;
+    color: #fff0c9;
+    filter: drop-shadow(0 0 8px #e8c787);
+    -webkit-text-fill-color: #fff0c9;
+}
+
+/* Give the Shadow chapter a cool, luminous highlight during its video scene. */
+.chapter-navigation a.is-shadow-highlighted {
+    color: #e4e6eb;
+    filter: drop-shadow(0 0 9px #aeb4bd);
+    -webkit-text-fill-color: #e4e6eb;
+}
+
+/* Give the Blood chapter a restrained red glow during its video scene. */
+.chapter-navigation a.is-blood-highlighted {
+    color: #ff4545;
+    filter: drop-shadow(0 0 12px #f20d20);
+    -webkit-text-fill-color: #ff4545;
+}
+
+/* Leave only the chapter that matches the current video scene visible. */
+.site-header .site-title,
+.site-header .painter-name,
+.site-header .chapter-navigation a {
+    transition:
+        opacity 1s ease,
+        visibility 0s linear 1s,
+        color 1s ease,
+        filter 1s ease,
+        -webkit-text-fill-color 1s ease;
+}
+
+.site-header.is-video-chapter-focus .site-title,
+.site-header.is-video-chapter-focus .painter-name,
+.site-header.is-video-chapter-focus .chapter-navigation a:not(.is-video-sequence-current) {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.site-header.is-video-chapter-focus .chapter-navigation a.is-video-sequence-current {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* Prepare the hidden header elements for a gradual return after the montage sequence. */
+.site-header.is-video-sequence-restoring .site-title,
+.site-header.is-video-sequence-restoring .painter-name,
+.site-header.is-video-sequence-restoring .chapter-navigation a {
+    opacity: 0;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+/* Keep the title static for visitors who reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+    .site-title,
+    .painter-name,
+    .chapter-navigation a {
+        animation: none;
+        background: none;
+        color: #f3ead9;
+        transition: none;
+        -webkit-text-fill-color: #f3ead9;
+    }
+}
+
+/* Keep the lettering legible when the operating system enforces contrast colours. */
+@media (forced-colors: active) {
+    .site-title,
+    .painter-name,
+    .chapter-navigation a {
+        animation: none;
+        background: none;
+        color: CanvasText;
+        -webkit-text-fill-color: CanvasText;
+    }
+
+    .chapter-navigation a.is-video-highlighted,
+    .chapter-navigation a.is-shadow-highlighted,
+    .chapter-navigation a.is-blood-highlighted {
+        color: Highlight;
+        filter: none;
+        -webkit-text-fill-color: Highlight;
+    }
 }
 
 /* Stack the lower row when the available width is limited. */
