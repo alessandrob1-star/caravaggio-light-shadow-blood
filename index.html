@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles/blood.css?v=20261127-2">
     <link rel="stylesheet" href="styles/helpers.css?v=20261128-5">
     <link rel="stylesheet" href="styles/languages.css?v=20261128-2">
-    <link rel="stylesheet" href="styles/audio.css?v=20261127-1">
+    <link rel="stylesheet" href="styles/audio.css?v=20261203-volume-control">
     <link rel="stylesheet" href="styles/gallery-controls.css?v=20261128-2">
     <link rel="stylesheet" href="styles/section-navigation.css?v=20261128-1">
     <link rel="stylesheet" href="styles/vertical-scroll.css?v=20261127-5">
@@ -32,7 +32,7 @@
     <!-- Connect the opening arrow to the next section. -->
     <script src="scripts/section-navigation.js?v=20261128-credits2" defer></script>
     <!-- Manage playback and sound for the introductory video. -->
-    <script type="module" src="scripts/audio.js?v=20261128-reader1"></script>
+    <script type="module" src="scripts/audio.js?v=20261203-volume-control"></script>
     <!-- Load language selection and content updates. -->
     <script type="module" src="scripts/languages.js?v=20261128-captions1"></script>
     <!-- Load the helper controls and their content reader as JavaScript modules. -->
@@ -167,52 +167,68 @@
         <div class="opening-video">
             <p id="intro-video-description" class="video-music-status" lang="en">A sequence of Caravaggio's paintings shown in succession, with lighting effects and close-ups of details.</p>
             <div class="video-toolbar">
-                <!-- Enable the sound control after JavaScript is ready. -->
-                <button
-                    id="video-audio-button"
-                    class="video-toggle"
-                    type="button"
+                <div class="video-controls-row">
+                    <!-- Offer a keyboard-accessible playback control beside the sound button. -->
+                    <button
+                        id="video-playback-button"
+                        class="video-toggle"
+                        type="button"
+                        aria-controls="intro-video"
+                        aria-label="Play video"
+                        title="Play video"
+                        hidden>
+                        <span class="playback-icon" aria-hidden="true"></span>
+                    </button>
+
+                    <!-- Enable the sound control after JavaScript is ready. -->
+                    <button
+                        id="video-audio-button"
+                        class="video-toggle"
+                        type="button"
+                        aria-controls="intro-video"
+                        aria-label="Video sound"
+                        aria-pressed="false"
+                        title="Turn sound on"
+                        hidden>
+
+                        <!-- Show the speaker with either sound waves or a mute symbol. -->
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false">
+
+                            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+
+                            <g class="sound-waves">
+                                <path d="M15 8a6 6 0 0 1 0 8"></path>
+                                <path d="M18 5a10 10 0 0 1 0 14"></path>
+                            </g>
+
+                            <path class="sound-muted" d="M16 9l5 6m0-6-5 6"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Let visitors adjust the introductory video volume. -->
+                <input
+                    id="video-volume-control"
+                    class="video-volume-control"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                    step="1"
+                    aria-label="Video volume"
+                    title="Video volume"
                     aria-controls="intro-video"
-                    aria-label="Video sound"
-                    aria-pressed="false"
-                    title="Turn sound on"
                     hidden>
-
-                    <!-- Show the speaker with either sound waves or a mute symbol. -->
-                    <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                        focusable="false">
-
-                        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-
-                        <g class="sound-waves">
-                            <path d="M15 8a6 6 0 0 1 0 8"></path>
-                            <path d="M18 5a10 10 0 0 1 0 14"></path>
-                        </g>
-
-                        <path class="sound-muted" d="M16 9l5 6m0-6-5 6"></path>
-                    </svg>
-                </button>
-
-                <!-- Offer a keyboard-accessible playback control beside the sound button. -->
-                <button
-                    id="video-playback-button"
-                    class="video-toggle"
-                    type="button"
-                    aria-controls="intro-video"
-                    aria-label="Play video"
-                    title="Play video"
-                    hidden>
-                    <span class="playback-icon" aria-hidden="true"></span>
-                </button>
 
                 <!-- Announce playback feedback. -->
                 <p

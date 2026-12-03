@@ -1,8 +1,9 @@
-import { getControlLabels } from "./whatwg-screen-reader-controls.js?v=20261127-1";
+import { getControlLabels } from "./whatwg-screen-reader-controls.js?v=20261203-volume-control";
 
 // Select the introductory video, its controls and the feedback areas.
 const introVideo = document.getElementById("intro-video");
 const audioButton = document.getElementById("video-audio-button");
+const volumeControl = document.getElementById("video-volume-control");
 const playbackButton = document.getElementById("video-playback-button");
 const audioStatus = document.getElementById("video-audio-status");
 const musicStatus = document.getElementById("video-music-status");
@@ -91,7 +92,19 @@ audioButton.addEventListener("click", function () {
         return;
     }
 
+    if (introVideo.muted && Number(volumeControl.value) === 0) {
+        volumeControl.value = "100";
+        introVideo.volume = 1;
+    }
     introVideo.muted = !introVideo.muted;
+    announceMusicCredit();
+});
+
+// Set playback volume directly and mute when the range reaches zero.
+volumeControl.addEventListener("input", function () {
+    const volume = Number(volumeControl.value) / 100;
+    introVideo.volume = volume;
+    introVideo.muted = volume === 0;
     announceMusicCredit();
 });
 
@@ -104,8 +117,8 @@ playbackButton.addEventListener("click", async function () {
 
     audioStatus.textContent = "";
 
-    // Enable sound as part of the visitor's Play action.
-    introVideo.muted = false;
+    // Keep playback silent when the visitor selected zero volume.
+    introVideo.muted = Number(volumeControl.value) === 0;
 
     try {
         await introVideo.play();
@@ -135,6 +148,8 @@ document.addEventListener("sitecontrolslanguagechange", function () {
     const labels = getControlLabels();
     const languageTag = document.getElementById("language-toggle").lang;
     document.querySelector(".video-toolbar").lang = languageTag;
+    volumeControl.setAttribute("aria-label", labels.volume);
+    volumeControl.title = labels.volume;
     introVideo.lang = languageTag;
     introVideo.setAttribute("aria-label", labels.video);
     videoDescription.lang = languageTag;
@@ -151,8 +166,11 @@ document.addEventListener("sitecontrolslanguagechange", function () {
 // Show the controls after their initial state and event handlers are ready.
 updateAudioControl();
 updatePlaybackControl();
+volumeControl.setAttribute("aria-label", getControlLabels().volume);
+volumeControl.title = getControlLabels().volume;
 audioButton.hidden = false;
 playbackButton.hidden = false;
+volumeControl.hidden = false;
 
 // Request playback after the sound controls are ready.
 startIntroVideo();

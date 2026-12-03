@@ -3,16 +3,19 @@
     position: relative;
 }
 
-/* Place the media controls inside the visible picture. */
+/* Overlay the media controls on the black band at the bottom of the video. */
 .video-toolbar {
     position: absolute;
-    top: 16px;
-    left: 16px;
-    right: 16px;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 1;
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    background: #000000;
     pointer-events: none;
 }
 
@@ -39,6 +42,45 @@
 /* Keep the buttons hidden until their JavaScript is ready. */
 .video-toggle[hidden] {
     display: none;
+}
+
+/* Keep the playback buttons in their visual and keyboard order. */
+.video-controls-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Place the volume range to the right of Play and sound. */
+.video-volume-control {
+    flex: 0 1 152px;
+    width: 152px;
+    min-width: 88px;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    accent-color: #00aaff;
+    cursor: pointer;
+}
+
+.video-volume-control[hidden] {
+    display: none;
+}
+
+.video-volume-control:focus-visible {
+    outline: 3px solid #e8e1d5;
+    outline-offset: 4px;
+}
+
+@media (max-width: 420px) {
+    .video-volume-control {
+        flex-basis: 112px;
+        width: 112px;
+        min-width: 72px;
+        padding-inline: 8px;
+    }
 }
 
 /* Provide visual feedback when pointing at the button. */
