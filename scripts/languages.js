@@ -68,6 +68,10 @@ function closeLanguageMenu(returnFocus) {
     }
 }
 
+// Register one menu controller even if the module is imported through multiple URLs.
+if (!window.languageMenuControllerRegistered) {
+window.languageMenuControllerRegistered = true;
+
 // Open the list with focus on the currently selected language.
 toggle.addEventListener("click", function () {
     if (!options.hidden) {
@@ -129,6 +133,34 @@ async function getArtworkCaptionUpdates(language) {
     });
 }
 
+// Load and validate the preface in the requested language before changing the page.
+let prefaceTranslationsRequest;
+async function getPrefaceTranslation(language) {
+    if (!prefaceTranslationsRequest) {
+        prefaceTranslationsRequest = fetch("data/preface-translations.json?v=20261203-preface-translations")
+            .then(function (response) {
+                if (!response.ok) throw new Error("The preface translations could not be loaded.");
+                return response.json();
+            }).catch(function (error) {
+                prefaceTranslationsRequest = undefined;
+                throw error;
+            });
+    }
+
+    const archive = await prefaceTranslationsRequest;
+    const translation = archive[language];
+    if (!translation || typeof translation.title !== "string" ||
+        !translation.title.trim() || !Array.isArray(translation.paragraphs) ||
+        translation.paragraphs.length !== 3 ||
+        !translation.paragraphs.every(function (paragraph) {
+            return typeof paragraph === "string" && paragraph.trim();
+        })) {
+        throw new Error("The requested preface translation is incomplete.");
+    }
+
+    return translation;
+}
+
 // Load every anecdote before changing the displayed language.
 languageButtons.forEach(function (button) {
     button.addEventListener("click", async function () {
@@ -145,11 +177,12 @@ languageButtons.forEach(function (button) {
 
         try {
             // Load all section titles before updating the page.
-            const [sectionTitles, artworks, creditsTranslation, artworkCaptions] = await Promise.all([
+            const [sectionTitles, artworks, creditsTranslation, artworkCaptions, prefaceTranslation] = await Promise.all([
                 getSectionTitles(language),
                 getArtworkUpdates(language),
                 getCreditsTranslation(language),
-                getArtworkCaptionUpdates(language)
+                getArtworkCaptionUpdates(language),
+                getPrefaceTranslation(language)
             ]);
             const updates = await Promise.all(
                 Array.from(detailButtons).map(async function (detailButton) {
@@ -218,6 +251,15 @@ languageButtons.forEach(function (button) {
 
             applyCreditsTranslation(creditsTranslation, languageTag);
 
+            // Replace the preface and mark its language for assistive technology.
+            const preface = document.querySelector(".preface-content");
+            const prefaceParagraphs = preface.querySelectorAll(":scope > p");
+            preface.lang = languageTag;
+            document.getElementById("preface-title").textContent = prefaceTranslation.title;
+            prefaceParagraphs.forEach(function (paragraph, index) {
+                paragraph.textContent = prefaceTranslation.paragraphs[index];
+            });
+
             // Update the shared language state, selected flag and button states.
             selectedLanguage = language;
             setControlLanguage(language);
@@ -260,3 +302,4 @@ document.addEventListener("keydown", function (event) {
         closeLanguageMenu(true);
     }
 });
+}

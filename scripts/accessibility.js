@@ -1,4 +1,4 @@
-import { getSelectedLanguage } from "./languages.js?v=20261128-captions1";
+import { getSelectedLanguage } from "./languages.js?v=20261203-language-single-instance";
 
 const content = document.querySelector(".accessibility-content");
 const panel = document.getElementById("accessibility");
