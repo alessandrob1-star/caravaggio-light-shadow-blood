@@ -78,6 +78,13 @@ As the opening montage plays, the chapter links glow in sequence at moments tied
 | --- | --- | --- |
 | [![Light title above a close-up of fruit and leaves in Basket of Fruit](assets/screenshots/home-video-highlight-light.png)](assets/screenshots/home-video-highlight-light.png) | [![Shadow title glowing above Goliath’s face in deep shadow](assets/screenshots/home-video-highlight-shadow.png)](assets/screenshots/home-video-highlight-shadow.png) | [![Blood title glowing red above Saint John lying on the ground](assets/screenshots/home-video-highlight-blood.png)](assets/screenshots/home-video-highlight-blood.png) |
 
+### Preface
+
+![English preface with three indented paragraphs on a textured green background and navigation arrows above and below](assets/screenshots/website-preface.png)
+
+- The preface introduces Caravaggio's life and the themes of Light, Shadow and Blood before visitors enter the galleries. It was added following Charmian's usability feedback.
+- The preface follows the selected language across all eight site languages. The up arrow returns to the opening video and the down arrow leads to Light.
+
 ### Making horizontal exploration intuitive
 
 Artworks and captions are deliberately **partially visible at the left and right edges** of the gallery. These glimpses show that the composition continues beyond the viewport and invite visitors to scroll sideways. The central detail stays in focus while neighbouring images and text act as navigation cues.
