@@ -105,11 +105,11 @@ This remains a desktop composition. These adjustments do not constitute a respon
 
 The opening video occupies most of the first screen beneath the project title. Its **near-full-screen presentation was directly inspired by the opening video on [dataland.art](https://dataland.art/)**. Adapted to establish the exhibition’s atmosphere through the introductory montage, title treatment and language selector.
 
-The DATALAND reference describes a presentation choice. It is separate from the documentary and music sources credited for the montage in [Credits](credits.md#introductory-audiovisual-material).
-
-The introductory montage was edited using **OpenShot Video Editor and OBS Studio**. The editing process involved selecting, trimming and combining scenes from *Caravaggio - L’anima e il sangue*, produced by Sky / Sky Arte and Magnitudo Film, directed by Jesus Garces Lambert, with cinematography by Massimiliano Gatti. The montage features “Experience” by Ludovico Einaudi as background music. [Detailed credits and source references](credits.md#introductory-audiovisual-material) distinguish the original film’s creators from the project’s excerpt selection and re-editing.
+I produced a new 62.5-second opening montage for the current website. It follows Light, Shadow and Blood through close-ups, moving light and dissolves across seven Caravaggio paintings, ending on Judith’s face. The reproductions are marked as public domain on Wikimedia Commons. The soundtrack is an excerpt from *A Kind Of Hope* by Scott Buckley, licensed under CC BY 4.0. [Montage and source credits](credits.md#introductory-audiovisual-material).
 
 ![Introductory montage editing timeline](../assets/screenshots/introductory-video-editing-timeline.png)
+
+*Editing timeline from the Figma prototype phase.*
 
 The video is configured for autoplay in Figma. README screenshots show still frames; the interactive link is needed to inspect playback.
 

@@ -59,13 +59,12 @@ footer {
 @media (pointer: coarse) and (min-width: 600px) {
     .opening-video {
         height: max(160px, calc(97dvh - var(--opening-header-height, 0px)));
-        max-height: none;
         border-bottom-width: 3dvh;
     }
 
     .intro-video {
-        height: calc(100% + 7.5vw);
-        object-fit: cover;
+        height: 100%;
+        max-height: none;
     }
 }
 

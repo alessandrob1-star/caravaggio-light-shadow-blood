@@ -268,20 +268,20 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
-/* Hide the montage's upper black band without changing the media file. */
+/* Keep the opening within the viewport while showing the whole video frame. */
 .opening-video {
     overflow: hidden;
-    max-height: max(160px, calc(97svh - var(--opening-header-height, 0px) -
+    --opening-video-height: max(160px, calc(97svh - var(--opening-header-height, 0px) -
         var(--navigation-safe-bottom, 0px)));
     background: #000000;
 }
 
-/* Fill the available width while preserving the video's proportions. */
 .intro-video {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: -7.5vw;
+    max-height: var(--opening-video-height);
+    object-fit: contain;
 }
 
 /* Leave open space around each chapter title. */
