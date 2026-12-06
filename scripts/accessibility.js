@@ -1,4 +1,4 @@
-import { getSelectedLanguage } from "./languages.js?v=20261206-intro";
+import { getSelectedLanguage } from "./languages.js?v=20261207-video-description";
 
 const content = document.querySelector(".accessibility-content");
 const panel = document.getElementById("accessibility");

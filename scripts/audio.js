@@ -1,4 +1,4 @@
-import { getControlLabels } from "./whatwg-screen-reader-controls.js?v=20261206-intro";
+import { getControlLabels } from "./whatwg-screen-reader-controls.js?v=20261207-video-description";
 
 // Select the introductory video, its controls and the feedback areas.
 const introVideo = document.getElementById("intro-video");
