@@ -20,7 +20,7 @@ const controlLabels = {
         volume: "Video volume",
         video: "Introductory video about Caravaggio",
         videoDescription: "A sequence of Caravaggio's paintings shown in succession, with lighting effects and close-ups of details.",
-        music: "Music - Experience by Ludovico Einaudi.",
+        music: "Music - A Kind Of Hope by Scott Buckley.",
         videoError: "The video could not be played. Please reload the page and try again.",
         languageError: "The language could not be changed. Please reload the page and try again."
     },
@@ -44,7 +44,7 @@ const controlLabels = {
         volume: "Volume del video",
         video: "Video introduttivo su Caravaggio",
         videoDescription: "Una sequenza di opere di Caravaggio presentate in successione, con effetti di luce e inquadrature dei particolari.",
-        music: "Musica - Experience di Ludovico Einaudi.",
+        music: "Musica - A Kind Of Hope di Scott Buckley.",
         videoError: "Impossibile riprodurre il video. Ricarica la pagina e riprova.",
         languageError: "Impossibile cambiare lingua. Ricarica la pagina e riprova."
     },
@@ -68,7 +68,7 @@ const controlLabels = {
         volume: "Volume de la vidéo",
         video: "Vidéo de présentation du Caravage",
         videoDescription: "Une succession d’œuvres du Caravage, avec des effets de lumière et des gros plans sur les détails.",
-        music: "Musique - Experience de Ludovico Einaudi.",
+        music: "Musique - A Kind Of Hope de Scott Buckley.",
         videoError: "Impossible de lire la vidéo. Rechargez la page et réessayez.",
         languageError: "Impossible de changer de langue. Rechargez la page et réessayez."
     },
@@ -92,7 +92,7 @@ const controlLabels = {
         volume: "Videolautstärke",
         video: "Einführungsvideo über Caravaggio",
         videoDescription: "Eine Abfolge von Caravaggios Gemälden mit Lichteffekten und Nahaufnahmen einzelner Details.",
-        music: "Musik - Experience von Ludovico Einaudi.",
+        music: "Musik - A Kind Of Hope von Scott Buckley.",
         videoError: "Das Video konnte nicht abgespielt werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
         languageError: "Die Sprache konnte nicht geändert werden. Laden Sie die Seite neu und versuchen Sie es erneut."
     },
@@ -116,7 +116,7 @@ const controlLabels = {
         volume: "Videovolume",
         video: "Introductievideo over Caravaggio",
         videoDescription: "Een opeenvolging van schilderijen van Caravaggio, met lichteffecten en close-ups van details.",
-        music: "Muziek - Experience van Ludovico Einaudi.",
+        music: "Muziek - A Kind Of Hope van Scott Buckley.",
         videoError: "De video kon niet worden afgespeeld. Laad de pagina opnieuw en probeer het nogmaals.",
         languageError: "De taal kon niet worden gewijzigd. Laad de pagina opnieuw en probeer het nogmaals."
     },
@@ -140,7 +140,7 @@ const controlLabels = {
         volume: "Głośność filmu",
         video: "Film wprowadzający o Caravaggiu",
         videoDescription: "Sekwencja obrazów Caravaggia prezentowanych kolejno, z efektami świetlnymi i zbliżeniami detali.",
-        music: "Muzyka - Experience, kompozytor Ludovico Einaudi.",
+        music: "Muzyka - A Kind Of Hope, kompozytor Scott Buckley.",
         videoError: "Nie udało się odtworzyć filmu. Odśwież stronę i spróbuj ponownie.",
         languageError: "Nie udało się zmienić języka. Odśwież stronę i spróbuj ponownie."
     },
@@ -164,7 +164,7 @@ const controlLabels = {
         volume: "视频音量",
         video: "卡拉瓦乔介绍视频",
         videoDescription: "视频依次呈现卡拉瓦乔的绘画作品，配以光影效果和局部细节特写。",
-        music: "音乐 - Experience，作曲：Ludovico Einaudi。",
+        music: "音乐 - A Kind Of Hope，作曲：Scott Buckley。",
         videoError: "无法播放视频。请刷新页面后重试。",
         languageError: "无法切换语言。请刷新页面后重试。"
     },
@@ -188,7 +188,7 @@ const controlLabels = {
         volume: "動画の音量",
         video: "カラヴァッジョの紹介動画",
         videoDescription: "カラヴァッジョの作品が次々に映し出され、光の効果や細部のクローズアップが加わります。",
-        music: "音楽 - Experience、作曲：Ludovico Einaudi。",
+        music: "音楽 - A Kind Of Hope、作曲：Scott Buckley。",
         videoError: "動画を再生できませんでした。ページを再読み込みして、もう一度お試しください。",
         languageError: "言語を変更できませんでした。ページを再読み込みして、もう一度お試しください。"
     }

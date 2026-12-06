@@ -1,7 +1,7 @@
 // Read the stored translations from the shared content archive.
 import { getText, getSectionTitles } from "./texts.js";
-import { getCreditsTranslation, applyCreditsTranslation } from "./credits.js?v=20261128-1";
-import { getControlLabels, setControlLanguage } from "./whatwg-screen-reader-controls.js?v=20261127-1";
+import { getCreditsTranslation, applyCreditsTranslation } from "./credits.js?v=20261206-intro";
+import { getControlLabels, setControlLanguage } from "./whatwg-screen-reader-controls.js?v=20261206-intro";
 
 // Select the language controls and the artwork detail buttons.
 const selector = document.querySelector(".language-selector");

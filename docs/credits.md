@@ -14,56 +14,41 @@ The paintings shown on the website are works by Michelangelo Merisi da Caravaggi
 
 Examples shown in this repository include *Basket of Fruit*, *David with the Head of Goliath*, and *Judith Beheading Holofernes*. Artwork captions on the website provide titles, dates and collection/location information.
 
-A per-asset source and rights register remains to be completed. This repository does not assign a blanket open-source licence to third-party reproductions or audiovisual material.
+The gallery reuses several image files to display selected details. The source and rights information below applies to each listed file and the details shown from it.
+
+| Gallery image | Wikimedia Commons source and status |
+| --- | --- |
+| Basket of Fruit | [Exact file](<https://commons.wikimedia.org/wiki/File:Canestra_di_frutta_(Caravaggio).jpg>), Public Domain Mark 1.0 |
+| Medusa eye detail | [Exact file](https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google_Art_Project.jpg), Public Domain Mark 1.0 |
+| The Supper at Emmaus | [Matching reproduction](<https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg>), Public Domain Mark 1.0 |
+| David with the Head of Goliath | [Matching reproduction](<https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg>), Public Domain Mark 1.0 |
+| Madonna of Loreto | [Matching reproduction](<https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg>), Public Domain Mark 1.0 |
+| Death of the Virgin | [Matching reproduction](<https://commons.wikimedia.org/wiki/File:Death_of_the_Virgin-Caravaggio_(1606).jpg>), Public Domain Mark 1.0 |
+| Saint Matthew and the Angel | [Exact file](https://commons.wikimedia.org/wiki/File:Caravaggio_%28Michelangelo_Merisi%29_%281571_-_1610%29_-_The_Evangelist_Matthew_-_365_-_Gem%C3%A4ldegalerie.jpg), Public Domain Mark 1.0 |
+| Portrait of Alof de Wignacourt | [Exact file](https://commons.wikimedia.org/wiki/File:Alof_Louvre.jpg), Public Domain Mark 1.0 |
+| Saint Jerome Writing | [Exact file](https://commons.wikimedia.org/wiki/File:CaravaggioJeromeValletta.jpg), Public Domain Mark 1.0 |
+| The Beheading of Saint John the Baptist | [Exact gallery file](https://commons.wikimedia.org/wiki/File:La_decapitaci%C3%B3n_de_San_Juan_Bautista%2C_por_Caravaggio.jpg), Public Domain Mark 1.0 |
+| Judith Beheading Holofernes | [Gallery photograph by Architas](https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes_-_Caravaggio.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The gallery presents selected details as crops under the same licence. |
+| The Taking of Christ | [Matching reproduction](<https://commons.wikimedia.org/wiki/File:The_Taking_of_Christ-Caravaggio_(c.1602).jpg>), Public Domain Mark 1.0 |
+| The Martyrdom of Saint Ursula | [Matching reproduction](<https://commons.wikimedia.org/wiki/File:The_Martyrdom_of_Saint_Ursula-Caravaggio_(1610).jpg>), Public Domain Mark 1.0 |
 
 ## Introductory audiovisual material
 
-### How the project video was assembled
+The 62.5-second opening montage uses public domain reproductions of seven Caravaggio paintings. Moving light, close views of the details featured in the exhibition, and dissolves guide the viewer through Light, Shadow and Blood. The montage ends on Judith’s face.
 
-The introductory video was assembled by **selecting, trimming and joining scenes from *Caravaggio - L’anima e il sangue***, using **OpenShot Video Editor and OBS Studio**. The result is a re-edited montage for the Caravaggio website, accompanied by **“Experience” by Ludovico Einaudi**.
+I produced this opening montage for a non-commercial university assignment to replace the website’s previous opening video. Wikimedia Commons identifies each of the seven reproductions below with the Public Domain Mark 1.0. Italian cultural heritage rules separately set conditions for non-commercial dissemination of lawfully acquired images for purposes including study and the promotion of cultural heritage. [Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=108&atto.codiceRedazionale=004G0066&atto.dataPubblicazioneGazzetta=2004-02-24)
 
-The editing involved selecting the excerpts, choosing their order and assembling the montage for this project. The cinematography and original film production are the work of the documentary’s credited creators.
-
-### Source documentary
-
-| Credit | Reference |
+| Chapter | Painting and reproduction |
 | --- | --- |
-| **Original title** | *Caravaggio - L’anima e il sangue* |
-| **International title** | *Caravaggio: The Soul and the Blood* |
-| **Director** | Jesus Garces Lambert |
-| **Production** | Sky / Sky Arte and Magnitudo Film |
-| **Cinematography / director of photography** | Massimiliano Gatti |
-| **Screenplay** | Laura Allievi |
-| **Project and artistic direction for Sky** | Cosetta Lagani |
-| **Original film editing** | Valentina Corti |
-| **Original film score** | Matteo Curallo |
-| **Voice of Caravaggio** | Manuel Agnelli |
-| **Italian theatrical distributor** | Nexo Digital |
-| **Italian theatrical release** | 19 February 2018 |
-| **Country and running time** | Italy, 90 minutes |
+| Light | [Basket of Fruit](<https://commons.wikimedia.org/wiki/File:Canestra_di_frutta_(Caravaggio).jpg>) |
+| Light | [The Supper at Emmaus](<https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg>) |
+| Shadow | [David with the Head of Goliath](<https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg>) |
+| Shadow | [Madonna of Loreto](<https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg>) |
+| Shadow | [Death of the Virgin](<https://commons.wikimedia.org/wiki/File:Death_of_the_Virgin-Caravaggio_(1606).jpg>) |
+| Blood | [The Beheading of Saint John the Baptist](<https://commons.wikimedia.org/wiki/File:The_Beheading_of_Saint_John-Caravaggio_(1608).jpg>) |
+| Blood | [Judith Beheading Holofernes](<https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes-Caravaggio_(c.1598-9).jpg>) |
 
-**Film reference:** Garces Lambert, J. (Director). (2018 theatrical release). *Caravaggio - L’anima e il sangue* [Documentary film]. Sky; Magnitudo Film. Distributed by Nexo Digital.
-
-Production, direction and artistic-direction information are documented by [Sky’s production announcement](https://tg24.sky.it/spettacolo/cinema/2017/09/21/caravaggio-l-anima-e-il-sangue). The [Cinematografo film record](https://www.cinematografo.it/film/caravaggio-lanima-e-il-sangue-ah8cqdsh) lists cinematography, screenplay, original editing, original score, release date and running time. [Nexo Digital’s film presentation](https://www.nexostudios.it/movie/caravaggio-lanima-e-il-sangue-replica/) confirms the production, distribution and voice credit. References checked on 25 October 2026.
-
-### Background music used on the website
-
-| Credit | Reference |
-| --- | --- |
-| **Track** | “Experience” |
-| **Composer and artist** | Ludovico Einaudi |
-| **Album** | *In a Time Lapse* |
-| **Release year** | 2013 |
-| **Label** | Decca Records |
-| **Use in this project** | Background music accompanying the introductory montage |
-
-**Music reference:** Einaudi, L. (2013). Experience [Recorded composition]. On *In a Time Lapse*. Decca Records. The album, year, label and inclusion of “Experience” are documented in [Ludovico Einaudi’s official discography](https://ludovicoeinaudi.com/in-a-time-lapse/), checked on 25 October 2026.
-
-The documentary’s original score is credited above to **Matteo Curallo**; **Ludovico Einaudi’s “Experience” is the separate background music selected for this project’s montage**.
-
-### Attribution
-
-Original film footage, cinematography and music remain credited to their respective creators and rights holders. The montage is presented as part of the COMP-2002 academic website. The video is included in this repository for non-commercial educational purposes.
+**Music:** [*A Kind Of Hope*](https://www.scottbuckley.com.au/library/a-kind-of-hope/) by Scott Buckley, released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The montage uses the excerpt from 4:26.5 to 5:29, with fades at the beginning and end.
 
 ## Visual references
 

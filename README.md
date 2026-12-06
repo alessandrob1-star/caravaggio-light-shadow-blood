@@ -226,19 +226,11 @@ All project documentation is in English. The translation archive retains its mul
 
 ## Opening video and music credits
 
-The introductory video is hosted on AWS and is not included in the current repository files.
+I replaced the website’s previous opening video with a 62.5-second montage I produced for this project. It uses seven reproductions of Caravaggio’s paintings marked as public domain on Wikimedia Commons. Moving light, close-ups and dissolves lead through Light, Shadow and Blood, ending on Judith’s face. The video is hosted on AWS.
 
-The introductory video was assembled by selecting, trimming and joining scenes from **_Caravaggio - L’anima e il sangue_** (Italian theatrical release: 2018), a **Sky / Sky Arte and Magnitudo Film** production, directed by **Jesus Garces Lambert**, with cinematography by **Massimiliano Gatti**, distributed by **Nexo Digital**. The montage uses selected and re-edited excerpts. The original footage is credited to the film’s creators.
+[*A Kind Of Hope*](https://www.scottbuckley.com.au/library/a-kind-of-hope/) by Scott Buckley is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The montage uses an excerpt from 4:26.5 to 5:29, with fades.
 
-The background music used in the introductory montage is **“Experience” by Ludovico Einaudi**, from **_In a Time Lapse_ (2013), Decca Records**.
-
-Film sources: [Sky’s production announcement](https://tg24.sky.it/spettacolo/cinema/2017/09/21/caravaggio-l-anima-e-il-sangue), [Cinematografo’s full credits](https://www.cinematografo.it/film/caravaggio-lanima-e-il-sangue-ah8cqdsh) and [Nexo Digital’s film presentation](https://www.nexostudios.it/movie/caravaggio-lanima-e-il-sangue-replica/).
-
-Music source: [Ludovico Einaudi’s official album page](https://ludovicoeinaudi.com/in-a-time-lapse/). The documentary’s original score by Matteo Curallo and the Einaudi track selected for this montage are credited separately.
-
-The montage forms part of a **non-commercial university project for COMP-2002 at OPIT, created as a tribute to Caravaggio’s art**. Original footage and music are credited to their respective creators and rights holders.
-
-[Detailed film and music credits, with source references](docs/credits.md#introductory-audiovisual-material).
+[Video, painting and music sources](docs/credits.md#introductory-audiovisual-material).
 
 ## Copyright and usage
 

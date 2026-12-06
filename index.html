@@ -6,7 +6,7 @@
     <title>Caravaggio - Light, Shadow, Blood</title>
     <meta name="description" content="Explore Caravaggio's paintings, life and contradictions through Light, Shadow and Blood, with artwork details and stories in eight languages.">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/medusa-favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=20261203-home-preface">
+    <link rel="stylesheet" href="styles.css?v=20261206-full-video-frame">
     <link rel="stylesheet" href="styles/gallery.css?v=20261127-7">
     <link rel="stylesheet" href="styles/light.css?v=20261115-22">
     <link rel="stylesheet" href="styles/shadow.css?v=20261116-7">
@@ -16,11 +16,11 @@
     <link rel="stylesheet" href="styles/audio.css?v=20261203-volume-control">
     <link rel="stylesheet" href="styles/gallery-controls.css?v=20261128-2">
     <link rel="stylesheet" href="styles/section-navigation.css?v=20261128-1">
-    <link rel="stylesheet" href="styles/vertical-scroll.css?v=20261127-5">
+    <link rel="stylesheet" href="styles/vertical-scroll.css?v=20261206-full-video-frame">
     <link rel="stylesheet" href="styles/credits.css?v=20261128-9">
     <link rel="stylesheet" href="styles/credits-gallery.css?v=20261128-6">
     <script src="scripts/credits-gallery.js?v=20261128-3" defer></script>
-    <script type="module" src="scripts/accessibility.js?v=20261128-captions2"></script>
+    <script type="module" src="scripts/accessibility.js?v=20261206-intro"></script>
     <!-- Set the initial horizontal position of each chapter gallery. -->
     <link rel="stylesheet" href="styles/medusa-hint.css?v=20261128-7">
     <script src="scripts/medusa-hint.js?v=20261128-3" defer></script>
@@ -32,11 +32,11 @@
     <!-- Connect the opening arrow to the next section. -->
     <script src="scripts/section-navigation.js?v=20261203-home-preface" defer></script>
     <!-- Manage playback and sound for the introductory video. -->
-    <script type="module" src="scripts/audio.js?v=20261203-video-title-effects"></script>
+    <script type="module" src="scripts/audio.js?v=20261206-intro"></script>
     <!-- Load language selection and content updates. -->
-    <script type="module" src="scripts/languages.js?v=20261203-language-single-instance"></script>
+    <script type="module" src="scripts/languages.js?v=20261206-intro"></script>
     <!-- Load the helper controls and their content reader as JavaScript modules. -->
-    <script type="module" src="scripts/helpers.js?v=20261128-captions1"></script>
+    <script type="module" src="scripts/helpers.js?v=20261206-intro"></script>
 </head>
 <body>
     <!-- Skip link to the main content. -->
@@ -246,11 +246,12 @@
                 class="intro-video"
                 width="1280"
                 height="720"
+                poster="https://dgn3qdx78alyc.cloudfront.net/assets/artworks/intro-poster.jpg"
                 loop
                 playsinline
                 preload="auto"
                 aria-label="Introductory video about Caravaggio">
-                <source src="assets/videos/cara.mp4" type="video/mp4">
+                <source src="https://dgn3qdx78alyc.cloudfront.net/assets/videos/cara.mp4?v=20261206-paintings" type="video/mp4">
                 Your browser does not support video playback.
             </video>
         </div>
@@ -1197,9 +1198,13 @@
                 <p>Developed using HTML, CSS and JavaScript, the project places particular emphasis on the visual experience, digital accessibility (WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility) and linguistic inclusion through keyboard navigation, screen reader support and content available in eight languages.</p>
                 <p>The aim is to make art accessible to a wider audience, overcoming linguistic and sensory barriers through technology.</p>
                 <h3>Audiovisual and Image Credits</h3>
-                <p>Video: A montage of scenes from the documentary <em>Caravaggio: The Soul and the Blood</em> (<em>Caravaggio - L’anima e il sangue</em>, 2018), directed by Jesus Garces Lambert and produced by Sky and Magnitudo Film.</p>
-                <p>Music: <em>Experience</em> by Ludovico Einaudi, from the album <em>In a Time Lapse</em> (2013), Decca Records.</p>
+                <p>Video: The opening montage uses public domain reproductions of seven paintings by Caravaggio. Moving light and close views of selected details guide the viewer through Light, Shadow and Blood.</p>
+                <p>Music: <a href="https://www.scottbuckley.com.au/library/a-kind-of-hope/"><em>A Kind Of Hope</em></a> by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpt from 4:26.5 to 5:29, with fades.</p>
                 <p>Images: Digital reproductions of the works of Michelangelo Merisi da Caravaggio were sourced primarily from Wikipedia.</p>
+                <div lang="en">
+                    <p>The opening montage was created for a non-commercial university assignment. Its seven artwork reproductions are marked as public domain on Wikimedia Commons.</p>
+                    <p>The gallery photograph of <a href="https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes_-_Caravaggio.jpg">Judith Beheading Holofernes</a> is by Architas, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Selected details are shown as crops under the same licence.</p>
+                </div>
                 <p>This non-commercial project was created for educational purposes and as a tribute to the art of Caravaggio. All rights to third-party materials remain with their respective rights holders.</p>
                 <p>The technical documentation, sources and complete project references are available in the <a href="https://github.com/alessandrob1-star/caravaggio-light-shadow-blood">GitHub repository</a>.</p>
                 <nav class="credits-social" aria-label="Social profiles">

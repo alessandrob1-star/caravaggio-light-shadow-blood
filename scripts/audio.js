@@ -1,4 +1,4 @@
-import { getControlLabels } from "./whatwg-screen-reader-controls.js?v=20261203-volume-control";
+import { getControlLabels } from "./whatwg-screen-reader-controls.js?v=20261206-intro";
 
 // Select the introductory video, its controls and the feedback areas.
 const introVideo = document.getElementById("intro-video");
@@ -12,19 +12,19 @@ const siteHeader = document.querySelector(".site-header");
 const timedChapterHighlights = [
     {
         link: document.querySelector('.chapter-navigation a[href="#light"]'),
-        start: 50,
-        end: 54
+        start: 5,
+        end: 9
     },
     {
         link: document.querySelector('.chapter-navigation a[href="#shadow"]'),
-        start: 65,
-        end: 69,
+        start: 19.5,
+        end: 23.5,
         accentClass: "is-shadow-highlighted"
     },
     {
         link: document.querySelector('.chapter-navigation a[href="#blood"]'),
-        start: 89,
-        end: 93,
+        start: 47,
+        end: 51,
         accentClass: "is-blood-highlighted"
     }
 ];

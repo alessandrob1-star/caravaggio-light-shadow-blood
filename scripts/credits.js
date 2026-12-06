@@ -2,16 +2,15 @@
 let creditsRequest;
 const credits = document.getElementById("credits");
 const paragraphs = Array.from(credits.querySelectorAll(".credits-content > p"));
-const mediaTitles = [
-    "Caravaggio: The Soul and the Blood",
-    "Caravaggio - L’anima e il sangue",
-    "Experience",
-    "In a Time Lapse"
-];
+const creditLinks = {
+    "{track}": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+    "{license}": "https://creativecommons.org/licenses/by/4.0/",
+    "{repository}": "https://github.com/alessandrob1-star/caravaggio-light-shadow-blood"
+};
 
 export async function getCreditsTranslation(language) {
     if (!creditsRequest) {
-        creditsRequest = fetch("data/credits-translations.json?v=20261128-1")
+        creditsRequest = fetch("data/credits-translations.json?v=20261206-intro")
             .then(function (response) {
                 if (!response.ok) throw new Error("The Credits translations could not be loaded.");
                 return response.json();
@@ -30,7 +29,9 @@ export async function getCreditsTranslation(language) {
             return typeof text === "string" && text.trim();
         }) || entry.paragraphs.filter(function (text) {
             return text.includes("{repository}");
-        }).length !== 1) {
+        }).length !== 1 || !["{track}", "{license}"].every(function (token) {
+            return entry.paragraphs[7].split(token).length === 2;
+        })) {
         throw new Error("The Credits translation is missing or incomplete.");
     }
     return entry;
@@ -39,7 +40,7 @@ export async function getCreditsTranslation(language) {
 // Build translated content with text nodes and fixed link destinations.
 function renderParagraph(text, index, entry) {
     const fragment = document.createDocumentFragment();
-    const tokens = index === 6 || index === 7 ? mediaTitles : ["{repository}"];
+    const tokens = index === 7 ? ["{track}", "{license}"] : ["{repository}"];
     let remaining = text;
     while (remaining) {
         let found = null;
@@ -53,16 +54,17 @@ function renderParagraph(text, index, entry) {
         });
         fragment.append(document.createTextNode(remaining.slice(0, position)));
         if (found === null) break;
-        if (found === "{repository}") {
-            const link = document.createElement("a");
-            link.href = "https://github.com/alessandrob1-star/caravaggio-light-shadow-blood";
-            link.textContent = entry.repositoryLink;
-            fragment.append(link);
-        } else {
+        const link = document.createElement("a");
+        link.href = creditLinks[found];
+        if (found === "{track}") {
             const title = document.createElement("em");
-            title.textContent = found;
-            fragment.append(title);
+            title.textContent = "A Kind Of Hope";
+            title.lang = "en";
+            link.append(title);
+        } else {
+            link.textContent = found === "{license}" ? "CC BY 4.0" : entry.repositoryLink;
         }
+        fragment.append(link);
         remaining = remaining.slice(position + found.length);
     }
     return fragment;
