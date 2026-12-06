@@ -7,7 +7,7 @@
 
 [**Open the website**](https://dgn3qdx78alyc.cloudfront.net/) · [**Open the Assessment 1 Figma prototype**](https://www.figma.com/proto/gVNoq7JkoidWp73WNVsCdA/CARAVAGGIO-%E2%80%94-LIGHT---SHADOW---BLOOD-project?node-id=2251-2&p=f&t=mBbglGlgnijfBiDA-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2251%3A2) · [Design & interaction notes](docs/prototype-notes.md) · [Project roadmap](docs/work-plan-2026-2027.md)
 
-**Assessment 2 website · COMP-2002 Web Development · OPIT**
+**Assessment 3 in progress · COMP-2002 Web Development · OPIT**
 
 **A non-commercial university project, created for the COMP-2002 Web Development course at Open Institute of Technology (OPIT), as a tribute to the art of Caravaggio.**
 
@@ -32,7 +32,7 @@ The experience uses contrasting backgrounds, expressive typography and generous 
 5. Scroll longer explanations inside the gold-bordered panel while the artwork detail remains stationary. Close with **×**, Escape or a click outside the panel.
 6. Below Blood, read the Credits or use the side arrow to open the Accessibility document. Both follow the selected language.
 
-**Current stage - Assessment 2, working website.** Implemented in HTML, CSS and JavaScript and deployed on Amazon S3 and CloudFront. The repository contains the website source, its content and technical documentation. The Assessment 1 Figma prototype and submitted report are retained as earlier project deliverables.
+**Current stage - work towards Assessment 3, due 5 January 2027.** The v3.x releases build on the working website delivered for Assessment 2. The site uses HTML, CSS and JavaScript and is deployed on Amazon S3 and CloudFront. This repository contains the website source, content and technical documentation, alongside the Assessment 1 Figma prototype and submitted report.
 
 ## Assessment 1 prototype structure
 
@@ -178,7 +178,7 @@ Italian anecdotes and explanations were written for the project. The website use
 | **Degree** | Bachelor of Science (Honours) in Computer Science |
 | **Course** | COMP-2002 - Web Development, Fall 2026 |
 | **Professor** | Filip Biały |
-| **Current deliverable** | Assessment 2 - Working web development project |
+| **Current deliverable** | Assessment 3 - Complete web development project (in progress) |
 
 The project spans all three course assessments.
 
@@ -248,7 +248,7 @@ This repository contains an original academic project developed for COMP-2002 We
 
 No permission is granted to reproduce, redistribute, modify or commercially exploit the original project materials without prior authorization, except as permitted by applicable law.
 
-Third-party artworks, reproductions, film footage and music remain the property of their respective rights holders and are subject to their own licensing terms.
+The copyright notice covers my original project materials. Third-party reproductions and music retain their individual terms. The excerpt of *A Kind Of Hope* by Scott Buckley remains licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
 
