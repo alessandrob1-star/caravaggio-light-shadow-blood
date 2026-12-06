@@ -258,6 +258,47 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     }
 }
 
+/* Show standalone markers on narrow phones. */
+@media (max-width: 400px) {
+    .gallery-pagination {
+        max-width: calc(100% - 16px);
+        padding-inline: 0;
+        color: #222222;
+    }
+
+    #shadow .gallery-pagination {
+        color: #f0e9dd;
+    }
+
+    .gallery-pagination::before {
+        display: none;
+    }
+
+    .gallery-dot {
+        flex-basis: 24px;
+        width: 24px;
+    }
+
+    .gallery-dot::before,
+    .gallery-dot:hover::before {
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+    }
+
+    .gallery-dot[aria-current="true"]::before {
+        width: 12px;
+        height: 12px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        background: transparent;
+    }
+
+    .gallery-dot:focus-visible {
+        outline-color: currentColor;
+    }
+}
+
 /* Keep gallery navigation visible in system contrast themes. */
 @media (forced-colors: active) {
     .gallery-pagination {
