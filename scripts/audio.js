@@ -231,6 +231,9 @@ document.addEventListener("sitecontrolslanguagechange", function () {
     }
 });
 
+// Set the sound level before any playback starts.
+introVideo.volume = Number(volumeControl.value) / 100;
+
 // Show the controls after their initial state and event handlers are ready.
 updateAudioControl();
 updatePlaybackControl();
