@@ -13,7 +13,7 @@
 
 </div>
 
-![Assessment 2 website opening screen with the introductory video, playback controls and language selector](assets/screenshots/website-opening-assessment-2.png)
+![Website opening screen with Caravaggio's Basket of Fruit in the introductory montage and the playback, sound and volume controls below](assets/screenshots/website-opening-basket-of-fruit.png)
 
 ## The experience
 
@@ -69,6 +69,14 @@ The opening video’s **near-full-screen presentation is explicitly inspired by 
 | ![DATALAND homepage with a large immersive opening video](assets/screenshots/dataland-opening-video-reference.png) | ![Caravaggio opening screen with its large introductory video below the title](assets/screenshots/opening-preview.png) |
 
 This reference concerns the **presentation and visual impact of the video**. The source credits for the Caravaggio montage are documented separately in [Credits](docs/credits.md#introductory-audiovisual-material).
+
+#### Chapter titles synchronised with the video
+
+As the opening montage plays, the chapter links glow in sequence at moments tied to the paintings on screen. **Light** appears over *Basket of Fruit*, **Shadow** glows as Goliath’s face emerges, and **Blood** turns red during *The Beheading of Saint John the Baptist*. The main title fades out during the sequence and returns after the final highlight. The chapter titles also link directly to their galleries.
+
+| Light | Shadow | Blood |
+| --- | --- | --- |
+| [![Light title above a close-up of fruit and leaves in Basket of Fruit](assets/screenshots/home-video-highlight-light.png)](assets/screenshots/home-video-highlight-light.png) | [![Shadow title glowing above Goliath’s face in deep shadow](assets/screenshots/home-video-highlight-shadow.png)](assets/screenshots/home-video-highlight-shadow.png) | [![Blood title glowing red above Saint John lying on the ground](assets/screenshots/home-video-highlight-blood.png)](assets/screenshots/home-video-highlight-blood.png) |
 
 ### Making horizontal exploration intuitive
 
