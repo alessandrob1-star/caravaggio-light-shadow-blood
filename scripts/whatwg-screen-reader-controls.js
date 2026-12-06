@@ -19,7 +19,7 @@ const controlLabels = {
         soundOff: "Turn sound off",
         volume: "Video volume",
         video: "Introductory video about Caravaggio",
-        videoDescription: "A sequence of Caravaggio's paintings shown in succession, with lighting effects and close-ups of details.",
+        videoDescription: "Light slowly reveals grapes and wicker in Basket of Fruit, then the table and Christ’s face in The Supper at Emmaus. Goliath’s face emerges from the shadows in David with the Head of Goliath. In Madonna of Loreto, close-ups move from a pilgrim’s bare feet to the praying woman and Mary’s face. The red dress stands out in Death of the Virgin. In The Beheading of Saint John the Baptist, the camera follows the executioner down to Saint John and Caravaggio’s signature in blood. The montage ends with Holofernes and a close-up of Judith’s face in Judith Beheading Holofernes.",
         music: "Music - A Kind Of Hope by Scott Buckley.",
         videoError: "The video could not be played. Please reload the page and try again.",
         languageError: "The language could not be changed. Please reload the page and try again."
@@ -43,7 +43,7 @@ const controlLabels = {
         soundOff: "Disattiva l’audio",
         volume: "Volume del video",
         video: "Video introduttivo su Caravaggio",
-        videoDescription: "Una sequenza di opere di Caravaggio presentate in successione, con effetti di luce e inquadrature dei particolari.",
+        videoDescription: "La luce rivela lentamente l’uva e il vimini della Canestra di frutta, poi la tavola e il volto di Cristo nella Cena in Emmaus. Il volto di Golia emerge dall’ombra nel Davide con la testa di Golia. Nella Madonna di Loreto le inquadrature passano dai piedi scalzi del pellegrino alla donna in preghiera e al volto di Maria. Nella Morte della Vergine risalta la veste rossa. Nella Decollazione di san Giovanni Battista l’inquadratura scende dal carnefice al santo e alla firma di Caravaggio tracciata nel sangue. Il montaggio si chiude con Oloferne e un primo piano del volto di Giuditta in Giuditta decapita Oloferne.",
         music: "Musica - A Kind Of Hope di Scott Buckley.",
         videoError: "Impossibile riprodurre il video. Ricarica la pagina e riprova.",
         languageError: "Impossibile cambiare lingua. Ricarica la pagina e riprova."
@@ -67,7 +67,7 @@ const controlLabels = {
         soundOff: "Couper le son",
         volume: "Volume de la vidéo",
         video: "Vidéo de présentation du Caravage",
-        videoDescription: "Une succession d’œuvres du Caravage, avec des effets de lumière et des gros plans sur les détails.",
+        videoDescription: "La lumière révèle peu à peu les raisins et l’osier de la Corbeille de fruits, puis la table et le visage du Christ dans Le Souper à Emmaüs. Le visage de Goliath émerge de l’ombre dans David avec la tête de Goliath. Dans La Madone de Lorette, les gros plans passent des pieds nus du pèlerin à la femme en prière, puis au visage de Marie. La robe rouge ressort dans La Mort de la Vierge. Dans La Décollation de saint Jean-Baptiste, le cadrage descend du bourreau vers le saint et la signature du Caravage tracée dans le sang. Le montage s’achève sur Holopherne, puis sur un gros plan du visage de Judith dans Judith décapitant Holopherne.",
         music: "Musique - A Kind Of Hope de Scott Buckley.",
         videoError: "Impossible de lire la vidéo. Rechargez la page et réessayez.",
         languageError: "Impossible de changer de langue. Rechargez la page et réessayez."
@@ -91,7 +91,7 @@ const controlLabels = {
         soundOff: "Ton ausschalten",
         volume: "Videolautstärke",
         video: "Einführungsvideo über Caravaggio",
-        videoDescription: "Eine Abfolge von Caravaggios Gemälden mit Lichteffekten und Nahaufnahmen einzelner Details.",
+        videoDescription: "Das Licht lässt nach und nach die Trauben und das Korbgeflecht im Früchtekorb sichtbar werden, dann den Tisch und das Gesicht Christi in Das Abendmahl in Emmaus. In David mit dem Haupt Goliaths tritt Goliaths Gesicht aus dem Schatten hervor. In der Madonna von Loreto wechseln die Nahaufnahmen von den nackten Füßen des Pilgers zur betenden Frau und dann zu Marias Gesicht. In Der Tod Mariens sticht das rote Gewand hervor. In Die Enthauptung Johannes des Täufers gleitet der Blick vom Henker hinab zum Heiligen und zu Caravaggios mit Blut geschriebener Signatur. Zum Schluss zeigt Judith enthauptet Holofernes erst Holofernes und dann Judiths Gesicht in Nahaufnahme.",
         music: "Musik - A Kind Of Hope von Scott Buckley.",
         videoError: "Das Video konnte nicht abgespielt werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
         languageError: "Die Sprache konnte nicht geändert werden. Laden Sie die Seite neu und versuchen Sie es erneut."
@@ -115,7 +115,7 @@ const controlLabels = {
         soundOff: "Geluid uitschakelen",
         volume: "Videovolume",
         video: "Introductievideo over Caravaggio",
-        videoDescription: "Een opeenvolging van schilderijen van Caravaggio, met lichteffecten en close-ups van details.",
+        videoDescription: "Het licht onthult langzaam de druiven en het vlechtwerk in Fruitmand, daarna de tafel en het gezicht van Christus in De maaltijd in Emmaüs. Het gezicht van Goliat komt uit de schaduw tevoorschijn in David met het hoofd van Goliat. In Madonna van Loreto gaan de close-ups van de blote voeten van de pelgrim naar de biddende vrouw en vervolgens naar het gezicht van Maria. In De dood van Maria valt haar rode gewaad op. In De onthoofding van Johannes de Doper gaat de camera van de beul omlaag naar de heilige en Caravaggio’s in bloed geschreven handtekening. De montage eindigt met Holofernes en een close-up van het gezicht van Judith in Judith onthoofdt Holofernes.",
         music: "Muziek - A Kind Of Hope van Scott Buckley.",
         videoError: "De video kon niet worden afgespeeld. Laad de pagina opnieuw en probeer het nogmaals.",
         languageError: "De taal kon niet worden gewijzigd. Laad de pagina opnieuw en probeer het nogmaals."
@@ -139,7 +139,7 @@ const controlLabels = {
         soundOff: "Wyłącz dźwięk",
         volume: "Głośność filmu",
         video: "Film wprowadzający o Caravaggiu",
-        videoDescription: "Sekwencja obrazów Caravaggia prezentowanych kolejno, z efektami świetlnymi i zbliżeniami detali.",
+        videoDescription: "Światło stopniowo wydobywa winogrona i wiklinę w Koszu z owocami, a potem stół i twarz Chrystusa w Wieczerzy w Emaus. W obrazie Dawid z głową Goliata twarz Goliata wyłania się z cienia. W Madonnie Loretańskiej kamera pokazuje z bliska bose stopy pielgrzyma, modlącą się kobietę i twarz Maryi. W Śmierci Marii uwagę przyciąga jej czerwona szata. W Ścięciu świętego Jana Chrzciciela ujęcie przesuwa się od kata w dół ku świętemu i podpisowi Caravaggia zapisanemu krwią. Montaż kończą ujęcie Holofernesa i zbliżenie twarzy Judyty z obrazu Judyta odcina głowę Holofernesowi.",
         music: "Muzyka - A Kind Of Hope, kompozytor Scott Buckley.",
         videoError: "Nie udało się odtworzyć filmu. Odśwież stronę i spróbuj ponownie.",
         languageError: "Nie udało się zmienić języka. Odśwież stronę i spróbuj ponownie."
@@ -163,7 +163,7 @@ const controlLabels = {
         soundOff: "关闭声音",
         volume: "视频音量",
         video: "卡拉瓦乔介绍视频",
-        videoDescription: "视频依次呈现卡拉瓦乔的绘画作品，配以光影效果和局部细节特写。",
+        videoDescription: "光线缓缓照亮《水果篮》中的葡萄与编织的藤篮，随后照亮《以马忤斯的晚餐》中的餐桌和基督的脸。接着，《大卫与歌利亚的头颅》中歌利亚的脸从阴影中浮现。在《洛雷托圣母》中，特写依次呈现朝圣者赤裸的双脚、祈祷的妇人和玛利亚的脸。《圣母之死》中的红色衣袍格外醒目。在《施洗者圣约翰被斩首》中，镜头从刽子手向下移到圣约翰，最后停在卡拉瓦乔用鲜血写下的签名上。影片最后呈现《朱迪丝斩下荷罗孚尼的头颅》中的荷罗孚尼，并以朱迪丝面部的特写结束。",
         music: "音乐 - A Kind Of Hope，作曲：Scott Buckley。",
         videoError: "无法播放视频。请刷新页面后重试。",
         languageError: "无法切换语言。请刷新页面后重试。"
@@ -187,7 +187,7 @@ const controlLabels = {
         soundOff: "音声をオフにする",
         volume: "動画の音量",
         video: "カラヴァッジョの紹介動画",
-        videoDescription: "カラヴァッジョの作品が次々に映し出され、光の効果や細部のクローズアップが加わります。",
+        videoDescription: "光がゆっくりと『果物かご』のブドウと編みかごを照らし、続いて『エマオの晩餐』の食卓とキリストの顔を浮かび上がらせます。『ゴリアテの首を持つダヴィデ』では、ゴリアテの顔が闇から現れます。『ロレートの聖母』では、巡礼者の裸足、祈る女性、マリアの顔が順にクローズアップされます。『聖母の死』では、マリアの赤い衣が目を引きます。『洗礼者聖ヨハネの斬首』では、画面が処刑人から下へ移り、聖ヨハネと血で書かれたカラヴァッジョの署名を映します。最後に『ホロフェルネスの首を斬るユディト』のホロフェルネスが映り、ユディトの顔のクローズアップで終わります。",
         music: "音楽 - A Kind Of Hope、作曲：Scott Buckley。",
         videoError: "動画を再生できませんでした。ページを再読み込みして、もう一度お試しください。",
         languageError: "言語を変更できませんでした。ページを再読み込みして、もう一度お試しください。"
