@@ -145,3 +145,15 @@ html[data-active-section="blood"] #shadow .gallery-pagination {
     width: calc(var(--arrow-visual-width) * 0.78);
 }
 
+/* Hide the vertical arrows on narrow phones, with a visible keyboard focus state. */
+@media (max-width: 400px) {
+    .section-arrow:not(:focus-visible) {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .section-arrow:focus-visible {
+        --arrow-face-height: 22px;
+        --arrow-visual-width: 76px;
+    }
+}
