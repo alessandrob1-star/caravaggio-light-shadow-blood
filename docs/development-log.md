@@ -114,3 +114,7 @@
 - Synchronized the animated texture across the Caravaggio, Michelangelo Merisi and chapter titles with the introductory video. Timed highlights show Light, Shadow and Blood in sequence, temporarily hiding the other titles. Added tactile Medusa feedback to the Light, Shadow and Blood links on pointer hover, following feedback from human tester Charmian. Retained keyboard focus feedback and respected reduced-motion and forced-colors settings (PR #54, release v3.1.0).
 - Added the preface between the introductory video and Light following feedback from human tester Charmian. Applied the antique-green background, first-line paragraph indents and navigation arrows (PR #55, release v3.2.0).
 - Added the preface in all eight languages and refined the English, French, German, Dutch, Polish and Chinese translations. Fixed the language selector so duplicate module imports do not close its menu (PR #56, release v3.2.1).
+
+**6 December 2026**
+
+- Expanded the opening video's screen-reader description in all eight languages to identify the seven paintings in playback order and describe key visual details, lighting changes and the closing close-up of Judith. Documented how the description is linked to the video and announced before the music credit.

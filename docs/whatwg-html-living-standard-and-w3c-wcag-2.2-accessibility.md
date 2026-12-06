@@ -43,7 +43,7 @@ The Credits section uses semantic headings and eight stored language versions in
 
 ## Introductory video and footer
 
-A short montage description is available in all eight languages through `aria-describedby`. The screen-reader status places it before the music title and composer; the reading language follows the site selector.
+The introductory video has a text description in all eight languages. It names the seven paintings in playback order and describes visible details, changes in lighting and the final close-up of Judith. The video references this text through `aria-describedby`. When sound is enabled during playback, the screen-reader status presents the description before the music credit in the selected language.
 
 **Verified AAA criteria.** The Play/Pause and sound controls measure 48 x 48 CSS pixels, meeting [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html). Both operate with Enter and Space, satisfying [2.1.3 Keyboard (No Exception)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception.html) for these controls. Footer text contrast is 16.27:1, meeting [1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html).
 
