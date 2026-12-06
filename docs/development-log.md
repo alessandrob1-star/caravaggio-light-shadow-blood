@@ -118,3 +118,11 @@
 **6 December 2026**
 
 - Expanded the opening video's screen-reader description in all eight languages to identify the seven paintings in playback order and describe key visual details, lighting changes and the closing close-up of Judith. Documented how the description is linked to the video and announced before the music credit.
+
+**7 December 2026**
+
+- Set the opening video's initial volume to 10% after Massimo reported that it started too loudly and said he would prefer it to start muted during the 6 December usability test. Kept sound enabled at a lower level. [PR #65](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/65)
+- Updated the gallery controls at widths of 400 CSS pixels or less after Dario reported that the arrows and gallery controls were too small on mobile and Massimo reported that the controls for moving between artworks were hard to see. Removed the bar background, enlarged the dots and made the vertical arrows visible on keyboard focus. [PR #66](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/66)
+- Stopped the opening montage after one play, held on Judith's final close-up and restored the home titles. Pressing Play again restarts the montage from the beginning. [PR #67](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/67)
+- Merged the eight-language screen-reader description into the website code. [PR #68](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/68)
+- Added a link in the opening montage credits to Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code. [PR #69](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/69)
