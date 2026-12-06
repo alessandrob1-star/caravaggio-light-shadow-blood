@@ -32,7 +32,7 @@ The experience uses contrasting backgrounds, expressive typography and generous 
 5. Scroll longer explanations inside the gold-bordered panel while the artwork detail remains stationary. Close with **×**, Escape or a click outside the panel.
 6. Below Blood, read the Credits or use the side arrow to open the Accessibility document. Both follow the selected language.
 
-**Current stage - work towards Assessment 3, due 5 January 2027.** The v3.x releases build on the working website delivered for Assessment 2. The site uses HTML, CSS and JavaScript and is deployed on Amazon S3 and CloudFront. This repository contains the website source, content and technical documentation, alongside the Assessment 1 Figma prototype and submitted report.
+**Current stage - Assessment 3 (v3.x), in progress and due 5 January 2027.** The site uses HTML, CSS and JavaScript and is deployed on Amazon S3 and CloudFront. This repository contains the website source, content and technical documentation, alongside the Assessment 1 Figma prototype and submitted report.
 
 ## Assessment 1 prototype structure
 
