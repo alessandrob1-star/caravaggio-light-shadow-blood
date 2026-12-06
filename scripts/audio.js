@@ -28,6 +28,7 @@ const timedChapterHighlights = [
         accentClass: "is-blood-highlighted"
     }
 ];
+let introFinished = false;
 
 // Match the chapter navigation highlight to the current montage scene.
 function updateTimedChapterHighlights() {
@@ -183,6 +184,11 @@ playbackButton.addEventListener("click", async function () {
 
     audioStatus.textContent = "";
 
+    if (introFinished || introVideo.ended) {
+        introVideo.currentTime = 0;
+        introFinished = false;
+    }
+
     // Keep playback silent when the visitor selected zero volume.
     introVideo.muted = Number(volumeControl.value) === 0;
 
@@ -207,7 +213,18 @@ introVideo.querySelector("source").addEventListener(
 introVideo.addEventListener("volumechange", updateAudioControl);
 introVideo.addEventListener("play", updatePlaybackControl);
 introVideo.addEventListener("pause", updatePlaybackControl);
-introVideo.addEventListener("ended", updatePlaybackControl);
+introVideo.addEventListener("ended", function () {
+    introFinished = true;
+    musicStatus.textContent = "";
+
+    // Hold on Judith's final close-up, just before the fade to black.
+    if (Number.isFinite(introVideo.duration)) {
+        introVideo.currentTime = Math.max(0, introVideo.duration - 2);
+    }
+
+    updateTimedChapterHighlights();
+    updatePlaybackControl();
+});
 introVideo.addEventListener("timeupdate", updateTimedChapterHighlights);
 introVideo.addEventListener("seeked", updateTimedChapterHighlights);
 
