@@ -105,7 +105,7 @@ This remains a desktop composition. These adjustments do not constitute a respon
 
 The opening video occupies most of the first screen beneath the project title. Its **near-full-screen presentation was directly inspired by the opening video on [dataland.art](https://dataland.art/)**. Adapted to establish the exhibition’s atmosphere through the introductory montage, title treatment and language selector.
 
-I produced a new 62.5-second opening montage for the current website. It follows Light, Shadow and Blood through close-ups, moving light and dissolves across seven Caravaggio paintings, ending on Judith’s face. The reproductions are marked as public domain on Wikimedia Commons. The soundtrack is an excerpt from *A Kind Of Hope* by Scott Buckley, licensed under CC BY 4.0. [Montage and source credits](credits.md#introductory-audiovisual-material).
+The current website opens with a 62.5-second montage. It follows Light, Shadow and Blood through close-ups, moving light and dissolves across seven Caravaggio paintings, ending on Judith’s face. The reproductions are marked as public domain on Wikimedia Commons. The soundtrack is an excerpt from *A Kind Of Hope* by Scott Buckley, licensed under CC BY 4.0. [Montage and source credits](credits.md#introductory-audiovisual-material).
 
 ![Introductory montage editing timeline](../assets/screenshots/introductory-video-editing-timeline.png)
 
