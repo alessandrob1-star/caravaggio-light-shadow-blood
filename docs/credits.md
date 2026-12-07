@@ -6,6 +6,8 @@ Conceived, designed and developed in 2026 by Alessandro Benevelli for COMP-2002 
 
 Project work includes the concept, visual design, selection of painting details, original Italian anecdotes and explanations, video montage editing, and website implementation in HTML, CSS and JavaScript. This non-commercial university project was created for educational purposes and as a tribute to the art of Caravaggio.
 
+**OpenAI Codex** assisted with website development, testing, and project documentation.
+
 The Italian source texts and their translations are preserved in the [multilingual archive](translations/caravaggio-anecdotes-and-helpers-8-languages.txt).
 
 ## Paintings and reproductions
