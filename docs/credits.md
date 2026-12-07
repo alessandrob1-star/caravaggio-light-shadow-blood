@@ -38,7 +38,7 @@ The gallery reuses several image files to display selected details. The source a
 
 The 62.5-second opening montage uses public domain reproductions of seven Caravaggio paintings. Moving light, close views of the details featured in the exhibition, and dissolves guide the viewer through Light, Shadow and Blood. The montage ends on Judith’s face.
 
-I produced this opening montage for a non-commercial university assignment to replace the website’s previous opening video. I used **DaVinci Resolve** for video editing. Wikimedia Commons identifies each of the seven reproductions below with the Public Domain Mark 1.0. Italian cultural heritage rules separately set conditions for non-commercial dissemination of lawfully acquired images for purposes including study and the promotion of cultural heritage. [Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=108&atto.codiceRedazionale=004G0066&atto.dataPubblicazioneGazzetta=2004-02-24)
+The opening montage was created for a non-commercial university assignment to replace the website’s previous opening video. Wikimedia Commons identifies each of the seven reproductions below with the Public Domain Mark 1.0. Italian cultural heritage rules separately set conditions for non-commercial dissemination of lawfully acquired images for purposes including study and the promotion of cultural heritage. [Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=108&atto.codiceRedazionale=004G0066&atto.dataPubblicazioneGazzetta=2004-02-24)
 
 | Chapter | Painting and reproduction |
 | --- | --- |
