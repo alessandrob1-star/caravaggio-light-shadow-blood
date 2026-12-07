@@ -239,9 +239,11 @@ All project documentation is in English. The translation archive retains its mul
 
 <img src="assets/screenshots/credits-screen-assessment-2.png" alt="Assessment 2 website Credits section with project background and the side arrow to Accessibility" width="960" />
 
+**OpenAI Codex** assisted with website development, testing, and project documentation. [Full project credits](docs/credits.md#project-contribution)
+
 ## Opening video and music credits
 
-I replaced the website’s previous opening video with a 62.5-second montage I produced for this project. It uses seven reproductions of Caravaggio’s paintings marked as public domain on Wikimedia Commons. Moving light, close-ups and dissolves lead through Light, Shadow and Blood, ending on Judith’s face. The video is hosted on AWS.
+The website opens with a 62.5-second montage produced for this project. It uses seven reproductions of Caravaggio’s paintings marked as public domain on Wikimedia Commons. Moving light, close-ups and dissolves lead through Light, Shadow and Blood, ending on Judith’s face. The video is hosted on AWS.
 
 [*A Kind Of Hope*](https://www.scottbuckley.com.au/library/a-kind-of-hope/) by Scott Buckley is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The montage uses an excerpt from 4:26.5 to 5:29, with fades.
 
@@ -255,7 +257,7 @@ This repository contains an original academic project developed for COMP-2002 We
 
 No permission is granted to reproduce, redistribute, modify or commercially exploit the original project materials without prior authorization, except as permitted by applicable law.
 
-The copyright notice covers my original project materials. Third-party reproductions and music retain their individual terms. The excerpt of *A Kind Of Hope* by Scott Buckley remains licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The copyright notice covers the original project materials. Third-party reproductions and music retain their individual terms. The excerpt of *A Kind Of Hope* by Scott Buckley remains licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
 
