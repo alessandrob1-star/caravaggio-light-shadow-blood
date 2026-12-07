@@ -160,3 +160,41 @@ main #credits .information-panel {
     .information-arrow { color: LinkText; }
     .information-arrow::before { border: 1px solid ButtonText; background: Canvas; }
 }
+
+/* Let the page scroll again when the reader reaches the top of Credits. */
+#credits-panel .information-panel-scroll {
+    overscroll-behavior-y: auto;
+}
+
+/* Keep the panel controls below the scrolling text. */
+main #credits.has-information-pagination .credits-horizontal-scroll {
+    height: calc(100% - 44px);
+}
+
+.information-pagination.gallery-pagination {
+    bottom: 0;
+    color: #e8e2d5;
+}
+
+.information-pagination .gallery-dot {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+}
+
+/* Use a grab cursor on the background while keeping the reading areas selectable. */
+@media (any-pointer: fine) {
+    .credits-horizontal-scroll { cursor: grab; }
+    .credits-horizontal-scroll :is(p, h2, h3, h4, li, th, td) { cursor: text; }
+    .credits-horizontal-scroll .information-panel-scroll { cursor: inherit; }
+}
+
+.credits-horizontal-scroll.is-information-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+}
+
+.credits-horizontal-scroll.is-information-dragging * {
+    cursor: grabbing;
+}
