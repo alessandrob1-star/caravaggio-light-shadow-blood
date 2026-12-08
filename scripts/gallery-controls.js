@@ -12,6 +12,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
     controls.setAttribute("role", "group");
     controls.setAttribute("aria-labelledby", title.id);
 
+    // Prepare a native scrollbar for narrow layouts where the dot bar would overlap a caption.
     const scrollbar = document.createElement("div");
     scrollbar.className = "gallery-scrollbar";
     scrollbar.tabIndex = 0;
@@ -27,6 +28,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
     }
 
     scrollbar.addEventListener("scroll", function () {
+        // Ignore mirrored updates and suspend snapping while the scrollbar controls the gallery.
         if (Math.abs(scrollbar.scrollLeft - scroller.scrollLeft) < 1) return;
         scroller.classList.add("is-using-scrollbar");
         scroller.scrollLeft = scrollbar.scrollLeft;
@@ -93,6 +95,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
     }
 
     controls.addEventListener("focusin", function () {
+        // Let the browser settle focus before checking whether the button is clipped.
         requestAnimationFrame(keepKeyboardFocusVisible);
     });
 
@@ -170,6 +173,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
         const trackBounds = track.getBoundingClientRect();
         const barInset = parseFloat(style.getPropertyValue("--dot-bar-inset")) || 0;
         const liftCompleteArtworks = style.getPropertyValue("--lift-complete-artworks").trim() === "1";
+        // Remove the previous adjustment from the measurement to avoid accumulating it.
         const formerSpace = parseFloat(track.style.getPropertyValue("--gallery-navigation-space")) || 0;
         const barTop = trackBounds.bottom - formerSpace - parseFloat(style.bottom) -
             controls.offsetHeight + barInset;
@@ -194,6 +198,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
             captionOverlap = Math.max(captionOverlap, captionBottom - lift - barTop);
         });
 
+        // Apply the artwork adjustments together after measuring every caption.
         lifts.forEach(function ({ artwork, lift }) {
             artwork.style.setProperty("--artwork-caption-lift", lift + "px");
         });
@@ -208,6 +213,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
             track.style.setProperty("--gallery-navigation-space", extraSpace + "px");
         }
 
+        // Move focus to the gallery before hiding whichever navigation control held focus.
         if (
             (useNativeScrollbar && controls.contains(document.activeElement)) ||
             (!useNativeScrollbar && document.activeElement === scrollbar)
@@ -227,6 +233,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
         updateActiveItem();
     }
 
+    // Recheck clearance when captions wrap, fonts load or the visible section changes.
     const navigationObserver = new ResizeObserver(updateNavigationLayout);
     navigationObserver.observe(scroller);
     navigationObserver.observe(track);
