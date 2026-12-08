@@ -6,6 +6,7 @@
     <title>Caravaggio - Light, Shadow, Blood</title>
     <meta name="description" content="Explore Caravaggio's paintings, life and contradictions through Light, Shadow and Blood, with artwork details and stories in eight languages.">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/medusa-favicon.svg">
+    <!-- Load shared styles first so chapter and interaction styles can refine the base layout. -->
     <link rel="stylesheet" href="styles.css?v=20261206-full-video-frame">
     <link rel="stylesheet" href="styles/gallery.css?v=20261127-7">
     <link rel="stylesheet" href="styles/light.css?v=20261115-22">
@@ -19,12 +20,15 @@
     <link rel="stylesheet" href="styles/vertical-scroll.css?v=20261206-full-video-frame">
     <link rel="stylesheet" href="styles/credits.css?v=20261128-9">
     <link rel="stylesheet" href="styles/credits-gallery.css?v=20261207-information-drag">
+    <!-- Wire the horizontal information panels before adding their navigation indicators. -->
     <script src="scripts/credits-gallery.js?v=20261128-3" defer></script>
     <script src="scripts/information-pagination.js?v=20261207-2" defer></script>
+    <!-- Load the translated accessibility document independently from the artwork galleries. -->
     <script type="module" src="scripts/accessibility.js?v=20261207-video-description"></script>
-    <!-- Set the initial horizontal position of each chapter gallery. -->
+    <!-- Load the decorative interaction cue for the Medusa explanation buttons. -->
     <link rel="stylesheet" href="styles/medusa-hint.css?v=20261128-7">
     <script src="scripts/medusa-hint.js?v=20261128-3" defer></script>
+    <!-- Set each chapter gallery to its title before the navigation buttons are built. -->
     <script src="scripts/galleries.js?v=20261203-home-preface" defer></script>
     <!-- Connect the manual gallery navigation buttons. -->
     <script src="scripts/gallery-controls.js?v=20261127-7" defer></script>
@@ -166,6 +170,7 @@
     <main id="main-content">
         <!-- Introductory montage with sound and playback controls. -->
         <div class="opening-video">
+            <!-- Provide an English description for the video; the language selector updates it. -->
             <p id="intro-video-description" class="video-music-status" lang="en">Light slowly reveals grapes and wicker in Basket of Fruit, then the table and Christ’s face in The Supper at Emmaus. Goliath’s face emerges from the shadows in David with the Head of Goliath. In Madonna of Loreto, close-ups move from a pilgrim’s bare feet to the praying woman and Mary’s face. The red dress stands out in Death of the Virgin. In The Beheading of Saint John the Baptist, the camera follows the executioner down to Saint John and Caravaggio’s signature in blood. The montage ends with Holofernes and a close-up of Judith’s face in Judith Beheading Holofernes.</p>
             <div class="video-toolbar">
                 <div class="video-controls-row">
@@ -238,7 +243,7 @@
                     role="status"></p>
             </div>
 
-            <!-- Announce the music credit after sound is enabled. -->
+            <!-- Announce the video description and music credit after sound is enabled. -->
             <p id="video-music-status" class="video-music-status" role="status"></p>
 
             <video
@@ -267,6 +272,7 @@
 
         <!-- Introduce the journey before the first chapter. -->
         <section id="preface" class="preface-section" aria-labelledby="preface-title">
+            <!-- Provide the initial English preface so it remains readable before translations load. -->
             <div class="preface-content" lang="en">
                 <h2 id="preface-title" class="preface-title">A JOURNEY THROUGH CARAVAGGIO'S LIFE</h2>
                 <p>An emotional journey through Caravaggio’s works: a visual experience that enters the world and life of a man who transformed reality into painting.</p>
@@ -286,6 +292,7 @@
             </div>
         </section>
 
+        <!-- Artwork detail IDs connect the gallery items to translated captions and descriptions. -->
         <!-- Chapter sections. -->
         <!-- Light chapter and its horizontally scrollable gallery. -->
         <section
@@ -1108,9 +1115,11 @@
                 </a>
             </div>
         </section>
+        <!-- Keep the reading panels together so horizontal navigation stays within the final section. -->
         <section id="credits" class="credits-section" aria-labelledby="credits-title" lang="en">
             <div class="credits-horizontal-scroll" aria-label="Accessibility and Credits">
                 <div class="credits-horizontal-track">
+                    <!-- Give the accessibility document a separate vertical region for reading long content. -->
                     <section id="accessibility" class="information-panel" lang="en" aria-labelledby="accessibility-title">
                         <div class="information-panel-scroll" tabindex="0" aria-label="Accessibility technical document">
                             <div class="accessibility-content">
@@ -1186,6 +1195,7 @@
                             </div>
                         </div>
                     </section>
+                    <!-- Keep the Credits heading as the focus target when navigating back to this panel. -->
                     <section id="credits-panel" class="information-panel" aria-labelledby="credits-title">
                         <div class="information-panel-scroll" tabindex="0" aria-labelledby="credits-title">
 
@@ -1201,6 +1211,7 @@
                 <p>Video: The opening montage uses public domain reproductions of seven paintings by Caravaggio. Moving light and close views of selected details guide the viewer through Light, Shadow and Blood.</p>
                 <p>Music: <a href="https://www.scottbuckley.com.au/library/a-kind-of-hope/"><em>A Kind Of Hope</em></a> by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpt from 4:26.5 to 5:29, with fades.</p>
                 <p>Images: Digital reproductions of the works of Michelangelo Merisi da Caravaggio were sourced primarily from Wikipedia.</p>
+                <!-- Declare English for the source notes that remain fixed across site languages. -->
                 <div lang="en">
                     <p>The opening montage was created for a non-commercial university assignment. Its seven artwork reproductions are marked as public domain on Wikimedia Commons. <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=108&amp;atto.codiceRedazionale=004G0066&amp;atto.dataPubblicazioneGazzetta=2004-02-24">Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code</a> sets conditions for sharing lawfully acquired images of cultural property for study and other non-commercial purposes.</p>
                     <p>The gallery photograph of <a href="https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes_-_Caravaggio.jpg">Judith Beheading Holofernes</a> is by Architas, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Selected details are shown as crops under the same licence.</p>
@@ -1254,6 +1265,7 @@
                     <span aria-hidden="true">×</span>
                 </button>
 
+                <!-- Leave the explanation region focusable so keyboard users can scroll longer text. -->
                 <!-- Receive the explanation loaded from the content archive. -->
                 <div
                     id="helper-text"
