@@ -114,6 +114,7 @@
 - Synchronized the animated texture across the Caravaggio, Michelangelo Merisi and chapter titles with the introductory video. Timed highlights show Light, Shadow and Blood in sequence, temporarily hiding the other titles. Added tactile Medusa feedback to the Light, Shadow and Blood links on pointer hover, following feedback from human tester Charmian. Retained keyboard focus feedback and respected reduced-motion and forced-colors settings (PR #54, release v3.1.0).
 - Added the preface between the introductory video and Light following feedback from human tester Charmian. Applied the antique-green background, first-line paragraph indents and navigation arrows (PR #55, release v3.2.0).
 - Added the preface in all eight languages and refined the English, French, German, Dutch, Polish and Chinese translations. Fixed the language selector so duplicate module imports do not close its menu (PR #56, release v3.2.1).
+- Deployed the standalone Guest Book backend in Frankfurt. AWS Lambda ran the Python Policy Agent, which read a private moderation policy from S3 and used Amazon Nova Lite on Amazon Bedrock to evaluate names. DynamoDB stored approved signatures with server-generated UTC timestamps.
 
 **6 December 2026**
 
@@ -126,3 +127,9 @@
 - Stopped the opening montage after one play, held on Judith's final close-up and restored the home titles. Pressing Play again restarts the montage from the beginning. [PR #67](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/67)
 - Merged the eight-language screen-reader description into the website code. [PR #68](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/68)
 - Added a link in the opening montage credits to Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code. [PR #69](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/69)
+
+**8 December 2026**
+
+- Verified the live Guest Book to the right of Credits. The cover opens to a ruled page where visitors can add a first name and surname and read approved signatures with their signing dates.
+- Verified the public API Gateway connection to Lambda. The read route returned approved entries from DynamoDB and a submission with a numeric first name was rejected before moderation.
+- Documented the live Guest Book in the README with the cover and open-page screenshots, the AWS service roles and the Python Policy Agent source. [PR #115](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/115)
