@@ -33,6 +33,7 @@
 }
 
 /* Image frame, crop and caption position for basket edge. */
+/* Frame the rim of the basket and the edge of the shelf as a separate detail. */
 .light-artwork--basket-edge {
     --artwork-x: 4933;
     --artwork-y: 192;
@@ -103,6 +104,7 @@
 }
 
 /* Image frame, crop and caption position for emmaus christ. */
+/* Frame Christ's face independently of the wider Supper at Emmaus composition. */
 .light-artwork--emmaus-christ {
     --artwork-x: 10822;
     --artwork-y: 334;
