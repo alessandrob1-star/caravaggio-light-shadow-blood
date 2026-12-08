@@ -1,6 +1,7 @@
 // Load the Credits translations before updating the selected page language.
 let creditsRequest;
 const credits = document.getElementById("credits");
+// Translate only the top-level paragraphs. Nested credits keep their declared language.
 const paragraphs = Array.from(credits.querySelectorAll(".credits-content > p"));
 const creditLinks = {
     "{track}": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
@@ -10,6 +11,7 @@ const creditLinks = {
 
 export async function getCreditsTranslation(language) {
     if (!creditsRequest) {
+        // Share the archive fetch across language changes and retry after a load failure.
         creditsRequest = fetch("data/credits-translations.json?v=20261206-intro")
             .then(function (response) {
                 if (!response.ok) throw new Error("The Credits translations could not be loaded.");
@@ -21,6 +23,7 @@ export async function getCreditsTranslation(language) {
     }
     const archive = await creditsRequest;
     const entry = archive[language];
+    // Validate the selected entry against the page before replacing any content.
     const labels = ["title", "mediaHeading", "repositoryLink", "socialProfiles", "linkedIn", "github"];
     if (!entry || !labels.every(function (key) {
         return typeof entry[key] === "string" && entry[key].trim();
@@ -40,9 +43,11 @@ export async function getCreditsTranslation(language) {
 // Build translated content with text nodes and fixed link destinations.
 function renderParagraph(text, index, entry) {
     const fragment = document.createDocumentFragment();
+    // Only the music paragraph accepts the track and licence link placeholders.
     const tokens = index === 7 ? ["{track}", "{license}"] : ["{repository}"];
     let remaining = text;
     while (remaining) {
+        // Insert the next link in the order chosen by the translation.
         let found = null;
         let position = remaining.length;
         tokens.forEach(function (token) {
@@ -57,6 +62,7 @@ function renderParagraph(text, index, entry) {
         const link = document.createElement("a");
         link.href = creditLinks[found];
         if (found === "{track}") {
+            // Give the English track title its own reading language.
             const title = document.createElement("em");
             title.textContent = "A Kind Of Hope";
             title.lang = "en";
@@ -74,6 +80,7 @@ export function applyCreditsTranslation(entry, languageTag) {
     paragraphs.forEach(function (paragraph, index) {
         paragraph.replaceChildren(renderParagraph(entry.paragraphs[index], index, entry));
     });
+    // Update the reading language and accessible names together with the visible text.
     credits.lang = languageTag;
     document.getElementById("credits-title").textContent = entry.title;
     document.getElementById("credits-title").lang = languageTag;
