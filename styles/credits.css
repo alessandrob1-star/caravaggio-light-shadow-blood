@@ -31,6 +31,7 @@ main .credits-section {
     text-align: center;
 }
 
+/* Use a first-line indent to mark paragraph starts while preserving left-aligned text. */
 .credits-content p {
     margin: 0 0 1.25em;
     text-indent: 0.5in;
@@ -74,6 +75,7 @@ main .credits-section {
     color: #e8c787;
 }
 
+/* Draw the focus ring outside the social link so it does not cover the icon. */
 .credits-social a:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 4px;
