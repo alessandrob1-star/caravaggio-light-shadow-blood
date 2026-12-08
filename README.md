@@ -21,7 +21,7 @@ A painting first. A detail next. A story when you choose to look closer.
 
 This project explores Caravaggio through three visual chapters: **LIGHT**, **SHADOW** and **BLOOD**. Full paintings establish context; selected details and short anecdotes invite visitors to pause, interpret and discover the person behind the work. Gold Medusa buttons reveal longer explanations without crowding the gallery.
 
-The experience uses contrasting backgrounds, expressive typography and generous space around the artwork. Visitors move horizontally within each chapter and vertically between chapters. Below Blood, a black Credits section connects horizontally to the Accessibility document through a reversible side arrow.
+The experience uses contrasting backgrounds, expressive typography and generous space around the artwork. Visitors move horizontally within each chapter and vertically between chapters. Below Blood, Credits opens between the Accessibility document on the left and the live [Guest Book](#guest-book) on the right, where visitors can sign the exhibition register.
 
 ## Explore the website
 
@@ -30,9 +30,10 @@ The experience uses contrasting backgrounds, expressive typography and generous 
 3. Scroll vertically between chapters and horizontally to explore their paintings and details.
 4. Select a gold helper button to focus on an image and its explanation.
 5. Scroll longer explanations inside the gold-bordered panel while the artwork detail remains stationary. Close with **×**, Escape or a click outside the panel.
-6. Below Blood, read the Credits or use the side arrow to open the Accessibility document. Both follow the selected language.
+6. Below Blood, read the Credits or move left to the Accessibility document. Both follow the selected language.
+7. Move right from Credits to open the Guest Book, read approved signatures or add a name.
 
-**Current stage - Assessment 3 (v3.x), in progress and due 5 January 2027.** The site uses HTML, CSS and JavaScript and is deployed on Amazon S3 and CloudFront. This repository contains the website source, content and technical documentation, alongside the Assessment 1 Figma prototype and submitted report.
+**Current stage - Assessment 3 (v3.x), in progress and due 5 January 2027.** The exhibition and its Guest Book are live on AWS. This repository contains the website source, content, Python Policy Agent and technical documentation, alongside the Assessment 1 Figma prototype and submitted report.
 
 ## Assessment 1 prototype structure
 
@@ -222,7 +223,7 @@ The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/wha
 
 ## Guest Book
 
-The Guest Book sits to the right of Credits. Its cover opens to a scrollable, ruled page where visitors can leave a first name and surname. Approved signatures appear with the date of signing, which the server assigns in UTC. [Open the Guest Book](https://dgn3qdx78alyc.cloudfront.net/#guestbook)
+The live Guest Book is connected to its AWS backend. Its cover opens to a scrollable, ruled page where visitors can leave a first name and surname. Approved signatures appear with the date of signing, which the server assigns in UTC. [Open the Guest Book](https://dgn3qdx78alyc.cloudfront.net/#guestbook)
 
 | Closed cover | Open page |
 | --- | --- |
@@ -253,6 +254,7 @@ The Python **Policy Agent** normalises names to Unicode NFC and requires 1–14 
 | [Screenshots](assets/screenshots) | Assessment 1 prototype captures, website examples and design references |
 | [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility](docs/whatwg-html-living-standard-and-w3c-wcag-2.2-accessibility.md) | HTML implementation and accessibility checks |
 | [Development log](docs/development-log.md) | Website development milestones |
+| [Guest Book Policy Agent](scripts/policy_agent.py) | Python source for signature validation, moderation and storage on AWS |
 
 All project documentation is in English. The translation archive retains its multilingual content.
 
