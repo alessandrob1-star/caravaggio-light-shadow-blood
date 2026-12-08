@@ -5,12 +5,14 @@ const creditsSection = document.getElementById("credits");
 
 // Reverse boundary links after entering their following section.
 function updateSectionArrows() {
+    // Credits is outside the chapter detector, so check whether it covers the viewport midpoint.
     const creditsBounds = creditsSection.getBoundingClientRect();
     const creditsActive = creditsBounds.top <= window.innerHeight / 2 &&
         creditsBounds.bottom > window.innerHeight / 2;
     const currentIndex = creditsActive ? sectionOrder.indexOf("credits") :
         (activeChapter ? sectionOrder.indexOf(activeChapter.id) : 0);
     const root = document.documentElement;
+    // Expose the active section to styles for its surrounding controls.
     root.dataset.activeSection = sectionOrder[currentIndex];
 
     // Keep the previous gallery's controls fully visible above centred Shadow.
@@ -22,6 +24,7 @@ function updateSectionArrows() {
     }
 
     sectionArrows.forEach(function (arrow) {
+        // Once the visitor crosses a boundary, its arrow leads back to the section above.
         const nextIndex = sectionOrder.indexOf(arrow.dataset.nextSection);
         const pointingUp = currentIndex >= nextIndex;
         const targetId = pointingUp
@@ -29,6 +32,7 @@ function updateSectionArrows() {
 
         arrow.classList.toggle("is-pointing-up", pointingUp);
         arrow.setAttribute("href", "#" + targetId);
+        // Let the destination heading provide the link name and its reading language.
         arrow.setAttribute("aria-labelledby", targetId + "-title");
         arrow.lang = document.getElementById(targetId + "-title").closest("[lang]").lang;
     });
@@ -86,6 +90,7 @@ window.addEventListener("scroll", function () {
     });
 }, { passive: true });
 
+// Wait for the loaded fonts to settle the initial section geometry.
 document.fonts.ready.then(updateSectionArrows);
 
 // Recalculate control clearance when the viewport dimensions change.
