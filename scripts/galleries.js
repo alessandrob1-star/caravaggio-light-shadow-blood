@@ -13,6 +13,7 @@ function showGalleryTitle(gallery) {
     // Stop an unfinished drag or glide before returning to the title.
     gallery.scroller.dispatchEvent(new Event("galleryreset"));
 
+    // Measure the current positions so centring also works after the gallery has been resized or scrolled.
     const galleryBounds = gallery.scroller.getBoundingClientRect();
     const titleBounds = gallery.title.getBoundingClientRect();
     const titleCentre = titleBounds.left + titleBounds.width / 2;
@@ -89,6 +90,7 @@ function updateActiveChapter() {
             bounds.bottom > screenCentre;
     });
 
+    // Treat the preface as its own section even though it has no horizontal gallery.
     const nextChapter = prefaceIsActive
         ? preface
         : activeGallery ? activeGallery.chapter : null;
@@ -108,6 +110,7 @@ window.addEventListener("scroll", function () {
     if (window.scrollY === previousScrollY) return;
     previousScrollY = window.scrollY;
 
+    // Coalesce several vertical scroll events into one active-section calculation per frame.
     if (sectionFramePending) return;
     sectionFramePending = true;
 
