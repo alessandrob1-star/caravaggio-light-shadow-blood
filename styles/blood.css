@@ -18,6 +18,7 @@
     pointer-events: none;
 }
 
+/* Scale the trace using the same gallery unit and spacing as the artwork track. */
 .blood-trace img {
     display: block;
     transform: scale(calc(var(--gallery-unit) / 1px)) scaleX(var(--gallery-spacing));
@@ -123,6 +124,7 @@
 }
 
 /* Image frame, crop and caption position for signature. */
+/* Give the signature detail its own framing so the painted inscription remains legible. */
 .blood-artwork--signature {
     --artwork-x: 9963.5;
     --artwork-y: 400;
