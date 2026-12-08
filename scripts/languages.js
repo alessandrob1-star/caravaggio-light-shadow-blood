@@ -168,6 +168,7 @@ languageButtons.forEach(function (button) {
             return;
         }
 
+        // Keep a single language update in flight so asynchronously loaded content cannot mix languages.
         isUpdating = true;
         selector.setAttribute("aria-busy", "true");
         status.textContent = "";
@@ -184,6 +185,7 @@ languageButtons.forEach(function (button) {
                 getArtworkCaptionUpdates(language),
                 getPrefaceTranslation(language)
             ]);
+            // Resolve every anecdote before applying the new language to the page.
             const updates = await Promise.all(
                 Array.from(detailButtons).map(async function (detailButton) {
                     return {
@@ -208,6 +210,7 @@ languageButtons.forEach(function (button) {
                 }
             });
 
+            // Reuse the caption elements so the existing title and metadata layout stays in place.
             artworkCaptions.forEach(function ({ caption, spans, lines }) {
                 caption.lang = languageTag;
                 spans.forEach(function (span, index) {
@@ -272,6 +275,7 @@ languageButtons.forEach(function (button) {
                 );
             });
 
+            // Notify the playback, dialog and navigation scripts after the shared language state is ready.
             updateControlLabels();
 
             closeLanguageMenu(true);
