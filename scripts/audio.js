@@ -9,6 +9,7 @@ const audioStatus = document.getElementById("video-audio-status");
 const musicStatus = document.getElementById("video-music-status");
 const videoDescription = document.getElementById("intro-video-description");
 const siteHeader = document.querySelector(".site-header");
+// Set the start and end of each title highlight to match the corresponding montage scene.
 const timedChapterHighlights = [
     {
         link: document.querySelector('.chapter-navigation a[href="#light"]'),
@@ -35,6 +36,7 @@ function updateTimedChapterHighlights() {
     let sequenceChapter = null;
     const currentTime = introVideo.currentTime;
     const sequenceStart = timedChapterHighlights[0].start;
+    // Keep the chapter sequence active for one second after the last highlight.
     const sequenceEnd = timedChapterHighlights[timedChapterHighlights.length - 1].end + 1;
     const sequenceIsActive = currentTime >= sequenceStart && currentTime < sequenceEnd;
     const wasInSequence = siteHeader?.classList.contains("is-video-chapter-focus");
@@ -43,6 +45,7 @@ function updateTimedChapterHighlights() {
         const isActive = currentTime >= highlight.start &&
             currentTime < highlight.end;
 
+        // Retain the most recently introduced chapter between its highlight and the next scene.
         if (currentTime >= highlight.start) {
             sequenceChapter = highlight;
         }
@@ -64,6 +67,7 @@ function updateTimedChapterHighlights() {
 
     if (sequenceIsActive) {
         siteHeader?.classList.remove("is-video-sequence-restoring");
+    // Commit the restoration styles before removing them so the header can transition back.
     } else if (wasInSequence) {
         siteHeader?.classList.add("is-video-sequence-restoring");
         requestAnimationFrame(function () {
@@ -184,6 +188,7 @@ playbackButton.addEventListener("click", async function () {
 
     audioStatus.textContent = "";
 
+    // Replay from the beginning even if the ending handler has already sought to the held frame.
     if (introFinished || introVideo.ended) {
         introVideo.currentTime = 0;
         introFinished = false;
