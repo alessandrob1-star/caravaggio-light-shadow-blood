@@ -19,9 +19,11 @@
     <link rel="stylesheet" href="styles/section-navigation.css?v=20261207-narrow-arrows">
     <link rel="stylesheet" href="styles/vertical-scroll.css?v=20261206-full-video-frame">
     <link rel="stylesheet" href="styles/credits.css?v=20261128-9">
-    <link rel="stylesheet" href="styles/credits-gallery.css?v=20261207-information-drag">
+    <link rel="stylesheet" href="styles/credits-gallery.css?v=20261207-guestbook-live">
+    <link rel="stylesheet" href="styles/guestbook.css?v=20261207-guestbook-live">
+    <script src="scripts/guestbook.js?v=20261207-guestbook-live" defer></script>
     <!-- Wire the horizontal information panels before adding their navigation indicators. -->
-    <script src="scripts/credits-gallery.js?v=20261128-3" defer></script>
+    <script src="scripts/credits-gallery.js?v=20261207-guestbook-live" defer></script>
     <script src="scripts/information-pagination.js?v=20261207-2" defer></script>
     <!-- Load the translated accessibility document independently from the artwork galleries. -->
     <script type="module" src="scripts/accessibility.js?v=20261207-video-description"></script>
@@ -35,7 +37,7 @@
     <!-- Support mouse dragging and centre the nearest item on release. -->
     <script src="scripts/gallery-drag.js?v=20261118-1" defer></script>
     <!-- Connect the opening arrow to the next section. -->
-    <script src="scripts/section-navigation.js?v=20261203-home-preface" defer></script>
+    <script src="scripts/section-navigation.js?v=20261207-guestbook-live" defer></script>
     <!-- Manage playback and sound for the introductory video. -->
     <script type="module" src="scripts/audio.js?v=20261207-video-description"></script>
     <!-- Load language selection and content updates. -->
@@ -252,11 +254,11 @@
                 class="intro-video"
                 width="1280"
                 height="720"
-                poster="https://dgn3qdx78alyc.cloudfront.net/assets/artworks/intro-poster.jpg"
+                poster="assets/artworks/intro-poster.jpg"
                 playsinline
                 preload="auto"
                 aria-label="Introductory video about Caravaggio">
-                <source src="https://dgn3qdx78alyc.cloudfront.net/assets/videos/cara.mp4?v=20261206-paintings" type="video/mp4">
+                <source src="assets/videos/cara.mp4?v=20261206-paintings" type="video/mp4">
                 Your browser does not support video playback.
             </video>
         </div>
@@ -1117,7 +1119,7 @@
         </section>
         <!-- Keep the reading panels together so horizontal navigation stays within the final section. -->
         <section id="credits" class="credits-section" aria-labelledby="credits-title" lang="en">
-            <div class="credits-horizontal-scroll" aria-label="Accessibility and Credits">
+            <div class="credits-horizontal-scroll" aria-label="Accessibility, Credits and Guest Book">
                 <div class="credits-horizontal-track">
                     <!-- Give the accessibility document a separate vertical region for reading long content. -->
                     <section id="accessibility" class="information-panel" lang="en" aria-labelledby="accessibility-title">
@@ -1235,9 +1237,43 @@
         
                         </div>
                     </section>
+                    <!-- Place the Guest Book to the right of Credits in the shared horizontal gallery. -->
+                    <section id="guestbook-panel" class="information-panel guestbook-panel" lang="en" aria-labelledby="guestbook-title">
+                        <div class="guestbook-panel-scroll" tabindex="0" aria-label="Guest Book">
+                            <div class="guestbook-book">
+                                <div class="guestbook-page">
+                                    <div class="guestbook-page-content">
+                                        <h2 id="guestbook-title" tabindex="-1">GUEST BOOK</h2>
+                                        <p class="guestbook-introduction">Leave your name in the exhibition guest book. Approved names and the date of signing are displayed publicly.</p>
+                                        <!-- Send only the two name fields through the Guest Book script; the server supplies the date. -->
+                                        <form id="guestbook-form" class="guestbook-form" data-endpoint="" novalidate>
+                                            <div class="guestbook-fields">
+                                                <label for="guestbook-first-name">First name</label>
+                                                <input id="guestbook-first-name" name="first_name" type="text" autocomplete="given-name" maxlength="14" required>
+                                                <label for="guestbook-last-name">Last name</label>
+                                                <input id="guestbook-last-name" name="last_name" type="text" autocomplete="family-name" maxlength="14" required>
+                                            </div>
+                                            <button type="submit" id="guestbook-submit">Sign the guest book</button>
+                                            <p id="guestbook-status" role="status" aria-live="polite"></p>
+                                        </form>
+                                        <ol id="guestbook-entries" class="guestbook-entries" aria-label="Approved signatures"></ol>
+                                    </div>
+                                </div>
+                                <!-- Keep the opening cover decorative so the form remains the accessible content. -->
+                                <div class="guestbook-cover" aria-hidden="true">
+                                    <img src="assets/guestbook/cover.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </div>
-            <button class="information-arrow" type="button" aria-controls="accessibility" aria-labelledby="accessibility-title" lang="en">
+            <button id="information-previous" class="information-arrow" type="button" aria-controls="accessibility" aria-labelledby="accessibility-title" lang="en" hidden>
+                <svg viewBox="0 0 180 42" aria-hidden="true" focusable="false">
+                    <path d="M60 3H120V18H170L90 39 10 18H60Z"></path>
+                </svg>
+            </button>
+            <button id="information-next" class="information-arrow is-pointing-right" type="button" aria-controls="guestbook-panel" aria-labelledby="guestbook-title" lang="en" hidden>
                 <svg viewBox="0 0 180 42" aria-hidden="true" focusable="false">
                     <path d="M60 3H120V18H170L90 39 10 18H60Z"></path>
                 </svg>

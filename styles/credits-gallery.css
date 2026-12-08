@@ -130,6 +130,8 @@ main #credits .information-panel {
     z-index: 3;
 }
 
+.information-arrow[hidden] { display: none; }
+
 /* Draw the visible oval separately from the larger arrow button. */
 .information-arrow::before {
     content: "";
@@ -151,8 +153,8 @@ main #credits .information-panel {
     transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.information-arrow.is-returning-to-credits { left: auto; right: 4px; }
-.information-arrow.is-returning-to-credits svg { transform: translate(-50%, -50%) rotate(-90deg); }
+.information-arrow.is-pointing-right { left: auto; right: 4px; }
+.information-arrow.is-pointing-right svg { transform: translate(-50%, -50%) rotate(-90deg); }
 .information-arrow:hover, .information-arrow:focus-visible { color: #fff; }
 .information-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
