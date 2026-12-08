@@ -175,6 +175,7 @@
 }
 
 /* Image frame, crop and caption position for matthew angel. */
+/* Give the close-up of Matthew and the angel its own framing. */
 .shadow-artwork--matthew-angel {
     --artwork-x: 16433;
     --artwork-y: 327;
@@ -189,6 +190,7 @@
 }
 
 /* Image frame, crop and caption position for matthew. */
+/* Reserve a portrait frame for the complete archival photograph. */
 .shadow-artwork--matthew {
     --artwork-x: 17573;
     --artwork-y: 151;
