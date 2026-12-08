@@ -16,6 +16,7 @@
     animation: medusa-hint-press 1.8s ease-in-out infinite;
 }
 
+/* Bring the hand closest to the emblem halfway through each gesture. */
 @keyframes medusa-hint-press {
     0%, 100% { transform: translate(4px, 5px) rotate(-22deg) scale(1); }
     50% { transform: translate(-2px, -5px) rotate(-22deg) scale(0.9); }
@@ -35,6 +36,7 @@
     }
 }
 
+/* Keep the directional cue visible as a static shape when animation is reduced. */
 @media (prefers-reduced-motion: reduce) {
     .helper-button:has(> .medusa-tap-hint) > span {
         animation: none;
@@ -46,6 +48,7 @@
     }
 }
 
+/* Use system colours for the hand and remove decorative glow in forced colours. */
 @media (forced-colors: active) {
     .helper-button:has(> .medusa-tap-hint) > span {
         animation: none;
