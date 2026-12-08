@@ -83,6 +83,7 @@
     letter-spacing: 0.05em;
 }
 
+/* Keep the caption text in a separate block beneath its explanation button. */
 .gallery-caption span {
     display: block;
 }
@@ -98,6 +99,7 @@
 }
 
 /* Keep gallery titles and captions proportional in small or short windows. */
+/* Use width and height together so captions remain proportional in short landscape windows. */
 @media (max-width: 800px), (max-height: 640px) {
     .chapter-title {
         font-size: clamp(1.75rem, min(8vw, 9svh), 4rem);
