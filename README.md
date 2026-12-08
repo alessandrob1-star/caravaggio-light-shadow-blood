@@ -209,7 +209,7 @@ Implemented in HTML, CSS and JavaScript. Hosted on Amazon S3 through CloudFront 
 | **Explanation dialogs** | Native HTML dialogs with Escape handling, focus restoration and text scrolling inside the bordered panel while the artwork detail remains stationary |
 | **Eight languages** | Stored translations for section titles, complete-artwork captions, anecdotes, explanations, artwork descriptions, control labels, Credits and the complete Accessibility document |
 | **Video controls** | Play, pause and sound controls, with a translated montage description and music credit for screen readers |
-| **Credits and Accessibility** | A black information section with multilingual Credits and a technical document connected by a reversible side arrow |
+| **Information gallery** | Three adjacent panels for Accessibility, Credits and the Guest Book |
 | **Reduced motion** | Gallery navigation, information-screen navigation and the Medusa hint respect the reduced-motion preference |
 
 ### Accessibility
@@ -218,9 +218,28 @@ The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/wha
 
 <img src="assets/screenshots/accessibility-screen-assessment-2.png" alt="Assessment 2 website Accessibility screen with the technical document, gold scrollbar and side navigation arrow" width="960" />
 
-A later phase proposes a gallery-style guestbook using API Gateway, Lambda and DynamoDB, with submission moderation through Amazon Nova on Amazon Bedrock. These are planned project choices; they are not implemented in the current website or required technologies prescribed by the syllabus.
-
 [Detailed behaviour and prototype limitations](docs/prototype-notes.md#9-figma-behaviour-versus-planned-website-behaviour) · [Full work plan](docs/work-plan-2026-2027.md)
+
+## Guest Book
+
+The Guest Book sits to the right of Credits. Its cover opens to a scrollable, ruled page where visitors can leave a first name and surname. Approved signatures appear with the date of signing, which the server assigns in UTC. [Open the Guest Book](https://dgn3qdx78alyc.cloudfront.net/#guestbook)
+
+| Closed cover | Open page |
+| --- | --- |
+| [![Black Guest Book cover with a gold geometric border](assets/guestbook/cover.png)](assets/guestbook/cover.png) | [![Open Guest Book page with first-name and surname fields, a sign button and dated signatures](assets/screenshots/guestbook-open.png)](assets/screenshots/guestbook-open.png) |
+
+### How it works on AWS
+
+| AWS service | Role |
+| --- | --- |
+| **Amazon S3 and Amazon CloudFront** | Serve the exhibition and its Guest Book interface. A separate, private S3 location holds the moderation policy. |
+| **Amazon API Gateway** | Provides the HTTP routes to submit a signature and retrieve approved entries. |
+| **AWS Lambda** | Runs the Python backend, validates submissions and assigns the UTC timestamp after approval. |
+| **Amazon Bedrock** | Runs Amazon Nova Lite to assess both fields together against the moderation policy. |
+| **Amazon DynamoDB** | Stores approved names and their timestamps. The list returns up to 100 approved signatures, newest first. |
+| **Amazon CloudWatch** | Records request metadata and backend errors. The application logs the failed stage and exception type without including submitted names. |
+
+The Python **Policy Agent** normalises names to Unicode NFC and requires 1–14 letters per field. For valid inputs, it reads the private JSON policy from S3 and sends it to Amazon Nova Lite as grounding. The model assesses the two fields together for profanity, insults, disguised or split expressions and attempts to override the moderation instructions. Lambda publishes a signature only when the model explicitly returns `approve`. Uncertain or malformed decisions and service errors leave the signature unpublished. Automated moderation has limited coverage of dialects and phonetic variants. [Python source for the deployed Policy Agent](scripts/policy_agent.py)
 
 ## Repository guide
 
