@@ -76,6 +76,7 @@ body > a[href="#main-content"]:focus {
             #f3ead9 44%,
             #f3ead9 100%
         );
+        /* Use one viewport-wide gradient so the sweep stays aligned across the separate title elements. */
         background-attachment: fixed;
         background-position: -100vw 0;
         background-size: 300vw 100vh;
@@ -88,6 +89,7 @@ body > a[href="#main-content"]:focus {
     }
 }
 
+/* Complete the sweep during the first half of the cycle and hold the final position during the pause. */
 @keyframes title-texture-passage {
     0% {
         background-position: -100vw 0;
@@ -276,6 +278,7 @@ a:focus-visible {
     background: #000000;
 }
 
+/* Fit the montage inside the opening area so the full frame remains visible. */
 .intro-video {
     display: block;
     width: 100%;
@@ -356,6 +359,7 @@ footer a {
     letter-spacing: 0.08em;
 }
 
+/* Keep paragraphs aligned for reading while distinguishing their openings with a first-line indent. */
 .preface-content p {
     max-width: 62ch;
     margin: 0 auto;
