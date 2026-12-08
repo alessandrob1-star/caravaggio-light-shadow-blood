@@ -125,6 +125,7 @@ body.helper-open {
 }
 
 /* Centre the content only while the native dialog is open. */
+/* Switch to the dialog layout when the native modal opens. */
 .helper-dialog[open] {
     display: grid;
     place-items: center;
@@ -198,6 +199,7 @@ body.helper-open {
     white-space: pre-line;
 }
 
+/* Separate consecutive explanation paragraphs while keeping the first paragraph flush. */
 .helper-panel p + p {
     margin-top: 12px;
 }
@@ -252,6 +254,7 @@ body.helper-open {
     width: 6px;
 }
 
+/* Keep the scrollbar track transparent against the explanation panel. */
 #helper-text::-webkit-scrollbar-track {
     background: transparent;
 }
