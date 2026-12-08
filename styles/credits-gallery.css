@@ -7,6 +7,7 @@ main #credits {
     padding: 0;
 }
 
+/* Snap horizontal navigation to whole panels while leaving vertical reading to each panel. */
 .credits-horizontal-scroll {
     width: 100%;
     height: 100%;
@@ -42,6 +43,7 @@ main #credits .information-panel {
     scrollbar-color: #b89049 #000;
 }
 
+/* Outline the reading region when it is reached by keyboard. */
 .information-panel-scroll:focus-visible {
     outline: 2px solid #e8c787;
     outline-offset: -4px;
@@ -75,6 +77,7 @@ main #credits .information-panel {
 .accessibility-content table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .accessibility-content td, .accessibility-content th { padding: 12px; border: 1px solid #8d7b5b; text-align: left; vertical-align: top; }
 .accessibility-content th:first-child { width: 36%; }
+/* Give criterion names more space and avoid splitting their identifiers across lines. */
 .accessibility-content td:first-child, .accessibility-content th:first-child {
     overflow-wrap: normal;
     word-break: normal;
@@ -127,6 +130,7 @@ main #credits .information-panel {
     z-index: 3;
 }
 
+/* Draw the visible oval separately from the larger arrow button. */
 .information-arrow::before {
     content: "";
     position: absolute;
@@ -176,6 +180,7 @@ main #credits.has-information-pagination .credits-horizontal-scroll {
     color: #e8e2d5;
 }
 
+/* Keep full-size button targets for the small number of footer panels. */
 .information-pagination .gallery-dot {
     width: 44px;
     height: 44px;
@@ -189,6 +194,7 @@ main #credits.has-information-pagination .credits-horizontal-scroll {
     .credits-horizontal-scroll .information-panel-scroll { cursor: inherit; }
 }
 
+/* Suspend snapping and text selection only while the mouse is dragging the gallery. */
 .credits-horizontal-scroll.is-information-dragging {
     scroll-snap-type: none;
     cursor: grabbing;
