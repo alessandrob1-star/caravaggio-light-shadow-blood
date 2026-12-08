@@ -41,6 +41,7 @@ footer {
 @media (pointer: coarse) and (min-width: 600px) {
     .chapter {
         --chapter-height: calc(95dvh - var(--navigation-safe-bottom));
+        /* Account for touch-device safe space when snapping to a chapter. */
         scroll-margin-top: var(--navigation-safe-bottom);
     }
 
@@ -79,6 +80,7 @@ footer {
         scrollbar-width: thin;
     }
 
+    /* Keep a slim page scrollbar available where the tablet layout hides boundary arrows. */
     html::-webkit-scrollbar {
         width: 6px;
     }
