@@ -59,6 +59,7 @@
 }
 
 /* Keep the closed list out of both the layout and keyboard navigation. */
+/* Respect the hidden state when the language menu is closed. */
 .language-options[hidden] {
     display: none;
 }
@@ -95,6 +96,7 @@
 }
 
 /* Use appropriate sans-serif lettering for the Chinese label. */
+/* Use Chinese sans-serif fallbacks for the Simplified Chinese option. */
 .language-options button[lang="zh-Hans"] {
     font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
     font-size: 22px;
@@ -108,6 +110,7 @@
 
 /* Identify the control reached through keyboard navigation. */
 .language-toggle:focus-visible,
+/* Show a clear keyboard focus indicator within the options menu. */
 .language-options button:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
