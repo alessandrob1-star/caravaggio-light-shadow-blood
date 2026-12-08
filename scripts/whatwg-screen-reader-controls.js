@@ -1,4 +1,5 @@
 // Share translated control labels across language, dialog and video controls.
+// Each language uses the same keys so callers can update all controls together.
 const controlLabels = {
     en: {
         readExplanation: "Read the explanation",
@@ -19,6 +20,7 @@ const controlLabels = {
         soundOff: "Turn sound off",
         volume: "Video volume",
         video: "Introductory video about Caravaggio",
+        // Keep the visual description and the music attribution separate for announcements.
         videoDescription: "Light slowly reveals grapes and wicker in Basket of Fruit, then the table and Christ’s face in The Supper at Emmaus. Goliath’s face emerges from the shadows in David with the Head of Goliath. In Madonna of Loreto, close-ups move from a pilgrim’s bare feet to the praying woman and Mary’s face. The red dress stands out in Death of the Virgin. In The Beheading of Saint John the Baptist, the camera follows the executioner down to Saint John and Caravaggio’s signature in blood. The montage ends with Holofernes and a close-up of Judith’s face in Judith Beheading Holofernes.",
         music: "Music - A Kind Of Hope by Scott Buckley.",
         videoError: "The video could not be played. Please reload the page and try again.",
@@ -194,14 +196,17 @@ const controlLabels = {
     }
 };
 
+// Start in the language of the static page and share the selection across consumers.
 let controlLanguage = "en";
 
+// Accept an explicit language for callers preparing an update before selecting it.
 export function getControlLabels(language = controlLanguage) {
     const labels = controlLabels[language];
     if (!labels) throw new Error("Unsupported control language.");
     return labels;
 }
 
+// Validate the language before changing the default for subsequent announcements.
 export function setControlLanguage(language) {
     getControlLabels(language);
     controlLanguage = language;
