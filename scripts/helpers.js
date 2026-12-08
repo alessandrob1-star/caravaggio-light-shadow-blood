@@ -28,6 +28,7 @@ function showCrop(button) {
     const figure = button.closest("figure");
     const chapter = figure.closest(".chapter");
     const sourceImage = figure.querySelector(".artwork-image img");
+    // Use the helper identifier to match the selected crop to its explanation and CSS class.
     const cropId = button.dataset.helper;
 
     helperCrop.className = "artwork-image helper-crop " + chapter.id + "-artwork--" + cropId;
@@ -48,6 +49,7 @@ helperButtons.forEach(function (button) {
         showExplanation([getControlLabels().loading]);
         helperText.setAttribute("aria-busy", "true");
 
+        // Use the native modal to move focus inside and keep the background out of the interaction.
         helperDialog.showModal();
         document.body.classList.add("helper-open");
         button.setAttribute("aria-expanded", "true");
@@ -68,6 +70,7 @@ helperButtons.forEach(function (button) {
                     getControlLabels().explanationError
                 ]);
             }
+        // Only clear the busy state for the detail that initiated this request.
         } finally {
             if (activeButton === button) {
                 helperText.setAttribute("aria-busy", "false");
