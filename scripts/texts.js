@@ -20,6 +20,7 @@ function loadTexts() {
 // English is used when no language is explicitly specified.
 export async function getText(category, cropId, language = "en") {
     const texts = await loadTexts();
+    // Match the content type, the detail identifier from the markup and the requested language.
     const paragraphs = texts[category]?.[cropId]?.[language];
 
     // Reject missing or invalid content instead of displaying an empty helper.
@@ -39,6 +40,7 @@ export async function getText(category, cropId, language = "en") {
 // Read the three section titles in the requested language.
 export async function getSectionTitles(language = "en") {
     const texts = await loadTexts();
+    // Read chapter titles from the archive separately from detail anecdotes and explanations.
     const titles = texts.sections?.[language];
     const sectionIds = ["light", "shadow", "blood"];
 
