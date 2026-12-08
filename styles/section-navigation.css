@@ -53,6 +53,7 @@
 }
 
 /* Point upward when a boundary link returns to its preceding section. */
+/* Reverse only the arrow graphic when the link leads to an earlier section. */
 .section-arrow.is-pointing-up svg {
     transform: rotate(180deg);
 }
@@ -152,6 +153,7 @@ html[data-active-section="blood"] #shadow .gallery-pagination {
         pointer-events: none;
     }
 
+    /* Give keyboard focus a visible arrow without restoring the pointer target. */
     .section-arrow:focus-visible {
         --arrow-face-height: 22px;
         --arrow-visual-width: 76px;
