@@ -27,6 +27,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
             return;
         }
 
+        // Scale the glide duration with distance while keeping short and long moves bounded.
         const duration = Math.min(650, Math.max(350, Math.abs(distance) * 0.5));
         const started = performance.now();
 
@@ -77,11 +78,13 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         const distance = event.clientX - drag.startX;
 
         if (!drag.moved) {
+            // Require a minimum movement before capturing the pointer outside the gallery.
             if (Math.abs(distance) < 6) return;
             drag.moved = true;
             scroller.setPointerCapture(event.pointerId);
         }
 
+        // Smooth recent speed samples so a single pointer event does not dominate the release.
         const now = performance.now();
         const elapsed = Math.max(8, now - drag.lastTime);
         const speed = (drag.lastX - event.clientX) * dragSensitivity / elapsed;
@@ -107,6 +110,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
             return;
         }
 
+        // Discard momentum after cancellation or a pause, and cap the projected distance.
         const cancelled = event && (
             event.type === "pointercancel" || event.type === "blur"
         );
@@ -120,6 +124,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         let nearestOffset = 0;
         let nearestDistance = Infinity;
 
+        // Choose the item whose centre is closest to the projected stopping point.
         scroller.querySelectorAll(
             ".gallery-artwork, .chapter-title-panel"
         ).forEach(function (item) {
@@ -147,6 +152,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         }, 0);
     }
 
+    // Finish a gesture even outside the gallery. Let wheel and keyboard input interrupt a glide.
     window.addEventListener("pointerup", finishDrag);
     scroller.addEventListener("pointercancel", finishDrag);
     scroller.addEventListener("lostpointercapture", finishDrag);
