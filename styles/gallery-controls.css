@@ -30,6 +30,7 @@
     scrollbar-width: none;
 }
 
+/* Hide the dot row scrollbar while allowing the row to scroll to the focused marker. */
 .gallery-pagination::-webkit-scrollbar {
     display: none;
 }
@@ -92,6 +93,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     display: block;
 }
 
+/* Provide only a horizontal scroll track for the native control. */
 .gallery-scrollbar-track {
     height: 1px;
 }
@@ -130,6 +132,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     background: #ffffff;
 }
 
+/* Change the marker colour on hover without changing the button geometry. */
 .gallery-dot:hover::before {
     background: #ffffff;
 }
