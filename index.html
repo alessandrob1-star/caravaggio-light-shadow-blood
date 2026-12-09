@@ -1118,16 +1118,16 @@
             </div>
         </section>
         <!-- Keep the reading panels together so horizontal navigation stays within the final section. -->
-        <section id="credits" class="credits-section" aria-labelledby="credits-title" lang="en">
-            <div class="credits-horizontal-scroll" aria-label="Accessibility, Credits and Guest Book">
+        <div id="credits" class="credits-section" role="region" aria-labelledby="credits-title" lang="en">
+            <div class="credits-horizontal-scroll" role="group" aria-label="Accessibility, Credits and Guest Book">
                 <div class="credits-horizontal-track">
                     <!-- Give the accessibility document a separate vertical region for reading long content. -->
                     <section id="accessibility" class="information-panel" lang="en" aria-labelledby="accessibility-title">
-                        <div class="information-panel-scroll" tabindex="0" aria-label="Accessibility technical document">
+                        <div class="information-panel-scroll" tabindex="0" role="group" aria-label="Accessibility technical document">
                             <div class="accessibility-content">
                                 <h2 id="accessibility-title" tabindex="-1">ACCESSIBILITY</h2>
 <h3>WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility</h3>
-<p><strong>Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 2</strong><br/>
+<p><strong>Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 2</strong><br>
 <strong>Review date · 28 November 2026</strong></p>
 <h4>Implementation and checks</h4>
 <ul>
@@ -1199,7 +1199,7 @@
                     </section>
                     <!-- Keep the Credits heading as the focus target when navigating back to this panel. -->
                     <section id="credits-panel" class="information-panel" aria-labelledby="credits-title">
-                        <div class="information-panel-scroll" tabindex="0" aria-labelledby="credits-title">
+                        <div class="information-panel-scroll" tabindex="0" role="group" aria-labelledby="credits-title">
 
             <div class="credits-content">
                 <h2 id="credits-title">CREDITS</h2>
@@ -1239,7 +1239,7 @@
                     </section>
                     <!-- Place the Guest Book to the right of Credits in the shared horizontal gallery. -->
                     <section id="guestbook-panel" class="information-panel guestbook-panel" lang="en" aria-labelledby="guestbook-title">
-                        <div class="guestbook-panel-scroll" tabindex="0" aria-label="Guest Book">
+                        <div class="guestbook-panel-scroll" tabindex="0" role="group" aria-labelledby="guestbook-title">
                             <div class="guestbook-book">
                                 <div class="guestbook-page">
                                     <div class="guestbook-page-content">
@@ -1278,7 +1278,7 @@
                     <path d="M60 3H120V18H170L90 39 10 18H60Z"></path>
                 </svg>
             </button>
-        </section>
+        </div>
     </main>
 
     <!-- Display the selected detail and its explanation above the page. -->
