@@ -55,6 +55,8 @@ sectionArrows.forEach(function (arrow) {
             window.scrollTo({ top: 0, behavior: behavior });
             destinationTitle = document.getElementById("home-title");
         } else if (target.id === "credits") {
+            // Return the footer gallery to Credits before moving down from Blood.
+            document.dispatchEvent(new Event("credits-section-enter"));
             target.scrollIntoView({ block: "start", behavior: behavior });
             destinationTitle = document.getElementById("credits-title");
         } else {

@@ -1,0 +1,196 @@
+/* Keep the signatures and form scrollable inside the guest book panel. */
+.guestbook-panel-scroll {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(24px, 4vw, 56px) clamp(20px, 6vw, 80px);
+    scrollbar-width: thin;
+    scrollbar-color: #b89049 #000;
+}
+
+.guestbook-panel-scroll:focus-visible {
+    outline: 2px solid #e8c787;
+    outline-offset: -4px;
+}
+
+/* Establish the perspective for the cover hinge and center the book in the panel. */
+.guestbook-book {
+    position: relative;
+    width: min(100%, 960px);
+    min-height: min(74dvh, 760px);
+    margin-inline: auto;
+    perspective: 1800px;
+}
+
+/* Use a repeating gradient for the paper rules and inset shading for the binding. */
+.guestbook-page {
+    min-height: min(74dvh, 760px);
+    overflow-y: auto;
+    color: #201b12;
+    background-color: #eee5d2;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 47px,
+        rgb(120 92 44 / 30%) 48px
+    );
+    border: 1px solid #aa8747;
+    box-shadow: inset 12px 0 18px -18px #241b0b, 0 8px 36px rgb(0 0 0 / 35%);
+}
+
+/* Constrain the reading width and scale the text and inset together. */
+.guestbook-page-content {
+    width: min(100%, 64ch);
+    margin-inline: auto;
+    padding: clamp(24px, 5vw, 60px);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(19px, 1.6vw, 25px);
+    line-height: 1.6;
+}
+
+.guestbook-page-content h2 {
+    margin: 0 0 0.6em;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-align: center;
+}
+
+.guestbook-introduction {
+    margin: 0 0 1.2em;
+    text-align: center;
+}
+
+.guestbook-form {
+    margin: 0 0 1.2em;
+    padding-bottom: 1.1em;
+    border-bottom: 1px solid #aa8747;
+}
+
+/* Align labels and fields in two columns when space permits. */
+.guestbook-fields {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 12px 18px;
+}
+
+.guestbook-fields label {
+    font-weight: 600;
+}
+
+.guestbook-fields input {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid #786136;
+    border-radius: 2px;
+    color: #201b12;
+    background: rgb(255 255 255 / 55%);
+    font: inherit;
+}
+
+.guestbook-fields input:focus-visible,
+.guestbook-form button:focus-visible {
+    outline: 3px solid #282014;
+    outline-offset: 3px;
+}
+
+.guestbook-form button {
+    min-width: 48px;
+    min-height: 48px;
+    margin-top: 16px;
+    padding: 8px 20px;
+    border: 1px solid #6f5522;
+    border-radius: 3px;
+    color: #f3ead6;
+    background: #2a2419;
+    font: inherit;
+    cursor: pointer;
+}
+
+.guestbook-form button:hover { background: #44371f; }
+.guestbook-form button:disabled { cursor: wait; opacity: 0.7; }
+
+/* Reserve space for submission status so the signature list stays in place. */
+#guestbook-status {
+    min-height: 1.6em;
+    margin: 8px 0 0;
+    font-size: 0.9em;
+}
+
+.guestbook-entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Give names the flexible column and keep dates aligned on the right. */
+.guestbook-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgb(120 92 44 / 42%);
+}
+
+.guestbook-entry-name { overflow-wrap: anywhere; }
+.guestbook-entry-date { font-size: 0.78em; white-space: nowrap; }
+
+/* Place the cover over the page and hinge it at the left edge. */
+.guestbook-cover {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #080808;
+    border: 1px solid #8e743b;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition: transform 2.4s cubic-bezier(0.58, 0.02, 0.24, 1);
+}
+
+.guestbook-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.guestbook-cover.is-open {
+    transform: rotateY(-155deg);
+}
+
+/* Suppress the closing transition when resetting the cover for the next visit. */
+.guestbook-cover.is-resetting { transition: none; }
+
+/* Stack form fields and signature details on narrow screens. */
+@media (max-width: 600px) {
+    .guestbook-panel-scroll { padding: 20px 12px; }
+    .guestbook-book,
+    .guestbook-page { min-height: calc(100svh - 160px); }
+    .guestbook-page-content { padding: 24px 18px; }
+    .guestbook-fields { grid-template-columns: 1fr; gap: 4px; }
+    .guestbook-fields input { margin-bottom: 8px; }
+    .guestbook-entry { grid-template-columns: 1fr; gap: 0; }
+    .guestbook-entry-date { font-size: 0.78em; }
+}
+
+/* Respect reduced-motion preferences by switching the cover state immediately. */
+@media (prefers-reduced-motion: reduce) {
+    .guestbook-cover { transition: none; }
+}
+
+/* Use system colors to keep outlines and the submit control visible in high-contrast mode. */
+@media (forced-colors: active) {
+    .guestbook-page,
+    .guestbook-fields input,
+    .guestbook-form button,
+    .guestbook-cover { border: 1px solid CanvasText; }
+    .guestbook-form button { color: ButtonText; background: ButtonFace; }
+}
