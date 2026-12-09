@@ -12,8 +12,6 @@
     top: 0;
     left: 50%;
     transform: translate(-50%, -50%);
-    display: grid;
-    place-items: center;
     width: clamp(76px, min(17vw, 18svh), 162px);
     height: 44px;
     border-radius: 50%;
@@ -33,8 +31,12 @@
     background: #222222;
 }
 
-/* Use a broad filled arrow inside the oval. */
+/* Centre the graphic on the oval even when it exceeds the link height. */
 .section-arrow svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: block;
     width: 78%;
     height: calc(var(--arrow-face-height) * 0.75);
@@ -55,7 +57,7 @@
 /* Point upward when a boundary link returns to its preceding section. */
 /* Reverse only the arrow graphic when the link leads to an earlier section. */
 .section-arrow.is-pointing-up svg {
-    transform: rotate(180deg);
+    transform: translate(-50%, -50%) rotate(180deg);
 }
 
 /* Anchor each chapter boundary without changing the gallery's height. */
