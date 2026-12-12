@@ -219,6 +219,14 @@ The [WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility review](docs/wha
 
 <img src="assets/screenshots/accessibility-screen-assessment-2.png" alt="Assessment 2 website Accessibility screen with the technical document, gold scrollbar and side navigation arrow" width="960" />
 
+#### Windows contrast themes
+
+With the Windows Aquatic contrast theme, the Medusa emblems and the play control follow the system button colour. Section arrows, gallery dots and the Guest Book form also remain visible.
+
+| Guest Book | Shadow gallery |
+| --- | --- |
+| [![Guest Book in the Windows Aquatic contrast theme, with cyan section arrows, white form borders and dated signatures](assets/screenshots/contrast-theme-aquatic-guestbook.png)](assets/screenshots/contrast-theme-aquatic-guestbook.png) | [![Goliath detail in the Windows Aquatic contrast theme, with a white Medusa emblem above the French anecdote and cyan gallery controls](assets/screenshots/contrast-theme-aquatic-shadow-goliath.png)](assets/screenshots/contrast-theme-aquatic-shadow-goliath.png) |
+
 [Detailed behaviour and prototype limitations](docs/prototype-notes.md#9-figma-behaviour-versus-planned-website-behaviour) · [Full work plan](docs/work-plan-2026-2027.md)
 
 ## Guest Book
@@ -240,7 +248,7 @@ The live Guest Book is connected to its AWS backend. Its cover opens to a scroll
 | **Amazon DynamoDB** | Stores approved names and their timestamps. The list returns up to 100 approved signatures, newest first. |
 | **Amazon CloudWatch** | Records request metadata and backend errors. The application logs the failed stage and exception type without including submitted names. |
 
-The Python **Policy Agent** normalises names to Unicode NFC and requires 1–14 letters per field. For valid inputs, it reads the private JSON policy from S3 and sends it to Amazon Nova Lite as grounding. The model assesses the two fields together for profanity, insults, disguised or split expressions and attempts to override the moderation instructions. Lambda publishes a signature only when the model explicitly returns `approve`. Uncertain or malformed decisions and service errors leave the signature unpublished. Automated moderation has limited coverage of dialects and phonetic variants. [Python source for the deployed Policy Agent](scripts/policy_agent.py) · [Policy Agent notebook](notebooks/guestbook-policy-agent.ipynb) · [Guest Book architecture](docs/guestbook-architecture.md)
+The Python **Policy Agent** normalises names to Unicode NFC and requires 1 to 14 letters per field. For valid inputs, it reads the private JSON policy from S3 and sends it to Amazon Nova Lite as grounding. The model assesses the two fields together for profanity, insults, disguised or split expressions and attempts to override the moderation instructions. Lambda publishes a signature only when the model explicitly returns `approve`. Uncertain or malformed decisions and service errors leave the signature unpublished. Automated moderation has limited coverage of dialects and phonetic variants. [Python source for the deployed Policy Agent](scripts/policy_agent.py) · [Policy Agent notebook](notebooks/guestbook-policy-agent.ipynb) · [Guest Book architecture](docs/guestbook-architecture.md)
 
 ## Repository guide
 
