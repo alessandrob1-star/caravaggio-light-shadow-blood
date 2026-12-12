@@ -38,11 +38,14 @@ function updateTimedChapterHighlights() {
     const sequenceStart = timedChapterHighlights[0].start;
     // Keep the chapter sequence active for one second after the last highlight.
     const sequenceEnd = timedChapterHighlights[timedChapterHighlights.length - 1].end + 1;
-    const sequenceIsActive = currentTime >= sequenceStart && currentTime < sequenceEnd;
+    // Show every title while the montage is paused, as before playback and after the end.
+    const playing = !introVideo.paused && !introVideo.ended;
+    const sequenceIsActive = playing &&
+        currentTime >= sequenceStart && currentTime < sequenceEnd;
     const wasInSequence = siteHeader?.classList.contains("is-video-chapter-focus");
 
     for (const highlight of timedChapterHighlights) {
-        const isActive = currentTime >= highlight.start &&
+        const isActive = playing && currentTime >= highlight.start &&
             currentTime < highlight.end;
 
         // Retain the most recently introduced chapter between its highlight and the next scene.
@@ -216,8 +219,15 @@ introVideo.querySelector("source").addEventListener(
 
 // Update the control whenever the video's sound state changes.
 introVideo.addEventListener("volumechange", updateAudioControl);
-introVideo.addEventListener("play", updatePlaybackControl);
-introVideo.addEventListener("pause", updatePlaybackControl);
+// Restore or resume the title sequence whenever playback pauses or starts.
+introVideo.addEventListener("play", function () {
+    updatePlaybackControl();
+    updateTimedChapterHighlights();
+});
+introVideo.addEventListener("pause", function () {
+    updatePlaybackControl();
+    updateTimedChapterHighlights();
+});
 introVideo.addEventListener("ended", function () {
     introFinished = true;
     musicStatus.textContent = "";
