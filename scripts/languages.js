@@ -12,9 +12,11 @@ const status = document.getElementById("language-status");
 const languageButtons = options.querySelectorAll("[data-language]");
 const detailButtons = document.querySelectorAll(".chapter .helper-button");
 
-// Start each page visit in English and prevent overlapping updates.
+// Start in English until a stored choice is restored, and prevent overlapping updates.
 let selectedLanguage = "en";
 let isUpdating = false;
+// Remember the chosen language between visits.
+const languageStorageKey = "caravaggio-language";
 
 // Allow the helper controls to read the current language.
 export function getSelectedLanguage() {
@@ -162,135 +164,160 @@ async function getPrefaceTranslation(language) {
 }
 
 // Load every anecdote before changing the displayed language.
-languageButtons.forEach(function (button) {
-    button.addEventListener("click", async function () {
-        if (isUpdating) {
-            return;
-        }
+async function selectLanguage(button, returnFocus) {
+    if (isUpdating) {
+        return;
+    }
 
-        // Keep a single language update in flight so asynchronously loaded content cannot mix languages.
-        isUpdating = true;
-        selector.setAttribute("aria-busy", "true");
-        status.textContent = "";
+    // Keep a single language update in flight so asynchronously loaded content cannot mix languages.
+    isUpdating = true;
+    selector.setAttribute("aria-busy", "true");
+    status.textContent = "";
 
-        const language = button.dataset.language;
-        const languageTag = button.lang;
+    const language = button.dataset.language;
+    const languageTag = button.lang;
 
-        try {
-            // Load all section titles before updating the page.
-            const [sectionTitles, artworks, creditsTranslation, artworkCaptions, prefaceTranslation] = await Promise.all([
-                getSectionTitles(language),
-                getArtworkUpdates(language),
-                getCreditsTranslation(language),
-                getArtworkCaptionUpdates(language),
-                getPrefaceTranslation(language)
-            ]);
-            // Resolve every anecdote before applying the new language to the page.
-            const updates = await Promise.all(
-                Array.from(detailButtons).map(async function (detailButton) {
-                    return {
-                        caption: detailButton.closest("figcaption"),
-                        lines: await getText(
-                            "anecdotes",
-                            detailButton.dataset.helper,
-                            language
-                        )
-                    };
-                })
+    try {
+        // Load all section titles before updating the page.
+        const [sectionTitles, artworks, creditsTranslation, artworkCaptions, prefaceTranslation] = await Promise.all([
+            getSectionTitles(language),
+            getArtworkUpdates(language),
+            getCreditsTranslation(language),
+            getArtworkCaptionUpdates(language),
+            getPrefaceTranslation(language)
+        ]);
+        // Resolve every anecdote before applying the new language to the page.
+        const updates = await Promise.all(
+            Array.from(detailButtons).map(async function (detailButton) {
+                return {
+                    caption: detailButton.closest("figcaption"),
+                    lines: await getText(
+                        "anecdotes",
+                        detailButton.dataset.helper,
+                        language
+                    )
+                };
+            })
+        );
+
+        // Set the reading language on each translated image and gallery button.
+        artworks.forEach(function ({ figure, image, button, entry }) {
+            figure.dataset.galleryLabel = entry.label;
+            image.lang = languageTag;
+            image.alt = entry.alt;
+            if (button) {
+                button.lang = languageTag;
+                button.setAttribute("aria-label", entry.label);
+            }
+        });
+
+        // Reuse the caption elements so the existing title and metadata layout stays in place.
+        artworkCaptions.forEach(function ({ caption, spans, lines }) {
+            caption.lang = languageTag;
+            spans.forEach(function (span, index) {
+                span.textContent = index === 0 ? lines[index].toLocaleUpperCase(language) : lines[index];
+            });
+        });
+
+        // Replace only the anecdote lines, preserving each helper button.
+        updates.forEach(function (update) {
+            update.caption.querySelectorAll(":scope > span").forEach(
+                function (span) {
+                    span.remove();
+                }
             );
 
-            // Set the reading language on each translated image and gallery button.
-            artworks.forEach(function ({ figure, image, button, entry }) {
-                figure.dataset.galleryLabel = entry.label;
-                image.lang = languageTag;
-                image.alt = entry.alt;
-                if (button) {
-                    button.lang = languageTag;
-                    button.setAttribute("aria-label", entry.label);
+            // Preserve the line breaks in the translated caption.
+            const span = document.createElement("span");
+            span.lang = languageTag;
+            update.lines.forEach(function (text, index) {
+                if (index > 0) {
+                    span.append(document.createElement("br"));
                 }
+                span.append(text);
             });
+            update.caption.append(span);
+        });
 
-            // Reuse the caption elements so the existing title and metadata layout stays in place.
-            artworkCaptions.forEach(function ({ caption, spans, lines }) {
-                caption.lang = languageTag;
-                spans.forEach(function (span, index) {
-                    span.textContent = index === 0 ? lines[index].toLocaleUpperCase(language) : lines[index];
-                });
-            });
+        // Update each section heading and its navigation label.
+        ["light", "shadow", "blood"].forEach(function (id) {
+            const heading = document.getElementById(id + "-title");
+            const link = document.querySelector(
+                '.chapter-navigation a[href="#' + id + '"]'
+            );
 
-            // Replace only the anecdote lines, preserving each helper button.
-            updates.forEach(function (update) {
-                update.caption.querySelectorAll(":scope > span").forEach(
-                    function (span) {
-                        span.remove();
-                    }
-                );
+            heading.textContent = sectionTitles[id];
+            heading.lang = languageTag;
 
-                // Preserve the line breaks in the translated caption.
-                const span = document.createElement("span");
-                span.lang = languageTag;
-                update.lines.forEach(function (text, index) {
-                    if (index > 0) {
-                        span.append(document.createElement("br"));
-                    }
-                    span.append(text);
-                });
-                update.caption.append(span);
-            });
+            link.textContent = sectionTitles[id];
+            link.lang = languageTag;
+        });
 
-            // Update each section heading and its navigation label.
-            ["light", "shadow", "blood"].forEach(function (id) {
-                const heading = document.getElementById(id + "-title");
-                const link = document.querySelector(
-                    '.chapter-navigation a[href="#' + id + '"]'
-                );
+        applyCreditsTranslation(creditsTranslation, languageTag);
 
-                heading.textContent = sectionTitles[id];
-                heading.lang = languageTag;
+        // Replace the preface and mark its language for assistive technology.
+        const preface = document.querySelector(".preface-content");
+        const prefaceParagraphs = preface.querySelectorAll(":scope > p");
+        preface.lang = languageTag;
+        document.getElementById("preface-title").textContent = prefaceTranslation.title;
+        prefaceParagraphs.forEach(function (paragraph, index) {
+            paragraph.textContent = prefaceTranslation.paragraphs[index];
+        });
 
-                link.textContent = sectionTitles[id];
-                link.lang = languageTag;
-            });
+        // Update the shared language state, selected flag and button states.
+        selectedLanguage = language;
+        setControlLanguage(language);
+        flag.src = button.querySelector("img").getAttribute("src");
 
-            applyCreditsTranslation(creditsTranslation, languageTag);
+        languageButtons.forEach(function (choice) {
+            choice.setAttribute(
+                "aria-pressed",
+                String(choice === button)
+            );
+        });
 
-            // Replace the preface and mark its language for assistive technology.
-            const preface = document.querySelector(".preface-content");
-            const prefaceParagraphs = preface.querySelectorAll(":scope > p");
-            preface.lang = languageTag;
-            document.getElementById("preface-title").textContent = prefaceTranslation.title;
-            prefaceParagraphs.forEach(function (paragraph, index) {
-                paragraph.textContent = prefaceTranslation.paragraphs[index];
-            });
+        // Notify the playback, dialog and navigation scripts after the shared language state is ready.
+        updateControlLabels();
 
-            // Update the shared language state, selected flag and button states.
-            selectedLanguage = language;
-            setControlLanguage(language);
-            flag.src = button.querySelector("img").getAttribute("src");
-
-            languageButtons.forEach(function (choice) {
-                choice.setAttribute(
-                    "aria-pressed",
-                    String(choice === button)
-                );
-            });
-
-            // Notify the playback, dialog and navigation scripts after the shared language state is ready.
-            updateControlLabels();
-
-            closeLanguageMenu(true);
+        // Keep the choice for the next visit when the browser allows storage.
+        try {
+            localStorage.setItem(languageStorageKey, language);
         } catch (error) {
-            // Keep the current language if the requested content cannot be loaded.
-            status.textContent =
-                getControlLabels().languageError;
-
-            closeLanguageMenu(true);
-        } finally {
-            isUpdating = false;
-            selector.setAttribute("aria-busy", "false");
+            // Continue without remembering the choice.
         }
+
+        closeLanguageMenu(returnFocus);
+    } catch (error) {
+        // Keep the current language if the requested content cannot be loaded.
+        status.textContent =
+            getControlLabels().languageError;
+
+        closeLanguageMenu(returnFocus);
+    } finally {
+        isUpdating = false;
+        selector.setAttribute("aria-busy", "false");
+    }
+}
+
+languageButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        selectLanguage(button, true);
     });
 });
+
+// Restore the language chosen on a previous visit without moving keyboard focus.
+let storedLanguage = null;
+try {
+    storedLanguage = localStorage.getItem(languageStorageKey);
+} catch (error) {
+    storedLanguage = null;
+}
+const storedButton = Array.from(languageButtons).find(function (choice) {
+    return choice.dataset.language === storedLanguage;
+});
+if (storedButton && storedLanguage !== "en") {
+    selectLanguage(storedButton, false);
+}
 
 // Close the language list when clicking elsewhere on the page.
 document.addEventListener("click", function (event) {
