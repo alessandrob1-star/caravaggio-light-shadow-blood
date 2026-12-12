@@ -13,6 +13,10 @@
         location.hash === "#guestbook" ? 2 : 1;
     let settleTimer;
     let sectionWasAbove = false;
+    let sectionWasActive = false;
+    // Collect every element that scrolls vertically inside the three panels.
+    const panelScrollers = Array.from(gallery.querySelectorAll(
+        ".information-panel-scroll, .guestbook-panel-scroll, .guestbook-page"));
 
     // Close the cover without playing the animation in reverse.
     function closeCover() {
@@ -106,6 +110,15 @@
             moveTo(1, false, true);
         }
         sectionWasAbove = aboveSection;
+
+        // Restore Credits and the top of every panel once the section no longer fills the view.
+        const sectionActive = bounds.top <= window.innerHeight / 2 &&
+            bounds.bottom > window.innerHeight / 2;
+        if (sectionWasActive && !sectionActive) {
+            panelScrollers.forEach((scroller) => { scroller.scrollTop = 0; });
+            if (selected !== 1) moveTo(1, false, true);
+        }
+        sectionWasActive = sectionActive;
     }
     window.addEventListener("scroll", syncVerticalEntry, { passive: true });
 
