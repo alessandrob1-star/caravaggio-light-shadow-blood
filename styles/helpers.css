@@ -307,3 +307,14 @@ body.helper-open {
     max-width: 32em;
 }
 
+/* Draw the Medusa emblem as a solid system colour silhouette when forced colours are active. */
+@media (forced-colors: active) {
+    .helper-button > span,
+    .helper-button:hover > span {
+        forced-color-adjust: none;
+        background: ButtonText;
+        -webkit-mask: url("../assets/icons/medusa-emblem.png?v=20261127-4") center 49% / 355% auto no-repeat;
+        mask: url("../assets/icons/medusa-emblem.png?v=20261127-4") center 49% / 355% auto no-repeat;
+        filter: none;
+    }
+}

@@ -147,3 +147,17 @@
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/* Draw the play and pause shapes in the system button colour when forced colours are active. */
+@media (forced-colors: active) {
+    .playback-icon {
+        forced-color-adjust: none;
+        background: ButtonText;
+    }
+
+    .video-toggle[data-playing] .playback-icon {
+        background: linear-gradient(
+            to right, ButtonText 35%, transparent 35% 65%, ButtonText 65%
+        );
+    }
+}
