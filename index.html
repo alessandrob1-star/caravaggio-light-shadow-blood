@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="styles/light.css?v=20261115-22">
     <link rel="stylesheet" href="styles/shadow.css?v=20261116-7">
     <link rel="stylesheet" href="styles/blood.css?v=20261127-2">
-    <link rel="stylesheet" href="styles/helpers.css?v=20261128-5">
+    <link rel="stylesheet" href="styles/helpers.css?v=20261212-back-arrow-3">
     <link rel="stylesheet" href="styles/languages.css?v=20261128-2">
     <link rel="stylesheet" href="styles/audio.css?v=20261203-volume-control">
     <link rel="stylesheet" href="styles/gallery-controls.css?v=20261207-mobile-dots">
@@ -43,7 +43,7 @@
     <!-- Load language selection and content updates. -->
     <script type="module" src="scripts/languages.js?v=20261207-video-description"></script>
     <!-- Load the helper controls and their content reader as JavaScript modules. -->
-    <script type="module" src="scripts/helpers.js?v=20261207-video-description"></script>
+    <script type="module" src="scripts/helpers.js?v=20261212-back-arrow"></script>
 </head>
 <body>
     <!-- Skip link to the main content. -->
@@ -1298,7 +1298,9 @@
                     type="button"
                     aria-label="Close explanation"
                     autofocus>
-                    <span aria-hidden="true">×</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"></path>
+                    </svg>
                 </button>
 
                 <!-- Leave the explanation region focusable so keyboard users can scroll longer text. -->
