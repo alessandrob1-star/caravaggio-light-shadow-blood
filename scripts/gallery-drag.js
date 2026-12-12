@@ -1,7 +1,9 @@
-// Enable mouse dragging while preserving native touch and keyboard scrolling.
+// Let visitors drag with a mouse or swipe between gallery items on touch screens.
 document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
     // Move the gallery farther with a shorter mouse gesture.
     const dragSensitivity = 1.6;
+    const touchSwipeDistance = 48;
+    const items = Array.from(scroller.querySelectorAll(".gallery-artwork, .chapter-title-panel"));
     let drag = null;
     let suppressClick = false;
     let animationFrame = 0;
@@ -48,28 +50,31 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         animationFrame = requestAnimationFrame(step);
     }
 
-    // Start only with the primary mouse button and leave controls clickable.
+    // Keep mouse controls clickable and wait for horizontal intent on touch screens.
     scroller.addEventListener("pointerdown", function (event) {
-        if (event.pointerType !== "mouse" || event.button !== 0) return;
-        if (event.target.closest("button, a, input, select, textarea")) {
+        const touch = event.pointerType === "touch";
+        if (drag || !event.isPrimary || (event.pointerType !== "mouse" && !touch) || event.button !== 0) return;
+        if (!touch && event.target.closest("button, a, input, select, textarea")) {
             stopGlide();
             return;
         }
 
-        // Keep the current position when interrupting an existing glide.
-        scroller.classList.add("is-dragging");
+        // Keep mouse drags in place when interrupting an existing glide.
+        if (!touch) scroller.classList.add("is-dragging");
         stopGlide();
         suppressClick = false;
         drag = {
             pointerId: event.pointerId,
+            touch,
             startX: event.clientX,
+            startY: event.clientY,
             startScroll: scroller.scrollLeft,
             lastX: event.clientX,
             lastTime: performance.now(),
             velocity: 0,
             moved: false
         };
-        event.preventDefault();
+        if (!touch) event.preventDefault();
     });
 
     // Follow the pointer and retain its recent speed for a gentle release.
@@ -78,27 +83,45 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         const distance = event.clientX - drag.startX;
 
         if (!drag.moved) {
+            if (drag.touch) {
+                const verticalDistance = Math.abs(event.clientY - drag.startY);
+                if (Math.max(Math.abs(distance), verticalDistance) < 10) return;
+                if (verticalDistance >= Math.abs(distance)) {
+                    drag = null;
+                    return;
+                }
+            }
             // Require a minimum movement before capturing the pointer outside the gallery.
             if (Math.abs(distance) < 6) return;
             drag.moved = true;
+            scroller.classList.add("is-dragging");
             scroller.setPointerCapture(event.pointerId);
         }
 
-        // Smooth recent speed samples so a single pointer event does not dominate the release.
-        const now = performance.now();
-        const elapsed = Math.max(8, now - drag.lastTime);
-        const speed = (drag.lastX - event.clientX) * dragSensitivity / elapsed;
-        drag.velocity = drag.velocity * 0.6 + speed * 0.4;
+        // Smooth recent mouse speed samples for the release animation.
+        if (!drag.touch) {
+            const now = performance.now();
+            const elapsed = Math.max(8, now - drag.lastTime);
+            const speed = (drag.lastX - event.clientX) * dragSensitivity / elapsed;
+            drag.velocity = drag.velocity * 0.6 + speed * 0.4;
+            drag.lastTime = now;
+        }
         drag.lastX = event.clientX;
-        drag.lastTime = now;
 
         event.preventDefault();
-        scroller.scrollLeft = drag.startScroll - distance * dragSensitivity;
+        scroller.scrollLeft = drag.startScroll - distance * (drag.touch ? 1 : dragSensitivity);
     });
 
-    // Let the release speed help select the next centre instead of snapping back.
+    // Find the item closest to a position measured from the current gallery centre.
+    function nearestItem(offsets, position) {
+        return offsets.reduce(function (nearest, offset, index) {
+            return Math.abs(offset - position) < Math.abs(offsets[nearest] - position) ? index : nearest;
+        }, 0);
+    }
+
+    // Advance one item for a touch swipe and use release speed for mouse dragging.
     function finishDrag(event) {
-        if (!drag) return;
+        if (!drag || (event.pointerId !== undefined && event.pointerId !== drag.pointerId)) return;
         const completedDrag = drag;
         drag = null;
 
@@ -121,25 +144,23 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         const projectedOffset = Math.max(-limit, Math.min(limit, momentum));
         const bounds = scroller.getBoundingClientRect();
         const centre = bounds.left + scroller.clientWidth / 2;
-        let nearestOffset = 0;
-        let nearestDistance = Infinity;
-
-        // Choose the item whose centre is closest to the projected stopping point.
-        scroller.querySelectorAll(
-            ".gallery-artwork, .chapter-title-panel"
-        ).forEach(function (item) {
+        const offsets = items.map(function (item) {
             const itemBounds = item.getBoundingClientRect();
-            const offset = itemBounds.left + itemBounds.width / 2 - centre;
-            const distance = Math.abs(offset - projectedOffset);
-            if (distance < nearestDistance) {
-                nearestDistance = distance;
-                nearestOffset = offset;
-            }
+            return itemBounds.left + itemBounds.width / 2 - centre;
         });
+        let destinationIndex = nearestItem(offsets, projectedOffset);
+
+        if (completedDrag.touch) {
+            const startIndex = nearestItem(offsets, completedDrag.startScroll - scroller.scrollLeft);
+            const distance = completedDrag.startX - completedDrag.lastX;
+            const step = event.type === "pointerup" && Math.abs(distance) >= touchSwipeDistance
+                ? Math.sign(distance) : 0;
+            destinationIndex = Math.max(0, Math.min(items.length - 1, startIndex + step));
+        }
 
         const destination = Math.max(0, Math.min(
             scroller.scrollWidth - scroller.clientWidth,
-            scroller.scrollLeft + nearestOffset
+            scroller.scrollLeft + offsets[destinationIndex]
         ));
         scroller.classList.add("is-settling");
         scroller.classList.remove("is-dragging");
@@ -155,7 +176,10 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
     // Finish a gesture even outside the gallery. Let wheel and keyboard input interrupt a glide.
     window.addEventListener("pointerup", finishDrag);
     scroller.addEventListener("pointercancel", finishDrag);
-    scroller.addEventListener("lostpointercapture", finishDrag);
+    scroller.addEventListener("lostpointercapture", function (event) {
+        // A touched child loses its implicit capture when the gallery takes over.
+        if (event.target === scroller) finishDrag(event);
+    });
     window.addEventListener("blur", finishDrag);
     scroller.addEventListener("wheel", stopGlide, { passive: true });
     scroller.addEventListener("keydown", stopGlide);
@@ -175,7 +199,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         event.preventDefault();
     });
 
-    // Cancel mouse movement when navigation returns the gallery to its title.
+    // Cancel dragging when navigation returns the gallery to its title.
     scroller.addEventListener("galleryreset", function () {
         const pointerId = drag ? drag.pointerId : null;
         drag = null;

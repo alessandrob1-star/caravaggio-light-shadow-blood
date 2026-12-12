@@ -171,9 +171,10 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     }
 }
 
-/* Show that the gallery can be grabbed with the mouse. */
+/* Leave vertical panning and pinch zoom to the browser. */
 .chapter-scroll.is-draggable {
     cursor: grab;
+    touch-action: pan-y pinch-zoom;
 }
 
 /* Keep native snapping disabled during dragging and the release animation. */
