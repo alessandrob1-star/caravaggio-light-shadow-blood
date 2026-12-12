@@ -79,7 +79,7 @@ helperButtons.forEach(function (button) {
     });
 });
 
-// Close the explanation when its X button is selected.
+// Close the explanation when its back arrow is selected.
 helperClose.addEventListener("click", function () {
     helperDialog.close();
 });
