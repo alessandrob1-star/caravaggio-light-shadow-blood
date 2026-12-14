@@ -9,6 +9,7 @@ const creditLinks = {
     "{repository}": "https://github.com/alessandrob1-star/caravaggio-light-shadow-blood"
 };
 
+// Return the Credits translation for one language, loading the shared archive only once.
 export async function getCreditsTranslation(language) {
     if (!creditsRequest) {
         // Share the archive fetch across language changes and retry after a load failure.
@@ -76,6 +77,7 @@ function renderParagraph(text, index, entry) {
     return fragment;
 }
 
+// Replace the Credits text, headings and link labels with the given translation.
 export function applyCreditsTranslation(entry, languageTag) {
     paragraphs.forEach(function (paragraph, index) {
         paragraph.replaceChildren(renderParagraph(entry.paragraphs[index], index, entry));

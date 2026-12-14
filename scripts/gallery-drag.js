@@ -33,6 +33,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         const duration = Math.min(650, Math.max(350, Math.abs(distance) * 0.5));
         const started = performance.now();
 
+        // Move the gallery one animation frame closer to its destination along an ease-out curve.
         function step(now) {
             const progress = Math.min(1, (now - started) / duration);
             const eased = 1 - Math.pow(1 - progress, 3);
