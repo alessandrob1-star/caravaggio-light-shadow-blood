@@ -1,6 +1,6 @@
 # User feedback summary
 
-Completed feedback forms for the four usability tests are in [user-feedback-forms](user-feedback-forms/).
+The completed feedback forms for the four usability tests are in this folder.
 
 ## Dario · December 2, 2026
 
