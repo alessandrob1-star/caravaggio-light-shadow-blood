@@ -90,12 +90,12 @@
 
 /* Distinguish short anecdotes from the smaller artwork information. */
 .anecdote-caption {
-    font-size: clamp(20px, min(calc(48 * var(--gallery-unit)), 6.4vw), 48px);
+    font-size: calc(clamp(20px, min(calc(48 * var(--gallery-unit)), 6.4vw), 48px) * var(--text-scale, 1));
 }
 
 /* Scale complete artwork captions consistently with the available window space. */
 .artwork-caption {
-    font-size: clamp(1rem, min(2.05vw, 2.7svh), 1.5rem);
+    font-size: calc(clamp(1rem, min(2.05vw, 2.7svh), 1.5rem) * var(--text-scale, 1));
 }
 
 /* Keep gallery titles and captions proportional in small or short windows. */
@@ -106,7 +106,7 @@
     }
 
     .anecdote-caption {
-        font-size: clamp(1rem, min(4.1vw, 3.6svh), 1.75rem);
+        font-size: calc(clamp(1rem, min(4.1vw, 3.6svh), 1.75rem) * var(--text-scale, 1));
     }
 }
 

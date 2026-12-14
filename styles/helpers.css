@@ -186,7 +186,7 @@ body.helper-open {
     width: 100%;
     padding: 24px 56px;
     border: 1px solid #9a702c;
-    font-size: clamp(20px, 2vw, 32px);
+    font-size: calc(clamp(20px, 2vw, 32px) * var(--text-scale, 1));
     line-height: 1.5;
     letter-spacing: 0.04em;
     text-align: center;

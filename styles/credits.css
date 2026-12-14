@@ -17,7 +17,7 @@ main .credits-section {
     max-width: 54ch;
     margin-inline: auto;
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(20px, 1.6vw, 28px);
+    font-size: calc(clamp(20px, 1.6vw, 28px) * var(--text-scale, 1));
     line-height: 1.6;
     overflow-wrap: break-word;
 }
