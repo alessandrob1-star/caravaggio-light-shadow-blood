@@ -298,7 +298,7 @@ All project documentation is in English. The translation archive retains its mul
 
 <img src="assets/screenshots/credits-screen-assessment-2.png" alt="Assessment 2 website Credits section with project background and the side arrow to Accessibility" width="960" />
 
-**OpenAI Codex** assisted with website development, testing, and project documentation. [Full project credits](docs/credits.md#project-contribution)
+**OpenAI Codex** and **Anthropic Claude** assisted with website development, testing, and project documentation. [Full project credits](docs/credits.md#project-contribution)
 
 ## Opening video and music credits
 
