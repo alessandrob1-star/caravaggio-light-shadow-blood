@@ -48,11 +48,13 @@ footer {
         scroll-margin-top: var(--navigation-safe-bottom);
     }
 
+    /* Raise the Light and Shadow dot bars above the bottom safe space on touch tablets. */
     #light .gallery-pagination,
     #shadow .gallery-pagination {
         bottom: calc(24px + var(--navigation-safe-bottom) / 2);
     }
 
+    /* Move the section arrows of the active chapter up by the same safe space. */
     html[data-active-section="light"] #light > .section-boundary-navigation > .section-arrow,
     html[data-active-section="shadow"] #shadow > .section-boundary-navigation > .section-arrow {
         top: calc(var(--navigation-safe-bottom) / -2 - 4px);

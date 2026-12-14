@@ -88,6 +88,7 @@
         }, 120);
     }
 
+    // Move between the panels with the side arrows and keep the selection in step with scrolling and resizing.
     previousArrow.addEventListener("click", () => moveTo(selected - 1, true));
     nextArrow.addEventListener("click", () => moveTo(selected + 1, true));
     gallery.addEventListener("scroll", sync, { passive: true });
@@ -120,6 +121,7 @@
         }
         sectionWasActive = sectionActive;
     }
+    // Check the vertical position of the section on every page scroll.
     window.addEventListener("scroll", syncVerticalEntry, { passive: true });
 
     // Match the Credits panel language and refresh the arrow labels.

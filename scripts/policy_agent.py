@@ -111,6 +111,7 @@ def list_approved(book_id="approved"):
 def json_response(status, payload):
     return {"statusCode":status, "headers":{"Content-Type":"application/json; charset=utf-8", "Cache-Control":"no-store"}, "body":json.dumps(payload, ensure_ascii=False)}
 
+# Handle HTTP requests and direct invocations: list approved signatures or moderate a new one.
 def lambda_handler(event, context):
     if not isinstance(event, dict):
         return json_response(400, {"status":"invalid_request"})

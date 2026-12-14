@@ -188,6 +188,7 @@ document.querySelectorAll(".chapter-scroll").forEach(function (scroller) {
         "pointerdown", stopGlide
     );
 
+    // Cancel the click that ends a drag, so it does not activate a button.
     scroller.addEventListener("click", function (event) {
         if (!suppressClick) return;
         event.preventDefault();

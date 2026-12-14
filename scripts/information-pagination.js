@@ -28,6 +28,7 @@
         button.className = "gallery-dot";
         button.setAttribute("aria-controls", panel.id);
         button.setAttribute("aria-labelledby", heading.id);
+        // Scroll to the panel of the activated dot.
         button.addEventListener("click", () => {
             scrollToPanel(index);
             // Announce the destination heading without interrupting the horizontal scroll.
@@ -65,6 +66,7 @@
         };
     });
 
+    // Drag the panels horizontally with the mouse.
     gallery.addEventListener("pointermove", (event) => {
         if (!drag || drag.pointerId !== event.pointerId) return;
         const distance = event.clientX - drag.x;
@@ -101,6 +103,7 @@
         scrollToPanel(Math.max(0, Math.min(panels.length - 1, start + step)));
     }
 
+    // End the mouse drag when the button is released or the pointer is lost.
     window.addEventListener("pointerup", finishDrag);
     gallery.addEventListener("pointercancel", finishDrag);
     gallery.addEventListener("lostpointercapture", finishDrag);
