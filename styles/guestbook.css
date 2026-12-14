@@ -97,6 +97,7 @@
     font: inherit;
 }
 
+/* Show a dark keyboard focus outline around the name fields and the sign button. */
 .guestbook-fields input:focus-visible,
 .guestbook-form button:focus-visible {
     outline: 3px solid #282014;
@@ -181,13 +182,16 @@
 
 /* Stack form fields and signature details on narrow screens. */
 @media (max-width: 600px) {
+    /* Reduce the padding and let the book fill the screen height. */
     .guestbook-panel-scroll { padding: 20px 12px; }
     .guestbook-book,
     .guestbook-page { min-height: calc(100svh - 160px); }
     .guestbook-page-content { padding: 24px 18px; }
+    /* Place each name field and each signature on its own line. */
     .guestbook-fields { grid-template-columns: 1fr; gap: 4px; }
     .guestbook-fields input { margin-bottom: 8px; }
     .guestbook-entry { grid-template-columns: 1fr; gap: 0; }
+    /* Use a smaller signing date below each name. */
     .guestbook-entry-date { font-size: 0.78em; }
 }
 

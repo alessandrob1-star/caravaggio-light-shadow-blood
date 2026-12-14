@@ -38,6 +38,7 @@ function updateSectionArrows() {
     });
 }
 
+// Move to the section that each arrow links to.
 sectionArrows.forEach(function (arrow) {
     arrow.addEventListener("click", function (event) {
         // Preserve standard link behaviour for modified clicks.

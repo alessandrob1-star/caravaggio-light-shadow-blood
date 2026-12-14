@@ -228,6 +228,7 @@ introVideo.addEventListener("pause", function () {
     updatePlaybackControl();
     updateTimedChapterHighlights();
 });
+// Mark the montage as finished, hold its last frame and restore the titles.
 introVideo.addEventListener("ended", function () {
     introFinished = true;
     musicStatus.textContent = "";
@@ -240,6 +241,7 @@ introVideo.addEventListener("ended", function () {
     updateTimedChapterHighlights();
     updatePlaybackControl();
 });
+// Keep the chapter highlights in step with the playback position, also after seeking.
 introVideo.addEventListener("timeupdate", updateTimedChapterHighlights);
 introVideo.addEventListener("seeked", updateTimedChapterHighlights);
 

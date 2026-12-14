@@ -1,7 +1,7 @@
 # WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility
 
-**Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 2**  
-**Review date · 28 November 2026**
+**Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 3**  
+**Last updated · 14 December 2026**
 
 ## Implementation and checks
 
@@ -28,7 +28,7 @@ The deployed HTML and JavaScript were also checked in Chrome. Enter moved focus 
 | WCAG 2.2 criterion | Verified implementation and result |
 | --- | --- |
 | [1.4.6 Contrast (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) | Blood text and explanations use `#781012` on `#d8cdbb`, giving 7.106:1 contrast. The selected language uses `#e8c787` on its dark background, giving approximately 7.46:1 in all eight languages. Both exceed 7:1 for normal text. |
-| [2.5.5 Target Size (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) | Gallery dot buttons have targets of at least 44 × 44 CSS pixels at the tested widths of 320, 800, 900, 1024, 1280 and 1920 CSS pixels. The compact language selector has a 60 × 44 target and the larger selector an 88 × 48 target. The visible flag remains compact. Main chapter links have targets of at least 44 × 44 CSS pixels, checked in all eight languages at widths of 320, 390, 900 and 1280 CSS pixels. Section arrows have targets of at least 44 × 44 CSS pixels, checked at widths of 320, 390, 800 and 1280 CSS pixels. |
+| [2.5.5 Target Size (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) | Gallery dot buttons have targets of at least 44 × 44 CSS pixels at the tested widths of 800, 900, 1024, 1280 and 1920 CSS pixels. At widths of 400 CSS pixels or less, the dot buttons measure 24 × 44 CSS pixels so that every item fits across the screen, meeting [2.5.8 Target Size (Minimum), AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). The compact language selector has a 60 × 44 target and the larger selector an 88 × 48 target. The visible flag remains compact. Main chapter links have targets of at least 44 × 44 CSS pixels, checked in all eight languages at widths of 320, 390, 900 and 1280 CSS pixels. Section arrows have targets of at least 44 × 44 CSS pixels, checked at widths of 320, 390, 800 and 1280 CSS pixels. |
 
 **Explanation text.** The text column is centred with a maximum width of 60ch, or 32em for Chinese and Japanese, and line height 1.5. All 160 explanations were checked on AWS at 1920 × 1080 CSS pixels. The maximum measured line length was 72 characters for the European languages and 39 for Chinese and Japanese.
 
@@ -61,6 +61,7 @@ The introductory video has a text description in all eight languages. It names t
 The technical document is available in eight languages in a dedicated screen to the left of Credits. Native buttons provide reversible horizontal navigation and move keyboard focus to the destination heading. The reading language follows the site selection; the document has structured headings and a keyboard-focusable vertical reading area. Reduced-motion preferences disable the navigation animation.
 
 **Verified presentation on AWS.** Text contrast is 16.27:1 and link contrast is 12.95:1 against black, exceeding the 7:1 threshold in [WCAG 2.2 1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html). At 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels, measured English lines contained at most 75 characters and no page-level horizontal overflow was detected. Non-list paragraphs use a 0.5-inch first-line indent; lists retain their existing alignment. The side control measured 44 x 76 CSS pixels on the narrow viewport, meeting [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html). Enter activated navigation and focus moved to the destination heading.
+
 The eight document versions are stored in `data/whatwg-accessibility-translations.json`. `scripts/accessibility.js` updates the complete text, heading and reading-language attribute when the site language changes. Standard references and code identifiers are preserved in every language. The criteria table uses translated labels and a wider first column; on narrow screens each criterion appears above its result, with explicit table, row and cell roles retained.
 
 Automated Chrome checks on AWS covered all eight languages at 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels. The 24 language-and-viewport combinations retained all 17 reference links without horizontal page or text overflow. Separate checks confirmed table layout in all 24 combinations, and keyboard navigation returned focus to the correct headings in all eight languages. These were automated browser checks.

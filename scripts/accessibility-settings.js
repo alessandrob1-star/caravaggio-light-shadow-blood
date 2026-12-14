@@ -118,6 +118,7 @@ form.addEventListener("submit", function (event) {
     event.preventDefault();
 });
 
+// Restore every option to its default value and save the result.
 resetButton.addEventListener("click", function () {
     const settings = {};
     Object.keys(choices).forEach(function (name) {
@@ -136,6 +137,7 @@ toggle.addEventListener("click", function () {
     document.body.classList.add("settings-open");
 });
 
+// Close the dialog with the back arrow.
 closeButton.addEventListener("click", function () {
     dialog.close();
 });

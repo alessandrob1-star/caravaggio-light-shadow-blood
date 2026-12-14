@@ -4,7 +4,7 @@
 
 Alessandro Benevelli · COMP-2002 Web Development · Open Institute of Technology (OPIT)
 
-Professor: Filip Biały · Snapshot: 25 October 2026
+Professor: Dr Filip Biały · Snapshot: 25 October 2026
 
 ## 1. One vertical journey, three horizontal galleries
 

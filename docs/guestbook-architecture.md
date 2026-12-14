@@ -15,7 +15,7 @@ The Guest Book lets exhibition visitors submit a first name and surname. Approve
 
 ## Moderation flow
 
-1. The browser sends the two name fields. Python normalises each field to Unicode NFC and requires 1–14 letters.
+1. The browser sends the two name fields. Python normalises each field to Unicode NFC and requires 1 to 14 letters.
 2. The Policy Agent reads the private policy from S3 and sends it to the model as grounding. The assessment considers both fields together, including expressions disguised or split across them.
 3. The model returns `approve`, `reject` or `review`. An explicit approval allows Lambda to store the names and timestamp. The public list contains approved signatures only.
 

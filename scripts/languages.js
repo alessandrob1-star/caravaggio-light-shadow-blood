@@ -299,6 +299,7 @@ async function selectLanguage(button, returnFocus) {
     }
 }
 
+// Apply the language of the chosen flag.
 languageButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         selectLanguage(button, true);

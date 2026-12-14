@@ -2,7 +2,7 @@
 
 ## Project contribution
 
-Conceived, designed and developed in 2026 by Alessandro Benevelli for COMP-2002 Web Development, taught by Dr. Filip Biały, as part of the Bachelor of Science (Honours) in Computer Science at Open Institute of Technology (OPIT).
+Conceived, designed and developed in 2026 by Alessandro Benevelli for COMP-2002 Web Development, taught by Dr Filip Biały, as part of the Bachelor of Science (Honours) in Computer Science at Open Institute of Technology (OPIT).
 
 Project work includes the concept, visual design, selection of painting details, original Italian anecdotes and explanations, video montage editing, and website implementation in HTML, CSS and JavaScript. This non-commercial university project was created for educational purposes and as a tribute to the art of Caravaggio.
 
@@ -67,6 +67,6 @@ The DATALAND reference screenshots document these design inspirations; they are 
 
 ## Screenshot provenance
 
-The README includes the current website’s Medusa helper-button image alongside earlier Assessment 1 Figma captures, a canvas overview and design references from Apple and DATALAND. Interface text retains the languages visible in the original images.
+The README includes screenshots of the current website alongside earlier Assessment 1 Figma captures, a canvas overview and design references from Apple and DATALAND. Interface text retains the languages visible in the original images.
 
 Earlier exports from the project’s Figma nodes are also retained in the screenshot directory. Those gallery exports were cropped from their horizontal tracks to show viewport-sized compositions. No artwork, interface text or interaction was invented for these captures.

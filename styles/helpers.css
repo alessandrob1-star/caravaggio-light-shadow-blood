@@ -63,6 +63,7 @@
     translate: 0 calc(var(--crop-offset, 0px) - var(--emblem-lift));
 }
 
+/* Set how far the fruit and Ursula crops move up above their captions. */
 #fruit-light,
 #ursula-detail {
     --crop-offset: -6px;
@@ -85,6 +86,7 @@
         --crop-offset: -43px;
     }
 
+    /* Shift these Shadow crops slightly further on the narrowest screens. */
     #goliath,
     #pilgrim-feet,
     #pilgrim-woman,

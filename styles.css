@@ -188,6 +188,7 @@ body > a[href="#main-content"]:focus {
         -webkit-text-fill-color 1s ease;
 }
 
+/* Hide the title, the painter's name and the other chapter links while one chapter is in focus. */
 .site-header.is-video-chapter-focus .site-title,
 .site-header.is-video-chapter-focus .painter-name,
 .site-header.is-video-chapter-focus .chapter-navigation a:not(.is-video-sequence-current) {
@@ -235,6 +236,7 @@ body > a[href="#main-content"]:focus {
         -webkit-text-fill-color: CanvasText;
     }
 
+    /* Mark the highlighted chapter link with the system highlight colour. */
     .chapter-navigation a.is-video-highlighted,
     .chapter-navigation a.is-shadow-highlighted,
     .chapter-navigation a.is-blood-highlighted {

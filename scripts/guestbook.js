@@ -75,6 +75,7 @@
         input.addEventListener("input", () => input.setCustomValidity(""));
     }
 
+    // Validate both names before sending the signature to the Guest Book API.
     form.addEventListener("submit", async event => {
         event.preventDefault();
         const firstNameValid = isValidName(firstName);

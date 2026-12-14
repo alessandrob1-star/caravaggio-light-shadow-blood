@@ -27,6 +27,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
         if (scrollbar.clientWidth) scrollbar.scrollLeft = scroller.scrollLeft;
     }
 
+    // Move the gallery when the visitor drags the native scrollbar.
     scrollbar.addEventListener("scroll", function () {
         // Ignore mirrored updates and suspend snapping while the scrollbar controls the gallery.
         if (Math.abs(scrollbar.scrollLeft - scroller.scrollLeft) < 1) return;
@@ -34,6 +35,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
         scroller.scrollLeft = scrollbar.scrollLeft;
     });
 
+    // Let snapping resume once the scrollbar stops moving.
     scrollbar.addEventListener("scrollend", function () {
         scroller.classList.remove("is-using-scrollbar");
     });
@@ -69,6 +71,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
             button.setAttribute("aria-controls", item.id);
         }
         button.setAttribute("aria-current", "false");
+        // Centre the matching artwork when its dot is activated.
         button.addEventListener("click", function () {
             centreItem(item);
         });
@@ -94,6 +97,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
         return true;
     }
 
+    // Keep the focused dot visible inside an overflowing bar.
     controls.addEventListener("focusin", function () {
         // Let the browser settle focus before checking whether the button is clipped.
         requestAnimationFrame(keepKeyboardFocusVisible);

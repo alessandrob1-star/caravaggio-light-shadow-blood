@@ -92,6 +92,7 @@
     scrollbar-color: #999999 #222222;
 }
 
+/* Show the native scrollbar only in the active chapter, when the dot bar would cover the content. */
 html[data-active-section="light"] #light.use-native-scrollbar > .gallery-scrollbar,
 html[data-active-section="shadow"] #shadow.use-native-scrollbar > .gallery-scrollbar,
 html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollbar {
@@ -202,6 +203,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     user-select: none;
 }
 
+/* Show the grabbing cursor on the gallery and its content while dragging. */
 .chapter-scroll.is-dragging,
 .chapter-scroll.is-dragging * {
     cursor: grabbing;
@@ -309,6 +311,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
         width: 24px;
     }
 
+    /* Draw small dots in the chapter text colour, also on hover. */
     .gallery-dot::before,
     .gallery-dot:hover::before {
         width: 8px;
