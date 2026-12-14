@@ -65,6 +65,16 @@ The eight document versions are stored in `data/whatwg-accessibility-translation
 
 Automated Chrome checks on AWS covered all eight languages at 1440 x 900, 2167 x 1059 and 390 x 844 CSS pixels. The 24 language-and-viewport combinations retained all 17 reference links without horizontal page or text overflow. Separate checks confirmed table layout in all 24 combinations, and keyboard navigation returned focus to the correct headings in all eight languages. These were automated browser checks.
 
+## Accessibility settings and media loading
+
+**Settings panel.** An accessibility icon beside the language selector opens a native modal `dialog` through `showModal()`. Escape, the back arrow and a click on the backdrop close it, and focus returns to the opening button. The choices are native radio buttons and check boxes grouped in `fieldset` elements with a `legend`, and each choice has a target at least 44 CSS pixels high. A reset button restores the defaults and confirms it through a `role="status"` region. Choices are stored in `localStorage` and the panel follows the site language through `data/accessibility-settings-translations.json`. [WHATWG · The dialog element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element) · [WHATWG · The fieldset element](https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element) · [PR #131](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/131)
+
+**Text size and contrast.** Large and extra large scale the reading text to 125% and 150% through the `--text-scale` custom property, in addition to browser zoom ([WCAG 2.2 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)). High contrast uses pure black and white backgrounds, removes the preface texture and the animated title texture, and turns the grey arrows white. Windows contrast themes continue to use system colours.
+
+**Gallery navigation.** Visitors can hide the gallery dot bars and section arrows. Hidden controls also leave the keyboard order. Galleries remain operable by dragging, swiping and the arrow keys, which was checked with the controls hidden ([WCAG 2.2 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)).
+
+**Media loading.** Gallery images and the Guest Book cover use `loading="lazy"`, so no artwork image is requested at first load ([PR #132](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/132)). A light version of the introductory video (1280 x 720, 12.6 MB) can be selected in the panel and is used automatically when the browser reports a data saving mode; playback continues from the same moment when the version changes ([PR #133](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/133)). [WHATWG · Lazy loading attributes](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes)
+
 ## Visual examples
 
 **Gallery navigation with a Windows contrast theme enabled.** The gallery bar, position markers and selected item remain distinguishable using system colours.

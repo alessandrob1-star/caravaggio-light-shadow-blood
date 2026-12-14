@@ -119,6 +119,11 @@
 **6 December 2026**
 
 - Expanded the opening video's screen-reader description in all eight languages to identify the seven paintings in playback order and describe key visual details, lighting changes and the closing close-up of Judith. Documented how the description is linked to the video and announced before the music credit.
+- Replaced the opening video with an original 62.5-second montage of seven public domain Caravaggio reproductions and an excerpt from *A Kind Of Hope* by Scott Buckley under CC BY 4.0. Retimed the Light, Shadow and Blood highlights and updated the README, licensing notes, Credits and screen-reader announcements (PR #58, release v3.3.0). [PR #58](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/58)
+- Documented the video-synced chapter titles with new README screenshots in playback order. [PR #59](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/59)
+- Updated the assessment status, identified v3.x as the Assessment 3 release series and linked the CC BY 4.0 legal code for the music excerpt. [PR #60](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/60) · [PR #61](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/61)
+- Added the preface screenshot to the README with its purpose and the related feedback from Charmian. [PR #62](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/62)
+- Documented the multilingual screen-reader description of the opening video in the accessibility document. [PR #64](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/64)
 
 **7 December 2026**
 
@@ -127,9 +132,43 @@
 - Stopped the opening montage after one play, held on Judith's final close-up and restored the home titles. Pressing Play again restarts the montage from the beginning. [PR #67](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/67)
 - Merged the eight-language screen-reader description into the website code. [PR #68](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/68)
 - Added a link in the opening montage credits to Article 108(3-bis) of the Italian Cultural Heritage and Landscape Code. [PR #69](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/69)
+- Let visitors scroll from the top of Credits back to Blood with the mouse wheel, following Massimo's usability feedback, and added a dot bar that shows and switches the active information panel. [PR #73](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/73)
+- Updated the website and repository credits, the licensing and prototype notes, and replaced first-person wording in the README. [PR #71](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/71) · [PR #72](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/72) · [PR #74](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/74)
+- Recorded PRs #65 to #69 in the development log and described the narrow-screen gallery markers in the accessibility document. [PR #70](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/70)
 
 **8 December 2026**
 
 - Verified the live Guest Book to the right of Credits. The cover opens to a ruled page where visitors can add a first name and surname and read approved signatures with their signing dates.
 - Verified the public API Gateway connection to Lambda. The read route returned approved entries from DynamoDB and a submission with a numeric first name was rejected before moderation.
 - Documented the live Guest Book in the README with the cover and open-page screenshots, the AWS service roles and the Python Policy Agent source. [PR #115](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/115)
+- Added explanatory comments to the complete source code: page structure, styles, scripts and assets, in 40 focused pull requests (PRs #75 to #114, release v3.3.2).
+- Recorded the live Guest Book deployment and the API checks in the README and the development log. [PR #116](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/116)
+
+**9 December 2026**
+
+- Brought the live Guest Book frontend, its implementation notes and the runnable Policy Agent notebook into the repository. [PR #117](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/117)
+- Resolved the ARIA validation errors reported by Dr Filip Biały in the Assessment 2 feedback by giving the information panel containers roles that support accessible names. [PR #118](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/118)
+- Optimised 16 JPEG images, including the opening poster, without changing pixels or dimensions, as the first step of the media loading improvements suggested by Dr Filip Biały. [PR #119](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/119)
+- Centred the section arrow graphics on their ovals at every window size, following Dario's feedback. [PR #120](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/120)
+
+**11 December 2026**
+
+- Re-encoded the 10 largest artwork images as progressive JPEGs at quality 90, reducing them from 102.9 MB to 30.6 MB with unchanged dimensions. [PR #121](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/121)
+
+**12 December 2026**
+
+- Added touch swipe navigation between gallery items, following Massimo's feedback on mobile dragging. [PR #122](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/122)
+- Added the completed feedback forms from the four usability tests. [PR #123](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/123)
+- Restored all chapter titles when the opening montage is paused, following David's feedback. [PR #124](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/124)
+- Reset the Accessibility, Credits and Guest Book panels when the visitor leaves the section, following David's feedback. [PR #125](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/125)
+- Replaced the cross in the artwork explanation dialog with a back arrow, following the feedback from Dario and David. [PR #126](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/126)
+- Remembered the selected language between visits through browser storage, following Massimo's feedback. [PR #128](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/128)
+- Kept the play control and the Medusa emblems visible in Windows contrast themes, following the feedback from Massimo and Charmian. [PR #129](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/129)
+- Credited the Amazon Bedrock bootcamp of the Amazon University Engagement Program as the origin of the Policy Agent notebook approach. [PR #130](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/130)
+
+**14 December 2026**
+
+- Added an accessibility settings panel, opened from an accessibility icon beside the language selector, following the feedback from Charmian and David. A native modal `dialog` offers text size (standard, large, extra large), contrast (standard, high) and an option to hide the gallery dots and section arrows. Choices are remembered in the browser and the panel is translated into eight languages. [PR #131](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/131)
+- Deferred the download of the 34 gallery images and the Guest Book cover with `loading="lazy"`, so no artwork image is requested at first load. [PR #132](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/132)
+- Added a light version of the introductory video (12.6 MB instead of 83.7 MB) as an option in the settings panel, selected automatically when the browser reports a data saving mode. [PR #133](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/133)
+- Deployed each change to AWS and verified it on the live site before opening its pull request.
