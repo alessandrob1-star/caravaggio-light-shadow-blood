@@ -71,12 +71,15 @@
     display: none;
 }
 
+/* Show a visible outline when the volume slider receives keyboard focus. */
 .video-volume-control:focus-visible {
     outline: 3px solid #e8e1d5;
     outline-offset: 4px;
 }
 
+/* Narrow the volume slider on very small screens so all controls fit on one line. */
 @media (max-width: 420px) {
+    /* Shrink the slider width while keeping it usable. */
     .video-volume-control {
         flex-basis: 112px;
         width: 112px;
@@ -111,6 +114,7 @@
     clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
+/* Draw the two pause bars while the video is playing. */
 .video-toggle[data-playing] .playback-icon {
     background: linear-gradient(
         to right, currentColor 35%, transparent 35% 65%, currentColor 65%
@@ -136,7 +140,6 @@
     display: none;
 }
 
-/* Keep the music credit available to screen readers without covering the video. */
 /* Keep the description and music announcement available to assistive technology without taking up visual space. */
 .video-music-status {
     position: absolute;
@@ -150,11 +153,13 @@
 
 /* Draw the play and pause shapes in the system button colour when forced colours are active. */
 @media (forced-colors: active) {
+    /* Draw the play triangle in the system button colour in Windows contrast themes. */
     .playback-icon {
         forced-color-adjust: none;
         background: ButtonText;
     }
 
+    /* Draw the pause bars in the system button colour in Windows contrast themes. */
     .video-toggle[data-playing] .playback-icon {
         background: linear-gradient(
             to right, ButtonText 35%, transparent 35% 65%, ButtonText 65%

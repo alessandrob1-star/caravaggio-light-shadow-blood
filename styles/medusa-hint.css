@@ -27,10 +27,13 @@
     animation: medusa-hint-response 1.8s ease-in-out infinite;
 }
 
+/* Brighten the Medusa emblem in time with the tapping hand. */
 @keyframes medusa-hint-response {
+    /* Keep the emblem at its usual brightness between taps. */
     0%, 25%, 75%, 100% {
         filter: brightness(var(--emblem-brightness, 0.68));
     }
+    /* Brighten the emblem and add a gold glow at the moment of the tap. */
     50% {
         filter: brightness(var(--emblem-hover-brightness, 1.05)) drop-shadow(0 0 3px #be8d3e);
     }
@@ -38,10 +41,12 @@
 
 /* Keep the directional cue visible as a static shape when animation is reduced. */
 @media (prefers-reduced-motion: reduce) {
+    /* Stop the emblem glow when reduced motion is preferred. */
     .helper-button:has(> .medusa-tap-hint) > span {
         animation: none;
     }
 
+    /* Hold the hand still at a slight angle when reduced motion is preferred. */
     .helper-button > .medusa-tap-hint {
         animation: none;
         transform: rotate(-22deg);
@@ -50,10 +55,12 @@
 
 /* Use system colours for the hand and remove decorative glow in forced colours. */
 @media (forced-colors: active) {
+    /* Stop the emblem glow in Windows contrast themes. */
     .helper-button:has(> .medusa-tap-hint) > span {
         animation: none;
     }
 
+    /* Draw the hand with system colours in Windows contrast themes. */
     .helper-button > .medusa-tap-hint {
         fill: Canvas;
         stroke: ButtonText;

@@ -49,13 +49,13 @@
     color: #ffffff;
 }
 
+/* Show a white outline when a section arrow receives keyboard focus. */
 .section-arrow:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 4px;
 }
 
-/* Point upward when a boundary link returns to its preceding section. */
-/* Reverse only the arrow graphic when the link leads to an earlier section. */
+/* Point only the arrow graphic upward when a boundary link returns to an earlier section. */
 .section-arrow.is-pointing-up svg {
     transform: translate(-50%, -50%) rotate(180deg);
 }
@@ -65,6 +65,7 @@
     position: relative;
 }
 
+/* Anchor the arrows that lead to the next section at the bottom edge of each section. */
 .section-boundary-navigation {
     position: absolute;
     top: 100%;
@@ -74,6 +75,7 @@
     height: 0;
 }
 
+/* Place the gallery dots near the bottom of each chapter. */
 .chapter .gallery-pagination {
     bottom: 12px;
 }
@@ -86,10 +88,12 @@
 
 /* Keep both controls visible in the taller narrow-screen Shadow layout. */
 @media (max-width: 360px) {
+    /* Raise the Shadow dots on the narrowest screens. */
     #shadow .gallery-pagination {
         bottom: 36px;
     }
 
+    /* Move the Shadow captions up on the narrowest screens. */
     #shadow .gallery-caption {
         margin-top: -12px;
     }
@@ -102,10 +106,12 @@ html[data-active-section="shadow"] #light .gallery-pagination {
 
 /* Preserve caption clearance in the narrow-screen Shadow layout. */
 @media (max-width: 360px) {
+    /* Raise the dots of the active Shadow chapter on the narrowest screens. */
     html[data-active-section="shadow"] #shadow .gallery-pagination {
         bottom: 36px;
     }
 
+    /* Move the captions of the active Shadow chapter further up on the narrowest screens. */
     html[data-active-section="shadow"] #shadow .gallery-caption {
         margin-top: -28px;
     }
@@ -113,6 +119,7 @@ html[data-active-section="shadow"] #light .gallery-pagination {
 
 /* Keep the longer Goliath anecdote clear of the raised controls on phones. */
 @media (max-width: 400px) {
+    /* Use a smaller Goliath anecdote so it fits on very narrow screens. */
     html[data-active-section="shadow"] #shadow .shadow-artwork--goliath .anecdote-caption {
         font-size: 20px;
     }
@@ -137,6 +144,7 @@ html[data-active-section="blood"] #shadow .gallery-pagination {
     width: max(44px, var(--arrow-visual-width));
 }
 
+/* Centre the oval behind the arrow graphic. */
 .section-arrow::before {
     width: var(--arrow-visual-width);
     inset-inline: auto;
@@ -144,12 +152,14 @@ html[data-active-section="blood"] #shadow .gallery-pagination {
     transform: translate(-50%, -50%);
 }
 
+/* Scale the arrow graphic to the width of its oval. */
 .section-arrow svg {
     width: calc(var(--arrow-visual-width) * 0.78);
 }
 
 /* Hide the vertical arrows on narrow phones, with a visible keyboard focus state. */
 @media (max-width: 400px) {
+    /* Hide the section arrows on very narrow screens until they receive keyboard focus. */
     .section-arrow:not(:focus-visible) {
         opacity: 0;
         pointer-events: none;

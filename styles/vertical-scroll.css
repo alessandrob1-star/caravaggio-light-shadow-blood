@@ -7,6 +7,7 @@ html {
 
 /* Allow for system navigation on touch devices that report no bottom inset. */
 @media (pointer: coarse) {
+    /* Reserve space at the bottom of touch screens for the browser controls. */
     html {
         --navigation-safe-bottom: max(48px, env(safe-area-inset-bottom, 0px));
     }
@@ -14,6 +15,7 @@ html {
 
 /* Reserve more room for the system bar in short touch windows. */
 @media (pointer: coarse) and (max-height: 680px) {
+    /* Reserve more space and allow a smaller gallery scale on short touch screens. */
     html {
         --navigation-safe-bottom: max(60px, env(safe-area-inset-bottom, 0px));
         --minimum-gallery-unit: 0.42px;
@@ -39,6 +41,7 @@ footer {
 
 /* Keep tablet chapters centred as browser controls expand and collapse. */
 @media (pointer: coarse) and (min-width: 600px) {
+    /* Fit each chapter above the bottom safe space on touch tablets. */
     .chapter {
         --chapter-height: calc(95dvh - var(--navigation-safe-bottom));
         /* Account for touch-device safe space when snapping to a chapter. */
@@ -58,11 +61,13 @@ footer {
 
 /* Fill the tablet opening area as the browser controls change height. */
 @media (pointer: coarse) and (min-width: 600px) {
+    /* Let the opening video fill the screen below the header on touch tablets. */
     .opening-video {
         height: max(160px, calc(97dvh - var(--opening-header-height, 0px)));
         border-bottom-width: 3dvh;
     }
 
+    /* Stretch the video to the height of its container on touch tablets. */
     .intro-video {
         height: 100%;
         max-height: none;
@@ -71,10 +76,12 @@ footer {
 
 /* Use a thin vertical browser scrollbar for tablet section navigation. */
 @media (pointer: coarse) and (min-width: 600px) {
+    /* Hide the section arrows on touch tablets, where swiping moves between sections. */
     .section-arrow {
         display: none;
     }
 
+    /* Always show a slim vertical scrollbar on touch tablets. */
     html {
         overflow-y: scroll;
         scrollbar-width: thin;

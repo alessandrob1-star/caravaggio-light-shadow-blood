@@ -123,7 +123,6 @@
     --image-top: 0%;
 }
 
-/* Image frame, crop and caption position for signature. */
 /* Give the signature detail its own framing so the painted inscription remains legible. */
 .blood-artwork--signature {
     --artwork-x: 9963.5;

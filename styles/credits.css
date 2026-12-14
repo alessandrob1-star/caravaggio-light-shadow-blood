@@ -12,6 +12,7 @@ main .credits-section {
     scroll-snap-stop: always;
 }
 
+/* Set a readable column, typeface and scalable text size for the Credits. */
 .credits-content {
     width: 100%;
     max-width: 54ch;
@@ -22,6 +23,7 @@ main .credits-section {
     overflow-wrap: break-word;
 }
 
+/* Centre the Credits heading and scale it with the window. */
 .credits-content h2 {
     margin: 0 0 clamp(32px, 4vw, 64px);
     font-size: clamp(36px, 5vw, 80px);
@@ -37,12 +39,14 @@ main .credits-section {
     text-indent: 0.5in;
 }
 
+/* Separate the Credits subheadings from the surrounding paragraphs. */
 .credits-content h3 {
     margin: 2em 0 1em;
     font-size: 1.2em;
     line-height: 1.4;
 }
 
+/* Keep Credits links in the text colour with a clear underline. */
 .credits-content a {
     color: inherit;
     text-underline-offset: 0.15em;
@@ -56,6 +60,7 @@ main .credits-section {
     margin-top: 40px;
 }
 
+/* Give each social profile link a 48 x 48 pixel target with its icon centred. */
 .credits-social a {
     display: inline-flex;
     align-items: center;
@@ -66,11 +71,13 @@ main .credits-section {
     border-radius: 4px;
 }
 
+/* Keep the social profile icons at a fixed size. */
 .credits-social svg {
     display: block;
     flex: 0 0 32px;
 }
 
+/* Brighten the social profile icons on hover. */
 .credits-social a:hover {
     color: #e8c787;
 }

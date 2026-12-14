@@ -38,6 +38,7 @@
     padding: 0;
 }
 
+/* Scale the chapter title with the gallery and cap it on narrow windows. */
 .chapter-title {
     font-size: min(calc(110 * var(--gallery-unit)), 11vw);
 }
@@ -98,13 +99,14 @@
     font-size: calc(clamp(1rem, min(2.05vw, 2.7svh), 1.5rem) * var(--text-scale, 1));
 }
 
-/* Keep gallery titles and captions proportional in small or short windows. */
-/* Use width and height together so captions remain proportional in short landscape windows. */
+/* Keep gallery titles and captions proportional to both width and height in small or short windows. */
 @media (max-width: 800px), (max-height: 640px) {
+    /* Scale the chapter title with both width and height in small or short windows. */
     .chapter-title {
         font-size: clamp(1.75rem, min(8vw, 9svh), 4rem);
     }
 
+    /* Scale the anecdotes in small or short windows while following the chosen text size. */
     .anecdote-caption {
         font-size: calc(clamp(1rem, min(4.1vw, 3.6svh), 1.75rem) * var(--text-scale, 1));
     }

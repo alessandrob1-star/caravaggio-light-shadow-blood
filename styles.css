@@ -91,10 +91,12 @@ body > a[href="#main-content"]:focus {
 
 /* Complete the sweep during the first half of the cycle and hold the final position during the pause. */
 @keyframes title-texture-passage {
+    /* Start the texture outside the left edge of the title. */
     0% {
         background-position: -100vw 0;
     }
 
+    /* Finish the passage halfway and hold the texture in place for the rest of the cycle. */
     50%, 100% {
         background-position: 0 0;
     }
@@ -193,6 +195,7 @@ body > a[href="#main-content"]:focus {
     visibility: hidden;
 }
 
+/* Show the chapter link that matches the painting currently on screen in the montage. */
 .site-header.is-video-chapter-focus .chapter-navigation a.is-video-sequence-current {
     opacity: 1;
     visibility: visible;
@@ -243,10 +246,12 @@ body > a[href="#main-content"]:focus {
 
 /* Stack the lower row when the available width is limited. */
 @media (max-width: 767px) {
+    /* Reduce the space above the header on narrow screens. */
     .site-header {
         padding-top: 16px;
     }
 
+    /* Stack the title and the chapter links in a centred column on narrow screens. */
     .header-row {
         flex-direction: column;
         gap: 8px;
@@ -254,6 +259,7 @@ body > a[href="#main-content"]:focus {
         text-align: center;
     }
 
+    /* Let the chapter links wrap onto a second centred line when space runs out. */
     .chapter-navigation ul {
         flex-wrap: wrap;
         justify-content: center;
@@ -265,6 +271,7 @@ a:hover {
     text-decoration-thickness: 3px;
 }
 
+/* Show a clear outline around links that receive keyboard focus. */
 a:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 4px;
@@ -295,6 +302,7 @@ main section {
     padding: 64px 24px;
 }
 
+/* Set the shared size and letter spacing of the chapter headings. */
 h2 {
     margin: 0;
     font-size: 32px;
@@ -302,16 +310,19 @@ h2 {
     letter-spacing: 0.2em;
 }
 
+/* Give the Shadow chapter its charcoal background and light text. */
 #shadow {
     background: #282828;
     color: #e8e2d5;
 }
 
+/* Give the Blood chapter its warm beige background and red text. */
 #blood {
     background: #d9cfba;
     color: #a51b17;
 }
 
+/* Present the footer as a centred black band with light text. */
 footer {
     padding: 24px;
     background: #000000;
@@ -319,6 +330,7 @@ footer {
     text-align: center;
 }
 
+/* Remove the default paragraph margins inside the footer. */
 footer p {
     margin: 0;
 }
@@ -346,11 +358,13 @@ footer a {
     scroll-snap-stop: always;
 }
 
+/* Limit the preface to a readable, centred column. */
 .preface-content {
     width: min(100%, 920px);
     text-align: center;
 }
 
+/* Set the typeface, size and spacing of the preface heading. */
 .preface-title {
     margin: 0 0 clamp(16px, 3svh, 32px);
     font-family: "Cormorant Garamond", Georgia, serif;
@@ -369,21 +383,26 @@ footer a {
     text-align: left;
 }
 
+/* Separate consecutive preface paragraphs with generous space. */
 .preface-content p + p {
     margin-top: 2.25em;
 }
 
+/* Tighten the preface layout on narrow screens. */
 @media (max-width: 767px) {
+    /* Reduce the space around the preface on narrow screens. */
     .preface-section {
         padding: 16px 24px;
     }
 
+    /* Scale the preface heading down for narrow screens. */
     .preface-title {
         margin-bottom: 16px;
         font-size: clamp(24px, 7vw, 32px);
         letter-spacing: 0.06em;
     }
 
+    /* Scale the preface text for narrow screens while following the chosen text size. */
     .preface-content p {
         font-size: calc(clamp(16px, 4.2vw, 20px) * var(--text-scale, 1));
     }
@@ -391,10 +410,12 @@ footer a {
 
 /* Increase title sizes and spacing when more horizontal space is available. */
 @media (min-width: 768px) {
+    /* Add more space around the sections on wider screens. */
     main section {
         padding: 96px;
     }
 
+    /* Enlarge the chapter headings on wider screens. */
     h2 {
         font-size: 64px;
     }
