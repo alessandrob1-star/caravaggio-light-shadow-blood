@@ -29,11 +29,13 @@
     font-size: 0;
 }
 
+/* Brighten the Medusa emblems on the dark Shadow background. */
 #shadow .helper-button > span {
     --emblem-brightness: 1.3;
     --emblem-hover-brightness: 1.75;
 }
 
+/* Dim the Medusa emblems on the light Blood background. */
 #blood .helper-button > span {
     --emblem-brightness: 0.6;
     --emblem-hover-brightness: 1.12;
@@ -41,6 +43,7 @@
 
 /* Scale the visible emblem down while keeping the full button easy to press. */
 @media (max-width: 800px), (max-height: 560px) {
+    /* Use smaller Medusa emblems in small or short windows. */
     .helper-button > span {
         width: clamp(28px, min(7vw, 8svh), 38px);
         height: clamp(26px, min(6.3vw, 7.2svh), 34px);
@@ -49,6 +52,7 @@
 
 /* Brighten the emblem and add a soft gold glow on pointer hover. */
 @media (hover: hover) {
+    /* Brighten the emblem and add a gold glow on hover, only on devices that support hover. */
     .helper-button:hover > span {
         filter: brightness(var(--emblem-hover-brightness, 1.05)) drop-shadow(0 0 3px #be8d3e);
     }
@@ -64,16 +68,19 @@
     --crop-offset: -6px;
 }
 
+/* Set how far the arrest witness crop moves up above its caption. */
 #arrest-witness {
     --crop-offset: -14px;
 }
 
 /* Preserve the gap where Shadow's captions sit higher on narrow screens. */
 @media (max-width: 360px) {
+    /* Shift the Ursula crop further on the narrowest screens. */
     #ursula-detail {
         --crop-offset: -35px;
     }
 
+    /* Shift the arrest witness crop further on the narrowest screens. */
     #arrest-witness {
         --crop-offset: -43px;
     }
@@ -124,8 +131,7 @@ body.helper-open {
     overscroll-behavior: contain;
 }
 
-/* Centre the content only while the native dialog is open. */
-/* Switch to the dialog layout when the native modal opens. */
+/* Switch to a centred grid layout only while the native dialog is open. */
 .helper-dialog[open] {
     display: grid;
     place-items: center;
@@ -142,6 +148,7 @@ body.helper-open {
     background: #2a2a2a;
 }
 
+/* Use light text in the explanation dialog for Shadow. */
 .helper-dialog[data-section="shadow"] {
     color: #e8e1d5;
 }
@@ -152,6 +159,7 @@ body.helper-open {
     background: #d8cdbb;
 }
 
+/* Use dark red text in the explanation dialog for Blood. */
 .helper-dialog[data-section="blood"] {
     color: #781012;
 }
@@ -192,8 +200,7 @@ body.helper-open {
     text-align: center;
 }
 
-/* Remove default paragraph spacing and separate the two passages. */
-/* Preserve deliberate line breaks within each explanation paragraph. */
+/* Remove default paragraph spacing and preserve deliberate line breaks within each explanation paragraph. */
 .helper-panel p {
     margin: 0;
     white-space: pre-line;
@@ -245,6 +252,7 @@ body.helper-open {
 
 /* Leave more room for text and reserve space above it for the close button. */
 @media (max-width: 600px), (max-height: 800px) {
+    /* Reduce the padding of the explanation panel in small or short windows. */
     .helper-panel {
         padding: 44px 20px 20px;
     }
@@ -259,10 +267,12 @@ body.helper-open {
     scrollbar-color: #936a28 transparent;
 }
 
+/* Use a lighter scrollbar on the dark Shadow dialog. */
 .helper-dialog[data-section="shadow"] #helper-text {
     scrollbar-color: #d6b16d transparent;
 }
 
+/* Keep the WebKit scrollbar of the explanation slim. */
 #helper-text::-webkit-scrollbar {
     width: 6px;
 }
@@ -272,15 +282,18 @@ body.helper-open {
     background: transparent;
 }
 
+/* Draw the scrollbar thumb as a rounded gold bar. */
 #helper-text::-webkit-scrollbar-thumb {
     border-radius: 999px;
     background: #936a28;
 }
 
+/* Use a lighter thumb on the dark Shadow dialog. */
 .helper-dialog[data-section="shadow"] #helper-text::-webkit-scrollbar-thumb {
     background: #d6b16d;
 }
 
+/* Remove the scrollbar arrow buttons. */
 #helper-text::-webkit-scrollbar-button {
     display: none;
     width: 0;

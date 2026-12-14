@@ -42,6 +42,7 @@ function renderDocument(markup) {
     return Array.from(parsed.body.childNodes);
 }
 
+// Load the document in the selected language, validate it and replace the panel content.
 async function updateDocumentLanguage() {
     const currentUpdate = ++updateNumber;
     const language = getSelectedLanguage();

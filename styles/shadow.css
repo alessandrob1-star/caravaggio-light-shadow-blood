@@ -174,7 +174,6 @@
     --image-top: -165.29%;
 }
 
-/* Image frame, crop and caption position for matthew angel. */
 /* Give the close-up of Matthew and the angel its own framing. */
 .shadow-artwork--matthew-angel {
     --artwork-x: 16433;
@@ -189,7 +188,6 @@
     --image-top: -67.12%;
 }
 
-/* Image frame, crop and caption position for matthew. */
 /* Reserve a portrait frame for the complete archival photograph. */
 .shadow-artwork--matthew {
     --artwork-x: 17573;
@@ -206,6 +204,7 @@
 
 /* Leave additional room for the longest caption on narrow screens. */
 @media (max-width: 360px) {
+    /* Give the Shadow chapter more height on the narrowest screens. */
     #shadow .chapter-track {
         min-height: calc(90svh + 48px);
     }

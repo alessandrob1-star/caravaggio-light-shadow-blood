@@ -9,6 +9,7 @@
     scrollbar-color: #b89049 #000;
 }
 
+/* Show an inset gold outline when the Guest Book page receives keyboard focus. */
 .guestbook-panel-scroll:focus-visible {
     outline: 2px solid #e8c787;
     outline-offset: -4px;
@@ -49,6 +50,7 @@
     line-height: 1.6;
 }
 
+/* Centre the Guest Book heading and scale it with the window. */
 .guestbook-page-content h2 {
     margin: 0 0 0.6em;
     font-size: clamp(32px, 4vw, 52px);
@@ -57,11 +59,13 @@
     text-align: center;
 }
 
+/* Centre the introduction above the form. */
 .guestbook-introduction {
     margin: 0 0 1.2em;
     text-align: center;
 }
 
+/* Separate the form from the list of signatures with a gold rule. */
 .guestbook-form {
     margin: 0 0 1.2em;
     padding-bottom: 1.1em;
@@ -76,10 +80,12 @@
     gap: 12px 18px;
 }
 
+/* Make the field labels stand out from the page text. */
 .guestbook-fields label {
     font-weight: 600;
 }
 
+/* Give the name fields a 48 pixel high target with a visible border. */
 .guestbook-fields input {
     width: 100%;
     min-height: 48px;
@@ -97,6 +103,7 @@
     outline-offset: 3px;
 }
 
+/* Style the sign button as a dark 48 pixel target that follows the page font. */
 .guestbook-form button {
     min-width: 48px;
     min-height: 48px;
@@ -120,6 +127,7 @@
     font-size: 0.9em;
 }
 
+/* Remove the default list spacing and bullets from the signatures. */
 .guestbook-entries {
     margin: 0;
     padding: 0;
@@ -155,6 +163,7 @@
     transition: transform 2.4s cubic-bezier(0.58, 0.02, 0.24, 1);
 }
 
+/* Fit the cover image inside the cover without cropping it. */
 .guestbook-cover img {
     display: block;
     width: 100%;
@@ -162,6 +171,7 @@
     object-fit: contain;
 }
 
+/* Turn the cover open like the front of a book. */
 .guestbook-cover.is-open {
     transform: rotateY(-155deg);
 }

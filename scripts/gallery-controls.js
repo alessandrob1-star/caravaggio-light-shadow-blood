@@ -149,6 +149,7 @@ document.querySelectorAll(".chapter").forEach(function (chapter) {
     // Keep the title button's name and language aligned with the heading.
     const titleButton = buttons[items.indexOf(title.closest(".chapter-title-panel"))];
 
+    // Name the title dot after the translated chapter heading, in the heading's language.
     function updateTitleButton() {
         titleButton.setAttribute("aria-label", title.textContent);
         titleButton.lang = title.lang || document.documentElement.lang;

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 
+# Write the notebook cells tagged for Lambda into one standalone Python module.
 def export_notebook(notebook_path: Path, output_path: Path) -> None:
     notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
     # Export only the code cells explicitly marked for Lambda deployment, in notebook order.
@@ -23,6 +24,7 @@ def export_notebook(notebook_path: Path, output_path: Path) -> None:
     )
 
 
+# Read the notebook and output paths from the command line and run the export.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Export Lambda runtime code from the guestbook notebook.")
     parser.add_argument("notebook", type=Path)

@@ -8,6 +8,7 @@
     scrollbar-width: none;
 }
 
+/* Hide the gallery scrollbar in WebKit browsers as well. */
 .has-gallery-controls .chapter-scroll::-webkit-scrollbar {
     display: none;
 }
@@ -42,6 +43,7 @@
 
 /* Allow complete artworks to move upward on laptops. */
 @media (min-width: 900px) and (min-height: 520px) and (max-height: 800px) {
+    /* Raise the dot bar when complete artworks would otherwise touch it. */
     .gallery-pagination {
         --lift-complete-artworks: 1;
     }
@@ -50,11 +52,13 @@
 /* Keep full-height controls inside a slimmer dot bar. */
 @media (min-width: 900px) and (min-height: 520px) and (max-height: 800px),
     (max-width: 800px), (max-height: 560px) {
+    /* Inset the dark bar slightly and let its pseudo-element draw it. */
     .gallery-pagination {
         --dot-bar-inset: 6px;
         background: transparent;
     }
 
+    /* Draw the dark rounded bar behind the dots. */
     .gallery-pagination::before {
         content: "";
         position: absolute;
@@ -65,6 +69,7 @@
         pointer-events: none;
     }
 
+    /* Keep the focus outline inside the dot button. */
     .gallery-pagination .gallery-dot:focus-visible {
         outline-offset: -7px;
     }
@@ -98,6 +103,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     height: 1px;
 }
 
+/* Show a visible outline when the slim scrollbar receives keyboard focus. */
 .gallery-scrollbar:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 1px;
@@ -117,6 +123,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     cursor: pointer;
 }
 
+/* Draw each gallery dot as a small grey circle. */
 .gallery-dot::before {
     content: "";
     width: 8px;
@@ -146,26 +153,31 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
 
 /* Shrink the bar and its markers with the other gallery details. */
 @media (max-width: 800px), (max-height: 560px) {
+    /* Use a slightly deeper inset and narrower bar on smaller windows. */
     .gallery-pagination {
         --dot-bar-inset: 9px;
         max-width: calc(100% - 48px);
         padding-inline: 6px;
     }
 
+    /* Keep the focus outline inside the smaller dot buttons. */
     .gallery-pagination .gallery-dot:focus-visible {
         outline-offset: -10px;
     }
 
+    /* Scale the dot buttons with the window width on smaller windows. */
     .gallery-dot {
         flex-basis: clamp(28px, 6vw, 36px);
         width: clamp(28px, 6vw, 36px);
     }
 
+    /* Use smaller dots on smaller windows. */
     .gallery-dot::before {
         width: 6px;
         height: 6px;
     }
 
+    /* Show the current item as a shorter pill on smaller windows. */
     .gallery-dot[aria-current="true"]::before {
         width: 20px;
     }
@@ -200,6 +212,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     --navigation-unit: min(calc(100vw / 1920), calc(100svh / 900));
 }
 
+/* Draw the dot bar directly on the container, sized with the navigation unit. */
 .gallery-pagination {
     --dot-bar-inset: 0px;
     padding: 0 calc(8 * var(--navigation-unit));
@@ -207,25 +220,30 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     background: #222222;
 }
 
+/* Remove the separate background layer, which the container now provides. */
 .gallery-pagination::before {
     display: none;
 }
 
+/* Size each dot button with the navigation unit. */
 .gallery-dot {
     flex-basis: calc(44 * var(--navigation-unit));
     width: calc(44 * var(--navigation-unit));
     height: calc(44 * var(--navigation-unit));
 }
 
+/* Size each dot with the navigation unit. */
 .gallery-dot::before {
     width: calc(8 * var(--navigation-unit));
     height: calc(8 * var(--navigation-unit));
 }
 
+/* Show the current item as a pill sized with the navigation unit. */
 .gallery-dot[aria-current="true"]::before {
     width: calc(30 * var(--navigation-unit));
 }
 
+/* Scale the focus outline with the navigation unit and keep it inside the button. */
 .gallery-pagination .gallery-dot:focus-visible {
     outline-width: calc(2 * var(--navigation-unit));
     outline-offset: calc(-4 * var(--navigation-unit));
@@ -238,6 +256,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     background: transparent;
 }
 
+/* Restore the background layer so the bar keeps its rounded shape. */
 .gallery-pagination::before {
     content: "";
     position: absolute;
@@ -249,13 +268,16 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
     pointer-events: none;
 }
 
+/* Keep each dot button at least 44 x 44 pixels. */
 .gallery-dot {
     flex-basis: max(44px, calc(44 * var(--navigation-unit)));
     width: max(44px, calc(44 * var(--navigation-unit)));
     height: max(44px, calc(44 * var(--navigation-unit)));
 }
 
+/* Use a fixed focus outline on smaller windows. */
 @media (max-width: 800px) {
+    /* Keep a 2 pixel outline just inside each dot button. */
     .gallery-pagination .gallery-dot:focus-visible {
         outline-width: 2px;
         outline-offset: -2px;
@@ -264,20 +286,24 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
 
 /* Show standalone markers on narrow phones. */
 @media (max-width: 400px) {
+    /* Remove the dark bar on very narrow screens and draw the dots in the chapter text colour. */
     .gallery-pagination {
         max-width: calc(100% - 16px);
         padding-inline: 0;
         color: #222222;
     }
 
+    /* Use light dots on the dark Shadow background. */
     #shadow .gallery-pagination {
         color: #f0e9dd;
     }
 
+    /* Hide the background layer of the bar on very narrow screens. */
     .gallery-pagination::before {
         display: none;
     }
 
+    /* Keep narrow dot buttons so every item fits across the screen. */
     .gallery-dot {
         flex-basis: 24px;
         width: 24px;
@@ -290,6 +316,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
         background: currentColor;
     }
 
+    /* Mark the current item with an outlined circle on very narrow screens. */
     .gallery-dot[aria-current="true"]::before {
         width: 12px;
         height: 12px;
@@ -298,6 +325,7 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
         background: transparent;
     }
 
+    /* Draw the focus outline in the chapter text colour. */
     .gallery-dot:focus-visible {
         outline-color: currentColor;
     }
@@ -305,21 +333,25 @@ html[data-active-section="blood"] #blood.use-native-scrollbar > .gallery-scrollb
 
 /* Keep gallery navigation visible in system contrast themes. */
 @media (forced-colors: active) {
+    /* Outline the dot bar with system colours in Windows contrast themes. */
     .gallery-pagination {
         border: 1px solid ButtonText;
         background: Canvas;
     }
 
+    /* Use the system background behind the dots in Windows contrast themes. */
     .gallery-pagination::before {
         background: Canvas;
     }
 
+    /* Draw the dots in the system button colour in Windows contrast themes. */
     .gallery-dot::before {
         forced-color-adjust: none;
         background: ButtonText;
         border: 1px solid ButtonText;
     }
 
+    /* Mark the current item with the system highlight colour. */
     .gallery-dot[aria-current="true"]::before {
         background: Highlight;
         border-color: Highlight;

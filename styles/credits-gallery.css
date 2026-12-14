@@ -20,6 +20,7 @@ main #credits {
 .credits-horizontal-scroll::-webkit-scrollbar { display: none; }
 .credits-horizontal-track { display: flex; height: 100%; }
 
+/* Make each information panel fill the track and snap into place one at a time. */
 main #credits .information-panel {
     display: block;
     flex: 0 0 100%;
@@ -31,6 +32,7 @@ main #credits .information-panel {
     scroll-snap-stop: always;
 }
 
+/* Let each panel scroll vertically inside its own area with a slim gold scrollbar. */
 .information-panel-scroll {
     display: flex;
     flex-direction: column;
@@ -49,6 +51,7 @@ main #credits .information-panel {
     outline-offset: -4px;
 }
 
+/* Set a readable column, typeface and scalable text size for the Accessibility document. */
 .accessibility-content {
     width: 100%;
     max-width: 60ch;
@@ -59,6 +62,7 @@ main #credits .information-panel {
     overflow-wrap: anywhere;
 }
 
+/* Centre the Accessibility heading and scale it with the window. */
 .accessibility-content h2 {
     margin: 0 0 clamp(32px, 4vw, 64px);
     font-size: clamp(30px, 4.5vw, 72px);
@@ -92,6 +96,7 @@ main #credits .information-panel {
 @media (max-width: 600px) {
     .accessibility-content table, .accessibility-content tbody,
     .accessibility-content tr, .accessibility-content td { display: block; width: 100%; }
+    /* Hide the table header visually while keeping it available to screen readers. */
     .accessibility-content thead {
         position: absolute;
         width: 1px;
@@ -111,6 +116,7 @@ main #credits .information-panel {
     max-width: 38ch;
 }
 
+/* Place the side arrow at the left edge of the Accessibility panel, vertically centred. */
 .information-arrow {
     --information-arrow-length: clamp(76px, min(17vw, 18svh), 162px);
     --information-arrow-face: clamp(22px, 4.32svh, 38.88px);
@@ -143,6 +149,7 @@ main #credits .information-panel {
     z-index: -1;
 }
 
+/* Centre the arrow graphic and turn it to point sideways. */
 .information-arrow svg {
     position: absolute;
     top: 50%;
@@ -158,10 +165,12 @@ main #credits .information-panel {
 .information-arrow:hover, .information-arrow:focus-visible { color: #fff; }
 .information-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
+/* Use the shortest arrow in very short windows. */
 @media (max-height: 400px) {
     .information-arrow { --information-arrow-length: 76px; }
 }
 
+/* Keep the side arrow visible with system colours in Windows contrast themes. */
 @media (forced-colors: active) {
     .information-arrow { color: LinkText; }
     .information-arrow::before { border: 1px solid ButtonText; background: Canvas; }
@@ -177,6 +186,7 @@ main #credits.has-information-pagination .credits-horizontal-scroll {
     height: calc(100% - 44px);
 }
 
+/* Place the information dots at the bottom of the panels in light text. */
 .information-pagination.gallery-pagination {
     bottom: 0;
     color: #e8e2d5;
@@ -203,6 +213,7 @@ main #credits.has-information-pagination .credits-horizontal-scroll {
     user-select: none;
 }
 
+/* Show the grabbing cursor on every element while the panels are dragged. */
 .credits-horizontal-scroll.is-information-dragging * {
     cursor: grabbing;
 }

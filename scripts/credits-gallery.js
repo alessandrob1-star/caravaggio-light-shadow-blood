@@ -122,6 +122,7 @@
     }
     window.addEventListener("scroll", syncVerticalEntry, { passive: true });
 
+    // Match the Credits panel language and refresh the arrow labels.
     function updateLabels() {
         panels[1].lang = document.getElementById("credits").lang;
         sync();

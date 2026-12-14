@@ -54,6 +54,7 @@ galleries.forEach(function (gallery) {
 // Leave the start of the Light chapter visible below the opening area.
 const openingHeader = document.querySelector(".site-header");
 
+// Store the header height so the opening video can fill the rest of the screen.
 function updateOpeningHeight() {
     document.documentElement.style.setProperty(
         "--opening-header-height",
@@ -70,6 +71,7 @@ let activeChapter = null;
 let previousScrollY = window.scrollY;
 let sectionFramePending = false;
 
+// Work out which section occupies the vertical centre of the screen.
 function updateActiveChapter() {
     // Treat the top of the page as Home even on shorter opening layouts.
     if (window.scrollY === 0) {
