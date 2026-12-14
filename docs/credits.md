@@ -67,6 +67,6 @@ The DATALAND reference screenshots document these design inspirations; they are 
 
 ## Screenshot provenance
 
-The README includes the current website’s Medusa helper-button image alongside earlier Assessment 1 Figma captures, a canvas overview and design references from Apple and DATALAND. Interface text retains the languages visible in the original images.
+The README includes screenshots of the current website alongside earlier Assessment 1 Figma captures, a canvas overview and design references from Apple and DATALAND. Interface text retains the languages visible in the original images.
 
 Earlier exports from the project’s Figma nodes are also retained in the screenshot directory. Those gallery exports were cropped from their horizontal tracks to show viewport-sized compositions. No artwork, interface text or interaction was invented for these captures.
