@@ -2,7 +2,7 @@
 
 ## Project contribution
 
-Conceived, designed and developed in 2026 by Alessandro Benevelli for COMP-2002 Web Development, taught by Dr. Filip Biały, as part of the Bachelor of Science (Honours) in Computer Science at Open Institute of Technology (OPIT).
+Conceived, designed and developed in 2026 by Alessandro Benevelli for COMP-2002 Web Development, taught by Dr Filip Biały, as part of the Bachelor of Science (Honours) in Computer Science at Open Institute of Technology (OPIT).
 
 Project work includes the concept, visual design, selection of painting details, original Italian anecdotes and explanations, video montage editing, and website implementation in HTML, CSS and JavaScript. This non-commercial university project was created for educational purposes and as a tribute to the art of Caravaggio.
 

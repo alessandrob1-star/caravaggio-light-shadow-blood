@@ -37,7 +37,7 @@ The completed feedback forms for the four usability tests are in this folder.
 - Use a back arrow in artwork explanation dialogs in place of the ×. Fixed on December 12, 2026 in [#126](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/126).
 - After leaving Credits or Accessibility, the panel stays partly scrolled and its text remains visible below Blood. Fixed on December 12, 2026 in [#125](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/125).
 
-## Dr Filip Michal Biały · December 8, 2026
+## Dr Filip Biały · December 8, 2026
 
 - Feedback on HTML validation and accessibility. Several `div` elements carry `aria-label` or `aria-labelledby` without a suitable role. Some controls lack an accessible name. Fixed on December 9, 2026 in [#118](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/118).
 - Feedback on media loading. Check that every image and the introductory video load reliably, with appropriate fallbacks for slow or missing files. Addressed on December 9, 11 and 14, 2026 in [#119](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/119), [#121](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/121), [#132](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/132), [#133](https://github.com/alessandrob1-star/caravaggio-light-shadow-blood/pull/133): lighter images, deferred image loading and an optional light version of the introductory video.
