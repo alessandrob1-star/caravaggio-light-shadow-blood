@@ -5,7 +5,7 @@
 
 **An immersive journey through Caravaggio’s paintings, life and contradictions.**
 
-[**Open the website**](https://dgn3qdx78alyc.cloudfront.net/) · [**Open the Assessment 1 Figma prototype**](https://www.figma.com/proto/gVNoq7JkoidWp73WNVsCdA/CARAVAGGIO-%E2%80%94-LIGHT---SHADOW---BLOOD-project?node-id=2251-2&p=f&t=mBbglGlgnijfBiDA-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2251%3A2) · [Design & interaction notes](docs/prototype-notes.md) · [Project roadmap](docs/work-plan-2026-2027.md)
+[**Open the website**](https://dgn3qdx78alyc.cloudfront.net/) · [**Open the Assessment 1 Figma prototype**](https://www.figma.com/proto/gVNoq7JkoidWp73WNVsCdA/CARAVAGGIO-%E2%80%94-LIGHT---SHADOW---BLOOD-project?node-id=2251-2&p=f&t=mBbglGlgnijfBiDA-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2251%3A2) · [Design & interaction notes](docs/prototype-notes.md)
 
 **Assessment 3 in progress · COMP-2002 Web Development · OPIT**
 
@@ -196,8 +196,6 @@ The project spans all three course assessments.
 | **Assessment 2** | Working web development project | 1 December 2026 |
 | **Assessment 3** | Complete web development project | 5 January 2027 |
 
-[Full work plan](docs/work-plan-2026-2027.md)
-
 ## Website implementation
 
 Implemented in HTML, CSS and JavaScript. Hosted on Amazon S3 through CloudFront with HTTPS.
@@ -227,7 +225,7 @@ With the Windows Aquatic contrast theme, the Medusa emblems and the play control
 | --- | --- |
 | [![Guest Book in the Windows Aquatic contrast theme, with cyan section arrows, white form borders and dated signatures](assets/screenshots/contrast-theme-aquatic-guestbook.png)](assets/screenshots/contrast-theme-aquatic-guestbook.png) | [![Goliath detail in the Windows Aquatic contrast theme, with a white Medusa emblem above the French anecdote and cyan gallery controls](assets/screenshots/contrast-theme-aquatic-shadow-goliath.png)](assets/screenshots/contrast-theme-aquatic-shadow-goliath.png) |
 
-[Detailed behaviour and prototype limitations](docs/prototype-notes.md#9-figma-behaviour-versus-planned-website-behaviour) · [Full work plan](docs/work-plan-2026-2027.md)
+[Detailed behaviour and prototype limitations](docs/prototype-notes.md#9-figma-behaviour-versus-planned-website-behaviour)
 
 ## Guest Book
 
@@ -256,7 +254,6 @@ The Python **Policy Agent** normalises names to Unicode NFC and requires 1 to 14
 | --- | --- |
 | [Assessment 1 - submitted report](docs/Alessandro_Benevelli_COMP-2002_Assessment_1.pdf) | Submitted prototype report, preserved in its original form with the university APA-format cover |
 | [Prototype notes](docs/prototype-notes.md) | Navigation, helpers, language selection, verification and Figma limitations |
-| [Work plan](docs/work-plan-2026-2027.md) | Development phases from October 2026 to January 2027 |
 | [Translation archive](docs/translations/caravaggio-anecdotes-and-helpers-8-languages.txt) | Italian anecdotes and helpers alongside all seven translations |
 | [Credits](docs/credits.md) | Project contribution, visual references and media sources |
 | [Screenshots](assets/screenshots) | Assessment 1 prototype captures, website examples and design references |
