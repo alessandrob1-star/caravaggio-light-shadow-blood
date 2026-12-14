@@ -1,7 +1,7 @@
 # WHATWG HTML Living Standard and W3C WCAG 2.2 Accessibility
 
-**Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 2**  
-**Review date · 28 November 2026**
+**Caravaggio - Light, Shadow, Blood · COMP-2002 · Assessment 3**  
+**Last updated · 14 December 2026**
 
 ## Implementation and checks
 
@@ -28,7 +28,7 @@ The deployed HTML and JavaScript were also checked in Chrome. Enter moved focus 
 | WCAG 2.2 criterion | Verified implementation and result |
 | --- | --- |
 | [1.4.6 Contrast (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) | Blood text and explanations use `#781012` on `#d8cdbb`, giving 7.106:1 contrast. The selected language uses `#e8c787` on its dark background, giving approximately 7.46:1 in all eight languages. Both exceed 7:1 for normal text. |
-| [2.5.5 Target Size (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) | Gallery dot buttons have targets of at least 44 × 44 CSS pixels at the tested widths of 320, 800, 900, 1024, 1280 and 1920 CSS pixels. The compact language selector has a 60 × 44 target and the larger selector an 88 × 48 target. The visible flag remains compact. Main chapter links have targets of at least 44 × 44 CSS pixels, checked in all eight languages at widths of 320, 390, 900 and 1280 CSS pixels. Section arrows have targets of at least 44 × 44 CSS pixels, checked at widths of 320, 390, 800 and 1280 CSS pixels. |
+| [2.5.5 Target Size (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) | Gallery dot buttons have targets of at least 44 × 44 CSS pixels at the tested widths of 800, 900, 1024, 1280 and 1920 CSS pixels. At widths of 400 CSS pixels or less, the dot buttons measure 24 × 44 CSS pixels so that every item fits across the screen, meeting [2.5.8 Target Size (Minimum), AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html). The compact language selector has a 60 × 44 target and the larger selector an 88 × 48 target. The visible flag remains compact. Main chapter links have targets of at least 44 × 44 CSS pixels, checked in all eight languages at widths of 320, 390, 900 and 1280 CSS pixels. Section arrows have targets of at least 44 × 44 CSS pixels, checked at widths of 320, 390, 800 and 1280 CSS pixels. |
 
 **Explanation text.** The text column is centred with a maximum width of 60ch, or 32em for Chinese and Japanese, and line height 1.5. All 160 explanations were checked on AWS at 1920 × 1080 CSS pixels. The maximum measured line length was 72 characters for the European languages and 39 for Chinese and Japanese.
 
