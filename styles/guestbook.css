@@ -45,7 +45,7 @@
     margin-inline: auto;
     padding: clamp(24px, 5vw, 60px);
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(19px, 1.6vw, 25px);
+    font-size: calc(clamp(19px, 1.6vw, 25px) * var(--text-scale, 1));
     line-height: 1.6;
 }
 

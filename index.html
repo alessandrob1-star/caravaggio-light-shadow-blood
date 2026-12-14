@@ -44,6 +44,9 @@
     <script type="module" src="scripts/languages.js?v=20261207-video-description"></script>
     <!-- Load the helper controls and their content reader as JavaScript modules. -->
     <script type="module" src="scripts/helpers.js?v=20261212-back-arrow"></script>
+    <!-- Apply and remember the visitor's text size, contrast and navigation choices. -->
+    <link rel="stylesheet" href="styles/accessibility-settings.css?v=20261214-settings">
+    <script type="module" src="scripts/accessibility-settings.js?v=20261214-settings"></script>
 </head>
 <body>
     <!-- Skip link to the main content. -->
@@ -51,6 +54,19 @@
 
     <!-- Opening title, painter's name and chapter navigation. -->
     <header id="home" class="site-header">
+        <!-- Open the accessibility settings dialog beside the language selector. -->
+        <button
+            id="settings-toggle"
+            class="settings-toggle"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="accessibility-settings"
+            aria-label="Accessibility settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="4.5" r="2.2"></circle>
+                <path d="M4.5 8.5 12 10l7.5-1.5M12 10v4.5m0 0L8.5 21.5m3.5-7 3.5 7"></path>
+            </svg>
+        </button>
         <!-- Choose the language used for anecdotes and helper explanations. -->
         <div class="language-selector">
 
@@ -1312,6 +1328,70 @@
                     aria-label="Explanation text"
                     aria-live="polite"></div>
             </div>
+        </div>
+    </dialog>
+
+    <!-- Let visitors adjust text size, contrast and gallery navigation. -->
+    <dialog
+        id="accessibility-settings"
+        class="settings-dialog"
+        aria-labelledby="settings-title"
+        aria-describedby="settings-intro"
+        closedby="any"
+        lang="en">
+        <div class="settings-panel">
+            <div class="settings-heading">
+                <h2 id="settings-title" data-settings-text="title">Accessibility settings</h2>
+                <button class="settings-close" type="button" aria-label="Close accessibility settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"></path>
+                    </svg>
+                </button>
+            </div>
+            <p id="settings-intro" class="settings-intro" data-settings-text="intro">Changes apply immediately and are remembered in this browser.</p>
+
+            <!-- Each change applies at once, so the form has no submit button. -->
+            <form class="settings-form">
+                <fieldset>
+                    <legend data-settings-text="textSize">Text size</legend>
+                    <label>
+                        <input type="radio" name="textSize" value="standard" checked>
+                        <span data-settings-text="textStandard">Standard</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="textSize" value="large">
+                        <span data-settings-text="textLarge">Large</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="textSize" value="extra-large">
+                        <span data-settings-text="textExtraLarge">Extra large</span>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend data-settings-text="contrast">Contrast</legend>
+                    <label>
+                        <input type="radio" name="contrast" value="standard" checked>
+                        <span data-settings-text="contrastStandard">Standard</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="contrast" value="high">
+                        <span data-settings-text="contrastHigh">High</span>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend data-settings-text="navigation">Gallery navigation</legend>
+                    <label>
+                        <input type="checkbox" name="navigation" aria-describedby="settings-navigation-hint" checked>
+                        <span data-settings-text="showNavigation">Show gallery dots and section arrows</span>
+                    </label>
+                    <p id="settings-navigation-hint" class="settings-hint" data-settings-text="navigationHint">Without them, galleries still move by dragging, swiping or with the arrow keys, and the page still scrolls between sections.</p>
+                </fieldset>
+
+                <button class="settings-reset" type="button" data-settings-text="reset">Restore default settings</button>
+                <p id="settings-status" class="settings-status" role="status"></p>
+            </form>
         </div>
     </dialog>
 

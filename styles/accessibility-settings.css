@@ -1,0 +1,298 @@
+/* Scale the reading text that uses var(--text-scale) in its font size. */
+:root {
+    --text-scale: 1;
+}
+
+/* Enlarge the reading text by a quarter. */
+:root[data-text-size="large"] {
+    --text-scale: 1.25;
+}
+
+/* Enlarge the reading text by half. */
+:root[data-text-size="extra-large"] {
+    --text-scale: 1.5;
+}
+
+/* Place the settings button to the left of the language selector, with the same frame. */
+.settings-toggle {
+    position: absolute;
+    top: 9px;
+    right: calc(6px + 88px + 8px);
+    /* Stay above the wider, transparent language selector box. */
+    z-index: 11;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #a37a3d;
+    border-radius: 6px;
+    background: #000000;
+    color: #a37a3d;
+    cursor: pointer;
+}
+
+/* Draw the accessibility figure with the button's gold line colour. */
+.settings-toggle svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Fill the head of the figure instead of outlining it. */
+.settings-toggle circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Lighten the gold on pointer hover, as on the chapter links. */
+.settings-toggle:hover {
+    color: #e8c787;
+}
+
+/* Show a clear keyboard focus indicator on every control of the panel. */
+.settings-toggle:focus-visible,
+.settings-close:focus-visible,
+.settings-reset:focus-visible,
+.settings-form label:has(input:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Prevent the page behind the dialog from scrolling. */
+body.settings-open {
+    overflow: hidden;
+}
+
+/* Centre a dark panel framed in gold, scrolling inside when the window is short. */
+.settings-dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #a37a3d;
+    border-radius: 6px;
+    background: #111111;
+    color: #f3ead9;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    overscroll-behavior: contain;
+}
+
+/* Dim the page behind the dialog while keeping it recognisable. */
+.settings-dialog::backdrop {
+    background: rgb(0 0 0 / 75%);
+}
+
+/* Keep the padding inside the panel so backdrop clicks are the only clicks on the dialog itself. */
+.settings-panel {
+    padding: 20px clamp(20px, 4vw, 32px) 24px;
+    font-size: calc(20px * var(--text-scale, 1));
+    line-height: 1.4;
+}
+
+/* Align the title and the back arrow on one line. */
+.settings-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Size the title relative to the panel text so it follows the text size setting. */
+.settings-heading h2 {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+/* Reuse the back arrow of the artwork explanation dialogs. */
+.settings-close {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #e8c787;
+    cursor: pointer;
+}
+
+/* Draw the back arrow with rounded line ends. */
+.settings-close svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Lighten the back arrow on pointer hover. */
+.settings-close:hover {
+    color: #fff0c9;
+}
+
+/* Separate the introduction from the first group of choices. */
+.settings-intro {
+    margin: 8px 0 20px;
+    color: #d9cfbd;
+}
+
+/* Frame each group of related choices with a thin gold border. */
+.settings-form fieldset {
+    margin: 0 0 20px;
+    padding: 8px 16px 12px;
+    border: 1px solid #6f5a3a;
+    border-radius: 6px;
+}
+
+/* Show each group name in gold, inside the top border. */
+.settings-form legend {
+    padding: 0 6px;
+    color: #e8c787;
+    letter-spacing: 0.04em;
+}
+
+/* Give every choice a target of at least 44 pixels in height. */
+.settings-form label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Enlarge the native radio buttons and check box and colour them gold. */
+.settings-form input {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: #c89b4f;
+    cursor: pointer;
+}
+
+/* Show the explanation below the check box in smaller, softer text. */
+.settings-hint {
+    margin: 4px 0 0;
+    color: #d9cfbd;
+    font-size: 0.85em;
+}
+
+/* Match the reset button to the gold framed controls of the site. */
+.settings-reset {
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 1px solid #a37a3d;
+    border-radius: 6px;
+    background: transparent;
+    color: #e8c787;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Tint the reset button on pointer hover. */
+.settings-reset:hover {
+    background: rgb(163 122 61 / 20%);
+}
+
+/* Reserve space for the reset confirmation so the panel does not jump. */
+.settings-status {
+    min-height: 1.4em;
+    margin: 12px 0 0;
+}
+
+/* Raise contrast by removing textures and mid tones from the page colours. */
+:root[data-contrast="high"] body,
+:root[data-contrast="high"] #light,
+:root[data-contrast="high"] .preface-section,
+:root[data-contrast="high"] .helper-dialog,
+:root[data-contrast="high"] .helper-dialog::backdrop {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Remove the green marble texture behind the preface. */
+:root[data-contrast="high"] .preface-section {
+    background-image: none;
+}
+
+/* Use pure black for the dark sections and the header. */
+:root[data-contrast="high"] #shadow,
+:root[data-contrast="high"] .helper-dialog[data-section="shadow"],
+:root[data-contrast="high"] .helper-dialog[data-section="shadow"]::backdrop,
+:root[data-contrast="high"] main .credits-section,
+:root[data-contrast="high"] .site-header {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* Keep the Blood section red, darker, on pure white. */
+:root[data-contrast="high"] #blood,
+:root[data-contrast="high"] .helper-dialog[data-section="blood"],
+:root[data-contrast="high"] .helper-dialog[data-section="blood"]::backdrop {
+    background: #ffffff;
+    color: #5c0000;
+}
+
+/* Replace the animated gold texture of the opening lettering with plain white. */
+:root[data-contrast="high"] :is(.site-title, .painter-name, .chapter-navigation a) {
+    animation: none;
+    background: none;
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+}
+
+/* Turn the grey section and information arrows white. */
+:root[data-contrast="high"] :is(.section-arrow, .information-arrow) {
+    color: #ffffff;
+}
+
+/* Use pure black and white in the settings panel itself. */
+:root[data-contrast="high"] .settings-dialog {
+    border-color: #ffffff;
+    background: #000000;
+    color: #ffffff;
+}
+
+/* Replace the softer secondary text colour with white. */
+:root[data-contrast="high"] :is(.settings-intro, .settings-hint) {
+    color: #ffffff;
+}
+
+/* Replace the gold group borders with white. */
+:root[data-contrast="high"] .settings-form fieldset {
+    border-color: #ffffff;
+}
+
+/* Hide the gallery dot bars and section arrows on request, also from keyboard focus. */
+:root[data-navigation="hidden"] :is(.gallery-pagination, .section-arrow) {
+    visibility: hidden;
+}
+
+/* Use system colours when the operating system enforces its own contrast theme. */
+@media (forced-colors: active) {
+    /* Outline the panel, its groups and its buttons with the system text colour. */
+    .settings-toggle,
+    .settings-dialog,
+    .settings-reset,
+    .settings-form fieldset {
+        border-color: CanvasText;
+    }
+
+    /* Draw the icons with the system button text colour. */
+    .settings-toggle,
+    .settings-close {
+        color: ButtonText;
+    }
+}
