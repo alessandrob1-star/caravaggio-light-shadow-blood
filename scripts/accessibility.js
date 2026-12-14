@@ -49,7 +49,7 @@ async function updateDocumentLanguage() {
     try {
         if (!archiveRequest) {
             // Validate every language before caching the archive. Clear failures to allow retry.
-            archiveRequest = fetch("data/whatwg-accessibility-translations.json?v=20261128-4")
+            archiveRequest = fetch("data/whatwg-accessibility-translations.json?v=20261214-settings")
                 .then((response) => {
                     if (!response.ok) throw new Error("The document translations could not be loaded.");
                     return response.json();
