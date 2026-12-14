@@ -270,7 +270,7 @@ Italian anecdotes and explanations were written for the project. The website use
 | **Degree** | Bachelor of Science (Honours) in Computer Science |
 | **Course** | COMP-2002 - Web Development, Fall 2026 |
 | **Professor** | Dr Filip Biały |
-| **Current deliverable** | Assessment 3 - Complete web development project (in progress) |
+| **Current deliverable** | Assessment 3 - Complete web development project, submitted on 14 December 2026 |
 
 The project spans all three course assessments.
 
