@@ -295,6 +295,7 @@
         </section>
 
         <!-- Artwork detail IDs connect the gallery items to translated captions and descriptions. -->
+        <!-- Gallery and Guest Book images use loading="lazy": the browser downloads each image only when it approaches the visible area, which keeps the first page load light on slow connections. -->
         <!-- Chapter sections. -->
         <!-- Light chapter and its horizontally scrollable gallery. -->
         <section
@@ -314,7 +315,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork light-artwork--medusa" id="medusa" data-gallery-label="Medusa">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/medusa.jpg"
                                 alt="Medusa’s severed head is shown on a round shield. Her face is twisted in pain, with wide eyes, a furrowed brow and an open mouth. Snakes coil around her face, and blood streams from her neck."
                                 decoding="async">
@@ -329,7 +330,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork light-artwork--medusa-eyes" id="medusa-eyes" data-gallery-label="Detail of Medusa’s eyes">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/medusa-detail-source.jpg"
                                 alt="Medusa’s eyes are wide open, staring straight at the viewer. Her brows draw together above her nose, forming a deep crease between her eyes in an expression of dismay and terror."
                                 decoding="async">
@@ -361,7 +362,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork light-artwork--basket-edge" id="basket-edge" data-gallery-label="The basket at the table edge">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/basket-of-fruit.jpg"
                                 alt="The wicker basket projects just beyond the edge of the table, casting a thin shadow on it. Bunches of white and black grapes and a few pears fill the basket. Dry leaves hang over its rim."
                                 decoding="async">
@@ -388,7 +389,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork light-artwork--fruit-light" id="fruit-light" data-gallery-label="The illuminated fruit">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/basket-of-fruit.jpg"
                                 alt="Light glints on the grapes, on the yellow and red skin of an apple, and on the skins of the pears and figs. Realistic details such as bruises and small blemishes are visible on the fruit. A large leaf with prominent veins spreads above it."
                                 decoding="async">
@@ -415,7 +416,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork light-artwork--empty-background" id="empty-background" data-gallery-label="The background behind the basket">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/basket-of-fruit.jpg"
                                 alt="A pale yellow background fills almost the entire frame. The edges of a few leaves are visible at the lower left. On the right, a slender branch crosses the empty space diagonally."
                                 decoding="async">
@@ -442,7 +443,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork light-artwork--basket" id="basket" data-gallery-label="Basket of Fruit">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/basket-of-fruit.jpg"
                                 alt="A wicker basket brimming with fruit projects just beyond the edge of a wooden surface. Among the bunches of white and black grapes are a red-blushed apple, pears and figs. Some leaves rise above the fruit, while others, dry and curled, hang down at the sides. The basket occupies the lower part of the painting, leaving a broad expanse of pale yellow above."
                                 decoding="async">
@@ -457,7 +458,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork light-artwork--emmaus-basket" id="emmaus-basket" data-gallery-label="The basket and its shadow">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/supper-at-emmaus.jpg"
                                 alt="A wicker basket filled with fruit projects beyond the edge of the table. Light falls on the grapes and the skins of the fruit. The basket’s shadow stretches to the right across the white tablecloth, tracing the shape of a fish."
                                 decoding="async">
@@ -483,7 +484,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork light-artwork--emmaus-christ" id="emmaus-christ" data-gallery-label="Christ’s face">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/supper-at-emmaus.jpg"
                                 alt="Christ’s eyes are lowered. Light falls on his forehead, nose and one cheek. A large rounded shadow stands out on the wall behind his head, suggesting a halo and a pair of folded angel wings."
                                 decoding="async">
@@ -509,7 +510,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork light-artwork--emmaus" id="emmaus" data-gallery-label="The Supper at Emmaus">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/light/supper-at-emmaus.jpg"
                                 alt="At the centre of the table, Christ lowers his gaze and extends his right hand to bless the bread. The two disciples recognise him. On the left, the disciple with his back to us grips the arms of his chair as if to rise. On the right, the other throws his arms wide. The innkeeper stands watching with his face in shadow. In the foreground, a basket of fruit projects over the edge of the table towards the viewer."
                                 decoding="async">
@@ -545,7 +546,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork shadow-artwork--ursula" id="ursula" data-gallery-label="The Martyrdom of Saint Ursula">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/martyrdom-of-saint-ursula.jpg"
                                 alt="On the right, Saint Ursula bows her head towards her chest, where an arrow has struck her. Her hands gather around the wound. On the left, an archer in armour still holds his bow. The light brings out Ursula’s face and the red of her cloak. Behind her, among the witnesses, Caravaggio’s face emerges from the darkness. He portrays himself with his face turned upwards and his mouth slightly open."
                                 decoding="async">
@@ -560,7 +561,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--ursula-detail" id="ursula-detail" data-gallery-label="The self-portrait behind Saint Ursula">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/martyrdom-of-saint-ursula.jpg"
                                 alt="Caravaggio portrays himself directly behind the martyr. His face emerges from the darkness, his gaze turned upwards and his mouth slightly open. His expression is so pained that it seems almost as though the arrow piercing Ursula has struck him too."
                                 decoding="async">
@@ -587,7 +588,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork shadow-artwork--taking-of-christ" id="taking-of-christ" data-gallery-label="The Taking of Christ">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/taking-of-christ.jpg"
                                 alt="Christ bows his head and clasps his hands while Judas embraces him and brings his face close to kiss him. From the right, a guard reaches out towards Christ. Light reflects off the black armour. At the far left, John draws back with one hand raised. On the opposite side, Caravaggio portrays himself among those present, leaning his face forward and holding a lantern above the guards."
                                 decoding="async">
@@ -602,7 +603,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--arrest-witness" id="arrest-witness" data-gallery-label="The man with the lantern">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/taking-of-christ.jpg"
                                 alt="On the right, Caravaggio portrays himself in profile, leaning forward to look past the guards. Above them, his hand lifts a lantern over the helmets. His forehead and nose, his raised hand and the reflections on the armour emerge from the darkness."
                                 decoding="async">
@@ -634,7 +635,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--goliath" id="goliath" data-gallery-label="Goliath’s face">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/david-and-goliath.jpg"
                                 alt="Caravaggio gave his own face to Goliath’s severed, bloodied head. The furrowed brow, half-closed eyes and open mouth with visible teeth give him a pained expression."
                                 decoding="async">
@@ -661,7 +662,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork shadow-artwork--david" id="david" data-gallery-label="David with the Head of Goliath">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/david-and-goliath.jpg"
                                 alt="David emerges from the darkness with one shoulder bare. In his right hand he holds a sword that cuts diagonally across the lower part of the painting. In his left he holds Goliath’s severed, bloodied head by the hair. Caravaggio gave Goliath his own face. David lowers his gaze towards the head with a melancholy expression."
                                 decoding="async">
@@ -676,7 +677,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--pilgrim-feet" id="pilgrim-feet" data-gallery-label="The pilgrim’s feet">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/madonna-of-loreto.jpg"
                                 alt="The pilgrim is barefoot and kneels on the ground. His legs and feet are dirty. The soles face the viewer, and the light brings out the dirt on his heels and in the creases of his skin."
                                 decoding="async">
@@ -703,7 +704,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--pilgrim-woman" id="pilgrim-woman" data-gallery-label="The praying pilgrim">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/madonna-of-loreto.jpg"
                                 alt="The pilgrim is seen in profile, looking upwards with her hands joined in prayer. She wears crumpled, worn clothes and a white headscarf with a small tear. The light brings out the wrinkles on her face and illuminates her fingers."
                                 decoding="async">
@@ -730,7 +731,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork shadow-artwork--madonna" id="madonna" data-gallery-label="Madonna of Loreto">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/madonna-of-loreto.jpg"
                                 alt="In a doorway, the Madonna holds the Child in her arms and bows her head towards two kneeling pilgrims. The Child leans towards them. In the foreground, the man prays with his hands joined and his bare, dirty feet facing the viewer. Behind him, the woman in a white headscarf looks up at the Madonna. The pilgrims’ walking staffs are visible beside them."
                                 decoding="async">
@@ -745,7 +746,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--virgin-detail" id="virgin-detail" data-gallery-label="Death of the Virgin - Mary’s body">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/death-of-the-virgin.jpg"
                                 alt="Mary lies barefoot with her eyes closed and her head resting on a cushion. One hand rests on her swollen belly beneath the red dress, while the other hangs over the edge of the cushion. The resemblance to a woman drowned in the Tiber and the realism of the body caused a scandal."
                                 decoding="async">
@@ -772,7 +773,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork shadow-artwork--virgin" id="virgin" data-gallery-label="Death of the Virgin">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/death-of-the-virgin.jpg"
                                 alt="A large red drape hangs above the scene. Below, Mary lies barefoot in a red dress, with one arm hanging limp. The apostles around her bow their heads, and some cover their faces. In the foreground, a seated woman bends forward with her face hidden in her hands. A copper basin lies at her feet."
                                 decoding="async">
@@ -787,7 +788,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--matthew-hand" id="matthew-hand" data-gallery-label="Saint Matthew’s hand">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/saint-matthew-and-the-angel.jpg"
                                 alt="In the black-and-white detail, Saint Matthew holds a pen over the open book. The angel places a hand on his and guides it as he writes. With his other hand, Matthew holds the page steady."
                                 decoding="async">
@@ -814,7 +815,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork shadow-artwork--matthew-angel" id="matthew-angel" data-gallery-label="The faces of Saint Matthew and the angel">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/saint-matthew-and-the-angel.jpg"
                                 alt="In the black-and-white detail, Saint Matthew bows his head and looks down, his eyes wide in disbelief. In a sensual pose, the curly-haired angel bends beside him, with lowered eyes and slightly parted lips."
                                 decoding="async">
@@ -841,7 +842,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork shadow-artwork--matthew" id="matthew" data-gallery-label="Saint Matthew and the Angel">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/shadow/saint-matthew-and-the-angel.jpg"
                                 alt="In the black-and-white photograph, Saint Matthew sits barefoot with his legs crossed and a large open book on his knees. The angel bends beside him, brings its face close to his and guides his hand as he writes. A large pale wing stands out against the dark background."
                                 decoding="async">
@@ -876,13 +877,13 @@
                 <div class="chapter-track">
                     <!-- Original decorative blood trace behind the artworks. -->
                     <div class="blood-trace" aria-hidden="true">
-                        <img src="assets/artworks/blood/blood-trace.svg" alt="">
+                        <img loading="lazy" src="assets/artworks/blood/blood-trace.svg" alt="">
                     </div>
 
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork blood-artwork--jerome" id="jerome" data-gallery-label="Saint Jerome Writing">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/saint-jerome.jpg"
                                 alt="Saint Jerome sits bare-chested, wrapped from the waist down in red cloth. He bends over the open book and writes with a pen. On the right side of the table are a skull and a candlestick. The light brings out the saint’s thin body and the red of the cloth."
                                 decoding="async">
@@ -897,7 +898,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork blood-artwork--wignacourt" id="wignacourt" data-gallery-label="Portrait of Alof de Wignacourt with His Page">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/alof-de-wignacourt.jpg"
                                 alt="Alof de Wignacourt stands at full length, looking to the right. He wears dark armour with gold decoration and holds a baton of command in front of him. To his right in the painting, a young page holds a helmet with a plume and looks out at the viewer."
                                 decoding="async">
@@ -912,7 +913,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork blood-artwork--jerome-detail" id="jerome-detail" data-gallery-label="Saint Jerome’s face">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/saint-jerome.jpg"
                                 alt="Saint Jerome bows his head and lowers his gaze. The light brings out the wrinkles on his forehead and his grey beard. His features bear a resemblance to Alof de Wignacourt, Grand Master of the Order of Malta."
                                 decoding="async">
@@ -939,7 +940,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork blood-artwork--wignacourt-detail" id="wignacourt-detail" data-gallery-label="Alof de Wignacourt’s face">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/alof-de-wignacourt.jpg"
                                 alt="Alof de Wignacourt’s face is turned slightly to the right. The light falls on his forehead and one cheek, bringing out his moustache and greying beard. Below, his white collar and the edge of his armour are visible."
                                 decoding="async">
@@ -971,7 +972,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork blood-artwork--holofernes" id="holofernes" data-gallery-label="Holofernes">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/judith-and-holofernes.jpg"
                                 alt="Holofernes throws his head back, his eyes wide and his mouth open in a scream. The blade cuts across his neck and blood gushes from the wound. Below, his hand grips the white sheet."
                                 decoding="async">
@@ -998,7 +999,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork blood-artwork--judith-detail" id="judith-detail" data-gallery-label="Judith’s face">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/judith-and-holofernes.jpg"
                                 alt="Judith looks down to the left, her brow furrowed and her lips slightly parted. Light falls on her face, bringing out the tension between her brows. Her hair is pinned up, and a pearl earring hangs from a dark bow. Caravaggio used Fillide Melandroni as the model for Judith’s face."
                                 decoding="async">
@@ -1025,7 +1026,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork blood-artwork--judith" id="judith" data-gallery-label="Judith Beheading Holofernes">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/judith-and-holofernes.jpg"
                                 alt="On the left, Holofernes arches his body on the bed, his mouth open in a scream. Judith grips him by the hair and cuts his neck with the sword, leaning back with her arms outstretched. Blood spurts onto the white sheet. Beside her, an elderly maid watches the scene, clutching a sack. A red drape hangs above the bed."
                                 decoding="async">
@@ -1040,7 +1041,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork blood-artwork--signature" id="signature" data-gallery-label="Caravaggio’s signature">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/signature.jpg"
                                 alt="The painted blood forms a pool on the floor. Along its edge are the red letters of Caravaggio’s signature. This is his only signed painting."
                                 decoding="async">
@@ -1067,7 +1068,7 @@
                     <!-- Artwork detail and its short anecdote. -->
                     <figure class="gallery-artwork blood-artwork--misericorde" id="misericorde" data-gallery-label="The executioner’s dagger">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/beheading-of-saint-john.jpg"
                                 alt="The executioner grips a dagger behind his back. The light catches the metal of the hilt. The dagger is called a misericorde. It was used to deliver the coup de grâce. Below the weapon are the folds of the cloth wrapped around his waist."
                                 decoding="async">
@@ -1094,7 +1095,7 @@
                     <!-- Complete artwork and identifying caption. -->
                     <figure class="gallery-artwork blood-artwork--beheading" id="beheading" data-gallery-label="The Beheading of Saint John the Baptist">
                         <div class="artwork-image">
-                            <img
+                            <img loading="lazy"
                                 src="assets/artworks/blood/beheading-of-saint-john.jpg"
                                 alt="In a stone courtyard, Saint John lies on the ground, still alive, with a red cloth across his legs. The first blow has left the beheading unfinished. The executioner bends over him, holding behind his back the dagger with which he is about to finish the beheading. On the left, a young woman leans forward with a platter while an older woman raises her hands to her face. A standing man points to the platter. On the right, two prisoners watch through a barred window."
                                 decoding="async">
@@ -1261,7 +1262,7 @@
                                 </div>
                                 <!-- Keep the opening cover decorative so the form remains the accessible content. -->
                                 <div class="guestbook-cover" aria-hidden="true">
-                                    <img src="assets/guestbook/cover.png" alt="">
+                                    <img loading="lazy" src="assets/guestbook/cover.png" alt="">
                                 </div>
                             </div>
                         </div>
