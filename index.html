@@ -46,7 +46,7 @@
     <script type="module" src="scripts/helpers.js?v=20261212-back-arrow"></script>
     <!-- Apply and remember the visitor's text size, contrast and navigation choices. -->
     <link rel="stylesheet" href="styles/accessibility-settings.css?v=20261214-settings">
-    <script type="module" src="scripts/accessibility-settings.js?v=20261214-settings"></script>
+    <script type="module" src="scripts/accessibility-settings.js?v=20261214-light-video"></script>
 </head>
 <body>
     <!-- Skip link to the main content. -->
@@ -274,7 +274,8 @@
                 playsinline
                 preload="auto"
                 aria-label="Introductory video about Caravaggio">
-                <source src="assets/videos/cara.mp4?v=20261206-paintings" type="video/mp4">
+                <!-- The settings panel switches to data-light-src when the light version is chosen. -->
+                <source src="assets/videos/cara.mp4?v=20261206-paintings" data-light-src="assets/videos/cara-light.mp4?v=20261214-light" type="video/mp4">
                 Your browser does not support video playback.
             </video>
         </div>
@@ -1388,6 +1389,15 @@
                         <span data-settings-text="showNavigation">Show gallery dots and section arrows</span>
                     </label>
                     <p id="settings-navigation-hint" class="settings-hint" data-settings-text="navigationHint">Without them, galleries still move by dragging, swiping or with the arrow keys, and the page still scrolls between sections.</p>
+                </fieldset>
+
+                <!-- Offer a compressed copy of the introductory video for slow or limited connections. -->
+                <fieldset>
+                    <legend data-settings-text="video">Video</legend>
+                    <label>
+                        <input type="checkbox" name="video">
+                        <span data-settings-text="lightVideo">Light version (compressed video, for less data traffic)</span>
+                    </label>
                 </fieldset>
 
                 <button class="settings-reset" type="button" data-settings-text="reset">Restore default settings</button>

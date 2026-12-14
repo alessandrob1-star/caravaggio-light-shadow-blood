@@ -13,6 +13,8 @@
     "navigation": "Gallery navigation",
     "showNavigation": "Show gallery dots and section arrows",
     "navigationHint": "Without them, galleries still move by dragging, swiping or with the arrow keys, and the page still scrolls between sections.",
+    "video": "Video",
+    "lightVideo": "Light version (compressed video, for less data traffic)",
     "reset": "Restore default settings",
     "resetDone": "Default settings restored."
   },
@@ -30,6 +32,8 @@
     "navigation": "Navigazione delle gallerie",
     "showNavigation": "Mostra i punti delle gallerie e le frecce tra le sezioni",
     "navigationHint": "Senza di essi, le gallerie si spostano comunque trascinando, scorrendo con il dito o con i tasti freccia, e la pagina continua a scorrere tra le sezioni.",
+    "video": "Video",
+    "lightVideo": "Versione leggera (video compresso, per minor traffico dati)",
     "reset": "Ripristina le impostazioni predefinite",
     "resetDone": "Impostazioni predefinite ripristinate."
   },
@@ -47,6 +51,8 @@
     "navigation": "Navigation dans les galeries",
     "showNavigation": "Afficher les points des galeries et les flèches entre les sections",
     "navigationHint": "Sans eux, les galeries défilent toujours en les faisant glisser, en balayant l’écran ou avec les touches fléchées, et la page continue de défiler entre les sections.",
+    "video": "Vidéo",
+    "lightVideo": "Version allégée (vidéo compressée, pour moins de trafic de données)",
     "reset": "Rétablir les paramètres par défaut",
     "resetDone": "Paramètres par défaut rétablis."
   },
@@ -64,6 +70,8 @@
     "navigation": "Galerienavigation",
     "showNavigation": "Galeriepunkte und Abschnittspfeile anzeigen",
     "navigationHint": "Auch ohne sie lassen sich die Galerien durch Ziehen, Wischen oder mit den Pfeiltasten bewegen, und die Seite scrollt weiterhin zwischen den Abschnitten.",
+    "video": "Video",
+    "lightVideo": "Leichte Version (komprimiertes Video, für weniger Datenverkehr)",
     "reset": "Standardeinstellungen wiederherstellen",
     "resetDone": "Standardeinstellungen wiederhergestellt."
   },
@@ -81,6 +89,8 @@
     "navigation": "Galerijnavigatie",
     "showNavigation": "Galerijpunten en sectiepijlen tonen",
     "navigationHint": "Zonder deze bediening kunnen de galerijen nog steeds worden verschoven door te slepen, te vegen of met de pijltjestoetsen, en scrolt de pagina gewoon tussen de secties.",
+    "video": "Video",
+    "lightVideo": "Lichte versie (gecomprimeerde video, voor minder dataverkeer)",
     "reset": "Standaardinstellingen herstellen",
     "resetDone": "Standaardinstellingen hersteld."
   },
@@ -98,6 +108,8 @@
     "navigation": "Nawigacja w galeriach",
     "showNavigation": "Pokaż kropki galerii i strzałki sekcji",
     "navigationHint": "Bez nich galerie nadal można przesuwać, przeciągając, przesuwając palcem lub klawiszami strzałek, a strona nadal przewija się między sekcjami.",
+    "video": "Film",
+    "lightVideo": "Wersja lekka (skompresowany film, mniejsze zużycie danych)",
     "reset": "Przywróć ustawienia domyślne",
     "resetDone": "Przywrócono ustawienia domyślne."
   },
@@ -115,6 +127,8 @@
     "navigation": "画廊导航",
     "showNavigation": "显示画廊圆点和章节箭头",
     "navigationHint": "隐藏后，仍可通过拖动、滑动或方向键浏览画廊，页面也仍可在各章节之间滚动。",
+    "video": "视频",
+    "lightVideo": "轻量版（压缩视频，节省数据流量）",
     "reset": "恢复默认设置",
     "resetDone": "已恢复默认设置。"
   },
@@ -132,6 +146,8 @@
     "navigation": "ギャラリーのナビゲーション",
     "showNavigation": "ギャラリーのドットとセクションの矢印を表示",
     "navigationHint": "非表示にしても、ドラッグ、スワイプ、矢印キーでギャラリーを移動でき、ページはこれまでどおりセクション間をスクロールできます。",
+    "video": "動画",
+    "lightVideo": "軽量版（圧縮動画、データ通信量を節約）",
     "reset": "初期設定に戻す",
     "resetDone": "初期設定に戻しました。"
   }
